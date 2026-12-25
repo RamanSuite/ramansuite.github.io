@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html data-repo="shubham-farswan/RamanSuite" lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>ヘルプとよくある質問 · RamanSuite</title>
+<meta content="RamanSuite についてのよくある質問への回答（インストール、データ形式、フィッティング、物理、プロジェクト、引用）と、問題の報告方法。" name="description"/>
+
+<meta content="#F7F8FB" name="theme-color"/>
+<link href="../../assets/favicon.png" rel="icon" type="image/png"/>
+<link href="../../assets/logo.png" rel="apple-touch-icon"/>
+<style>
+    /* the loading screen: here in the page, not in style.css, so it shows before anything has downloaded */
+    .splash { display: none; }
+    html.js .splash { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; background: #F7F8FB;
+      opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .45s ease, visibility 0s linear .45s; }
+    html.js[data-theme="dark"] .splash { background: #101725; }
+    html.js[data-theme="sepia"] .splash { background: #F7F1E7; }
+    html.splash-on .splash { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .35s ease; }
+    .splash-in { display: grid; justify-items: center; gap: 14px; }
+    .splash-in img { width: 72px; height: 72px; animation: splash-pulse 1.6s ease-in-out infinite;
+      filter: drop-shadow(0 10px 18px rgba(30, 60, 140, .45)); }
+    .splash-name { font: 700 22px/1 Georgia, "Times New Roman", serif; letter-spacing: -.01em; color: #121D3A; }
+    html[data-theme="dark"] .splash-name { color: #E8EDF7; }
+    .splash-bar { width: 132px; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(37, 72, 184, .15); }
+    .splash-bar i { display: block; width: 40%; height: 100%; border-radius: 3px;
+      background: linear-gradient(90deg, #2548B8, #1E9E8A); animation: splash-run 1.2s ease-in-out infinite; }
+    @keyframes splash-pulse { 50% { transform: scale(1.05); filter: drop-shadow(0 14px 26px rgba(30, 60, 140, .6)); } }
+    @keyframes splash-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    @media (prefers-reduced-motion: reduce) { .splash-in img, .splash-bar i { animation: none; } }
+  </style>
+<link href="../../style.css?v=56dec0e9cc" rel="stylesheet"/>
+<script>
+    // the theme before the first paint: ?theme=, the visitor's choice, else the light default
+    (function () {
+      var d = document.documentElement, t = null;
+      d.className = "js";
+      var q = /[?&]theme=(light|dark|sepia)/.exec(location.search);
+      try { t = q ? q[1] : localStorage.getItem("rs-theme"); } catch (e) { t = q && q[1]; }
+      if (t === "dark" || t === "sepia") d.setAttribute("data-theme", t);
+      // the loading screen: only if the page takes more than a moment (a fast load never shows it),
+      // gone as soon as everything has arrived, and never longer than ten seconds
+      var shown = setTimeout(function () { d.classList.add("splash-on"); }, 350);
+      function done() { clearTimeout(shown); d.classList.remove("splash-on"); }
+      window.addEventListener("load", done);
+      window.addEventListener("pageshow", function (e) { if (e.persisted) done(); });
+      setTimeout(done, 10000);
+    })();
+  </script>
+<script defer="" src="../../site.js?v=7180e3c351"></script>
+</head>
+<body class="page-help">
+<div aria-hidden="true" class="splash"><div class="splash-in"><img alt="" src="data:image/png;base64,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"/><span class="splash-name">RamanSuite</span><span class="splash-bar"><i></i></span></div></div>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site-head">
+<div class="head-in">
+<a aria-label="RamanSuite ホーム" class="brand" href="../../ja/"><img alt="" class="brand-logo" height="30" src="../../assets/logo.png" width="30"/><span>RamanSuite</span></a>
+<span class="brand-sub">ラマン分光解析</span>
+<nav aria-label="メイン" class="nav" id="site-nav">
+<ul class="nav-list">
+<li><a class="nav-a" data-nav="home" href="../../ja/">ホーム</a></li>
+<li class="dd">
+<a class="nav-a" data-nav="features" href="../../ja/features/">機能</a>
+<button aria-controls="dd-features" aria-expanded="false" aria-label="機能の詳細" class="dd-btn" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="14"><path d="m6.5 11 7.5 7.5 7.5-7.5"></path></svg></button>
+<div class="dd-menu" id="dd-features"><a href="../../ja/features/spectral-processing/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M3 14h5l2.5-5 3 10 2.5-8 2 3h7"></path></svg><span>スペクトル処理</span></a><a href="../../ja/features/peak-fitting/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M3 21.5c4.5 0 5.8-1.4 7.2-6.5S12.4 6 14 6s2.4 4 3.8 9 2.7 6.5 7.2 6.5"></path></svg><span>ピークフィッティング</span></a><a href="../../ja/features/guided-optimisation/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="m5 14.5 6 6L23 8"></path></svg><span>ガイド付き最適化</span></a><a href="../../ja/features/background-modelling/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M3 19c4.5 0 5.5-9 8.5-9s4 6 6.5 6 3-3.5 7-3.5"></path><path d="M3 23h22" stroke-dasharray="2.2 2.6"></path></svg><span>バックグラウンドのモデル化</span></a><a href="../../ja/features/snapshots-comparison/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><rect height="13" rx="2" width="13" x="10" y="10"></rect><path d="M6 18V7a2 2 0 0 1 2-2h10"></path></svg><span>スナップショットと比較</span></a><a href="../../ja/features/peak-tracking/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M11 5.8a3 3 0 0 1 6 0v10.8a5.2 5.2 0 1 1-6 0z"></path><path d="M14 10.5v9"></path><circle cx="14" cy="20.4" r="1.9"></circle></svg><span>温度解析</span></a><a href="../../ja/features/phonon-physics/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="m14 3.5 9.5 5.3v10.4L14 24.5l-9.5-5.3V8.8z"></path><path d="M4.5 8.8 14 14l9.5-5.2M14 14v10.5"></path></svg><span>フォノン物理</span></a><a href="../../ja/features/figures/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 4v19.5h20"></path><path d="M9 19.5v-6M13 19.5v-10M17 19.5v-4.5M21 19.5V8"></path></svg><span>論文用の図</span></a><a href="../../ja/features/reporting/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 4 3.5 9.5 14 15l10.5-5.5z"></path><path d="m3.5 14 10.5 5.5L24.5 14M3.5 18.5 14 24l10.5-5.5"></path></svg><span>再現可能なワークフロー</span></a><a href="../../ja/features/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"></path></svg><span>すべての機能</span></a></div>
+</li>
+<li class="dd">
+<a class="nav-a" data-nav="docs" href="../../docs/">ドキュメント</a>
+<button aria-controls="dd-docs" aria-expanded="false" aria-label="その他のドキュメント" class="dd-btn" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="14"><path d="m6.5 11 7.5 7.5 7.5-7.5"></path></svg></button>
+<div class="dd-menu" id="dd-docs"><a href="../../docs/start.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg><span>インストールと起動</span></a><a href="../../docs/tour.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M3.5 8.5a2 2 0 0 1 2-2h5l2.2 2.5h9.8a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2z"></path><path d="M3.5 12.5h21"></path></svg><span>はじめての解析</span></a><a href="../../docs/fit.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M3 21.5c4.5 0 5.8-1.4 7.2-6.5S12.4 6 14 6s2.4 4 3.8 9 2.7 6.5 7.2 6.5"></path></svg><span>フィッティング</span></a><a href="../../docs/shapes.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M3 18h3.5l2-4 2 6 3-14 3.2 14 2-7 1.8 5H25"></path></svg><span>線形とバックグラウンド</span></a><a href="../../docs/models.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="m14 3.5 9.5 5.3v10.4L14 24.5l-9.5-5.3V8.8z"></path><path d="M4.5 8.8 14 14l9.5-5.2M14 14v10.5"></path></svg><span>物理モデル</span></a><a href="../../docs/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 7.5c-2.6-2-6-2.6-9.5-2v15c3.5-.6 6.9 0 9.5 2 2.6-2 6-2.6 9.5-2v-15c-3.5-.6-6.9 0-9.5 2z"></path><path d="M14 7.5v15"></path></svg><span>すべてのドキュメント</span></a></div>
+</li>
+<li><a class="nav-a" data-nav="tutorials" href="../../ja/tutorials/">チュートリアル</a></li>
+<li><a class="nav-a" data-nav="examples" href="../../ja/examples/">例</a></li>
+<li class="dd">
+<a aria-current="page" class="nav-a" data-nav="help" href="../../ja/help/">ヘルプ</a>
+<button aria-controls="dd-help" aria-expanded="false" aria-label="その他のヘルプ" class="dd-btn" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="14"><path d="m6.5 11 7.5 7.5 7.5-7.5"></path></svg></button>
+<div class="dd-menu" id="dd-help"><a href="../../ja/help/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><circle cx="14" cy="14" r="10.5"></circle><path d="M10.9 11.1a3.3 3.3 0 0 1 6.4 1.1c0 2.3-3.3 2.8-3.3 4.9"></path><path d="M14 20.6v.2"></path></svg><span>ヘルプとよくある質問</span></a><a href="../../docs/troubleshooting.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><circle cx="14" cy="14" r="10.5"></circle><path d="M14 12.5v7M14 8.6v.2"></path></svg><span>よくあるトラブル</span></a><a href="../../ja/contact/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><rect height="15" rx="2" width="20" x="4" y="6.5"></rect><path d="m4.5 7.5 9.5 7.5 9.5-7.5"></path></svg><span>お問い合わせと共同研究</span></a><a href="../../ja/changelog/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><circle cx="14" cy="14" r="10.5"></circle><path d="M14 8v6l4.2 2.6"></path></svg><span>新機能</span></a><a href="../../ja/citation/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M6 21v-6.3c0-4.3 2-7 5-8.2M6 14.7h5V21H6zM16 21v-6.3c0-4.3 2-7 5-8.2M16 14.7h5V21h-5z"></path></svg><span>RamanSuite を引用する</span></a></div>
+</li>
+</ul>
+<div class="nav-extra">
+<a class="nav-a" href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
+<a class="nav-a" data-nav="citation" href="../../ja/citation/">引用とクレジット</a>
+<a class="btn btn-pri wide" href="../../ja/download/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>ダウンロード</a>
+<div aria-label="表示" class="appearance" role="group">
+<span>表示</span>
+<button aria-label="ライトテーマ" data-set-theme="light" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><circle cx="14" cy="14" r="4.5"></circle><path d="M14 3v2.5M14 22.5V25M3 14h2.5M22.5 14H25M6.2 6.2 8 8M20 20l1.8 1.8M6.2 21.8 8 20M20 8l1.8-1.8"></path></svg></button>
+<button aria-label="ダークテーマ" data-set-theme="dark" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><path d="M22.5 16.6A9.5 9.5 0 0 1 11.4 5.5a9.5 9.5 0 1 0 11.1 11.1z"></path></svg></button>
+<button aria-label="セピアテーマ" data-set-theme="sepia" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><path d="M5 5.5h11.5a3.5 3.5 0 0 1 3.5 3.5v14H8.5A3.5 3.5 0 0 1 5 19.5z"></path><path d="M20 9h3v14h-3M9 10.5h7M9 14h7"></path></svg></button>
+</div>
+</div>
+</nav>
+<div class="head-act">
+<a class="btn btn-sec gh" href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
+<a class="btn btn-pri dl" href="../../ja/download/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>ダウンロード</a>
+<a aria-label="ドキュメントを検索" class="icon-btn" href="../../docs/#find"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><circle cx="12.5" cy="12.5" r="7.5"></circle><path d="m18 18 6 6"></path></svg></a>
+<div class="lang dd" translate="no"><button aria-controls="dd-lang" aria-expanded="false" aria-label="Language: 日本語" class="lang-btn dd-btn" type="button"><svg aria-hidden="true" class="ic" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewbox="0 0 28 28" width="20"><circle cx="14" cy="14" r="10.5"></circle><path d="M3.5 14h21M14 3.5c3 3 4.4 6.6 4.4 10.5S17 21.5 14 24.5M14 3.5C11 6.5 9.6 10.1 9.6 14s1.4 7.5 4.4 10.5"></path></svg><span class="lang-code">JA</span></button><div class="dd-menu lang-menu" id="dd-lang"><a href="../../help/" hreflang="en" lang="en"><span>English</span><small>English</small></a><a href="../../hi/help/" hreflang="hi" lang="hi"><span>हिन्दी</span><small>Hindi</small></a><a href="../../zh/help/" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span><small>Chinese (Simplified)</small></a><a aria-current="true" href="../../ja/help/" hreflang="ja" lang="ja"><span>日本語</span><small>Japanese</small></a><a href="../../de/help/" hreflang="de" lang="de"><span>Deutsch</span><small>German</small></a><a href="../../fr/help/" hreflang="fr" lang="fr"><span>Français</span><small>French</small></a><a href="../../es/help/" hreflang="es" lang="es"><span>Español</span><small>Spanish</small></a></div></div>
+<button aria-label="テーマを変更" class="icon-btn theme-btn" title="テーマ：ライト、ダーク、セピア" type="button">
+<span class="t-light"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><circle cx="14" cy="14" r="4.5"></circle><path d="M14 3v2.5M14 22.5V25M3 14h2.5M22.5 14H25M6.2 6.2 8 8M20 20l1.8 1.8M6.2 21.8 8 20M20 8l1.8-1.8"></path></svg></span><span class="t-dark"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><path d="M22.5 16.6A9.5 9.5 0 0 1 11.4 5.5a9.5 9.5 0 1 0 11.1 11.1z"></path></svg></span><span class="t-sepia"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><path d="M5 5.5h11.5a3.5 3.5 0 0 1 3.5 3.5v14H8.5A3.5 3.5 0 0 1 5 19.5z"></path><path d="M20 9h3v14h-3M9 10.5h7M9 14h7"></path></svg></span>
+</button>
+<button aria-controls="site-nav" aria-expanded="false" aria-label="メニュー" class="icon-btn menu-btn" type="button">
+<span class="m-open"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="24"><path d="M4 8h20M4 14h20M4 20h20"></path></svg></span><span class="m-close"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="24"><path d="m7 7 14 14M21 7 7 21"></path></svg></span>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<section class="page-head"><div class="wrap">
+<p class="eyebrow">サポートセンター</p>
+<h1>どのようなご用件ですか？</h1>
+<p class="lede">よくある質問を検索するか、ドキュメントを読むか、再現できる問題を RamanSuite の開発者に共有してください。</p>
+<label class="find big"><span class="sr">質問を検索</span><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><circle cx="12.5" cy="12.5" r="7.5"></circle><path d="m18 18 6 6"></path></svg><input data-autofocus="" data-find="" placeholder="インストール、ファイル形式、フィッティングを検索…" type="search"/><kbd>Ctrl K</kbd></label>
+</div></section>
+<div class="wrap">
+<div class="cards c3">
+<a class="card" href="../../docs/"><span class="card-top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="30"><path d="M14 7.5c-2.6-2-6-2.6-9.5-2v15c3.5-.6 6.9 0 9.5 2 2.6-2 6-2.6 9.5-2v-15c-3.5-.6-6.9 0-9.5 2z"></path><path d="M14 7.5v15"></path></svg><span class="card-title">ドキュメントを読む</span></span>
+<span class="card-text">インストール、各ステージの手順、モデルのリファレンス。</span>
+<span class="card-act">ドキュメントを開く<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="m11 6.5 7.5 7.5-7.5 7.5"></path></svg></span></a>
+<a class="card" href="https://github.com/shubham-farswan/RamanSuite/issues/new?template=bug.yml"><span class="card-top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="30"><path d="M10 11a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0z"></path><path d="M14 11v10M10 14H5M18 14h5M10 19H5.5M18 19h4.5M11 7.2 9 4.5M17 7.2l2-2.7M10.5 10h7"></path></svg><span class="card-title">バグを報告する</span></span>
+<span class="card-text">何をして、何を期待し、何が起きたかを、バージョンと安全なサンプルファイルを添えてお知らせください。</span>
+<span class="card-act">GitHub Issues<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="m11 6.5 7.5 7.5-7.5 7.5"></path></svg></span></a>
+<a class="card" href="../../ja/contact/"><span class="card-top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="30"><rect height="15" rx="2" width="20" x="4" y="6.5"></rect><path d="m4.5 7.5 9.5 7.5 9.5-7.5"></path></svg><span class="card-title">お問い合わせとご意見</span></span>
+<span class="card-text">質問、機能のアイデア、共同研究。</span>
+<span class="card-act">お問い合わせページ<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="m11 6.5 7.5 7.5-7.5 7.5"></path></svg></span></a>
+</div>
+<section aria-labelledby="faq-title" class="faq" id="faq">
+<h2 class="section-title" id="faq-title">よくある質問</h2>
+<div class="faq-group">
+<h3>RamanSuite について</h3>
+<details data-k="what is ramansuite about overview series temperature pressure ramansuite とは？ 温度、圧力、磁場、ドーピング、または独自の変数に対して測定したラマンスペクトルの系列を解析するデスクトッププログラムです。系列を読み込み、補正し、線形をフィットし、各ピークを追跡し、物理をフィットし、図を描き、報告書を書く。すべてひとつのプロジェクトで行います。 機能 をご覧ください。" id="what"><summary>RamanSuite とは？</summary><div>
+<p>温度、圧力、磁場、ドーピング、または独自の変数に対して測定したラマンスペクトルの系列を解析するデスクトッププログラムです。系列を読み込み、補正し、線形をフィットし、各ピークを追跡し、物理をフィットし、図を描き、報告書を書く。すべてひとつのプロジェクトで行います。<a href="../../ja/features/">機能</a>をご覧ください。</p></div></details>
+<details data-k="who makes it author lab iit delhi team 誰が開発していますか？ q² lab, department of physics, iit delhi の shubham farswan と kaushik sen 博士です。詳しくは 概要 ページへ。" id="who"><summary>誰が開発していますか？</summary><div>
+<p>Q² Lab, Department of Physics, IIT Delhi の Shubham Farswan と Kaushik Sen 博士です。詳しくは<a href="../../ja/about/">概要</a>ページへ。</p></div></details>
+<details data-k="matlab version difference python old matlab 版とどう違いますか？ ramansuite は matlab のプログラムとして始まりました。バージョン 1.0.0 は同じプログラムを python で書き直したものです：同じステージ、ツール、数式を一行ずつ移植し、matlab 版の結果と照合しています。matlab は不要で、ウィンドウもずっと高速です。 新機能 をご覧ください。" id="matlab"><summary>MATLAB 版とどう違いますか？</summary><div>
+<p>RamanSuite は MATLAB のプログラムとして始まりました。バージョン 1.0.0 は同じプログラムを Python で書き直したものです：同じステージ、ツール、数式を一行ずつ移植し、MATLAB 版の結果と照合しています。MATLAB は不要で、ウィンドウもずっと高速です。<a href="../../ja/changelog/">新機能</a>をご覧ください。</p></div></details>
+<details data-k="license use work terms commercial mit open source free 仕事で使えますか？無料ですか？ はい。ramansuite は mit ライセンスの無料オープンソースソフトウェアです：著作権表示とライセンス表示を残す限り、商用を含めて自由に使用、複製、改変、共有できます。全文は ライセンス ページにあります。" id="use"><summary>仕事で使えますか？無料ですか？</summary><div>
+<p>はい。RamanSuite は MIT ライセンスの無料オープンソースソフトウェアです：著作権表示とライセンス表示を残す限り、商用を含めて自由に使用、複製、改変、共有できます。全文は<a href="../../license/">ライセンス</a>ページにあります。</p></div></details>
+</div>
+<div class="faq-group">
+<h3>インストール</h3>
+<details data-k="platforms systems windows mac linux matlab requirements supported 対応プラットフォームは？matlab は必要ですか？ 64 ビット版 windows 10・11 です。matlab も python も不要：ramansuite に必要なものはすべてインストーラーに含まれています。 動作環境 をご覧ください。" id="platforms"><summary>対応プラットフォームは？MATLAB は必要ですか？</summary><div>
+<p>64 ビット版 Windows 10・11 です。MATLAB も Python も不要：RamanSuite に必要なものはすべてインストーラーに含まれています。<a href="../../ja/download/#requirements">動作環境</a>をご覧ください。</p></div></details>
+<details data-k="windows protected smartscreen safe installer signed run anyway windows が pc を保護したと表示します。インストーラーは安全ですか？ インストーラーはまだ証明書で署名されていないため、windows smartscreen が認識しません。 詳細情報 をクリックし、 実行 をクリックしてください。ダウンロードはこのサイトかプロジェクトの github リリースからのみ行ってください。" id="smartscreen"><summary>Windows が PC を保護したと表示します。インストーラーは安全ですか？</summary><div>
+<p>インストーラーはまだ証明書で署名されていないため、Windows SmartScreen が認識しません。<b>詳細情報</b>をクリックし、<b>実行</b>をクリックしてください。ダウンロードはこのサイトかプロジェクトの GitHub リリースからのみ行ってください。</p></div></details>
+<details data-k="first start slow normal launch 初回の起動が遅いのは普通ですか？ はい：インストール後の初回起動は、windows が新しいファイルを確認するため時間がかかります。次回以降は速くなります。 よくあるトラブル をご覧ください。" id="slow-start"><summary>初回の起動が遅いのは普通ですか？</summary><div>
+<p>はい：インストール後の初回起動は、Windows が新しいファイルを確認するため時間がかかります。次回以降は速くなります。<a href="../../docs/troubleshooting.html">よくあるトラブル</a>をご覧ください。</p></div></details>
+<details data-k="update uninstall remove upgrade 更新やアンインストールの方法は？ 更新するには、古いものを 設定 › アプリ からアンインストールし、新しいものをインストールします。プロジェクトと設定は保持されます。削除するには 設定 › アプリ からアンインストールします。" id="update"><summary>更新やアンインストールの方法は？</summary><div>
+<p>更新するには、古いものを<b>設定 › アプリ</b>からアンインストールし、新しいものをインストールします。プロジェクトと設定は保持されます。削除するには<b>設定 › アプリ</b>からアンインストールします。</p></div></details>
+</div>
+<div class="faq-group">
+<h3>データ</h3>
+<details data-k="file formats read txt csv dat asc wdf renishaw horiba witec spc jcamp どのファイル形式を読めますか？ 2 列以上のテキストファイル： .txt 、 .csv 、 .dat 、 .asc 、 .prn 、 .tsv 、 .xy 。renishaw .wdf 、horiba labspec、witec、spc、jcamp などの装置形式は、装置のソフトウェアからテキストに書き出すか、独自の読み込み器を追加してください（ extending ramansuite ）。" id="formats"><summary>どのファイル形式を読めますか？</summary><div>
+<p>2 列以上のテキストファイル：<code>.txt</code>、<code>.csv</code>、<code>.dat</code>、<code>.asc</code>、<code>.prn</code>、<code>.tsv</code>、<code>.xy</code>。Renishaw <code>.wdf</code>、HORIBA LabSpec、WITec、SPC、JCAMP などの装置形式は、装置のソフトウェアからテキストに書き出すか、独自の読み込み器を追加してください（<a href="../../docs/extending.html">Extending RamanSuite</a>）。</p></div></details>
+<details data-k="temperature file name rules metadata variable 各スペクトルの温度はどう判断しますか？ ファイル名からルールに従って読み取ります： tfo_633nm_10k.txt は 10 k と読まれます。ルールは metadata rules… で編集でき、スペクトル表に値を入力することもできます。 file names and variables をご覧ください。" id="temperature"><summary>各スペクトルの温度はどう判断しますか？</summary><div>
+<p>ファイル名からルールに従って読み取ります：<code>TFO_633nm_10K.txt</code> は 10 K と読まれます。ルールは <b>Metadata rules…</b> で編集でき、スペクトル表に値を入力することもできます。<a href="../../docs/variables.html">File names and variables</a>をご覧ください。</p></div></details>
+<details data-k="different grids wavenumber regrid スペクトルの波数グリッドがそろっていません。 1 data で regrid にチェックを入れ、フォルダーを読み込み直してください。 1 data をご覧ください。" id="grids"><summary>スペクトルの波数グリッドがそろっていません。</summary><div>
+<p>1 Data で <b>Regrid</b> にチェックを入れ、フォルダーを読み込み直してください。<a href="../../docs/data.html">1 Data</a>をご覧ください。</p></div></details>
+</div>
+<div class="faq-group">
+<h3>フィッティング</h3>
+<details data-k="line shapes lorentzian gaussian voigt fano dho breit wigner background どんな線形がありますか？ ローレンツ、ガウス、voigt、擬 voigt、fano、dho、breit-wigner のピークと、定数から三次、mfl、べき乗則などのバックグラウンド。 line shapes and backgrounds をご覧ください。" id="shapes"><summary>どんな線形がありますか？</summary><div>
+<p>ローレンツ、ガウス、Voigt、擬 Voigt、Fano、DHO、Breit-Wigner のピークと、定数から三次、MFL、べき乗則などのバックグラウンド。<a href="../../docs/shapes.html">Line shapes and backgrounds</a>をご覧ください。</p></div></details>
+<details data-k="own shape formula custom component リストにない形をフィットできますか？ はい： 3 fit › new component… で数式として書くと、x 以外のすべての記号がフィットパラメーターになります。 extending ramansuite をご覧ください。" id="own-shape"><summary>リストにない形をフィットできますか？</summary><div>
+<p>はい：<b>3 Fit › New component…</b> で数式として書くと、x 以外のすべての記号がフィットパラメーターになります。<a href="../../docs/extending.html">Extending RamanSuite</a>をご覧ください。</p></div></details>
+<details data-k="fit fail converge good bad residual bound error aic フィットが収束しないのはなぜ？良いフィットかどうかはどう判断しますか？ 妥当な値から始め（seed from data、またはピークをドラッグして正しい位置へ）、範囲を物理的に保ち、バックグラウンドが大きければ先にフィットしてください。そのうえで details… の残差、r²、χ²ᵣ、aic、標準誤差を確認し、範囲の端に張り付いたパラメーターに注意してください。 fitting: errors and good practice をご覧ください。" id="converge"><summary>フィットが収束しないのはなぜ？良いフィットかどうかはどう判断しますか？</summary><div>
+<p>妥当な値から始め（Seed from data、またはピークをドラッグして正しい位置へ）、範囲を物理的に保ち、バックグラウンドが大きければ先にフィットしてください。そのうえで <b>Details…</b> の残差、R²、χ²ᵣ、AIC、標準誤差を確認し、範囲の端に張り付いたパラメーターに注意してください。<a href="../../docs/fitting.html">Fitting: errors and good practice</a>をご覧ください。</p></div></details>
+<details data-k="gpu speed cores threads hardware gpu を使いますか？ いいえ。フィッティングはプロセッサーで、そのコアを使って行います。使うコア数は edit › hardware and speed… で設定します。 hardware and speed をご覧ください。" id="gpu"><summary>GPU を使いますか？</summary><div>
+<p>いいえ。フィッティングはプロセッサーで、そのコアを使って行います。使うコア数は <b>Edit › Hardware and speed…</b> で設定します。<a href="../../docs/hardware.html">Hardware and speed</a>をご覧ください。</p></div></details>
+<details data-k="export parameters figures table origin excel copy フィットパラメーターや図を書き出すには？ 4 peaks の copy は表を origin や excel 用の列としてクリップボードに置き、 export… はファイルに書き出します。図は 6 figures の export （ctrl+e）で、1 段幅またはページ幅で書き出せます。 4 peaks と 6 figures をご覧ください。" id="export"><summary>フィットパラメーターや図を書き出すには？</summary><div>
+<p>4 Peaks の <b>Copy</b> は表を Origin や Excel 用の列としてクリップボードに置き、<b>Export…</b> はファイルに書き出します。図は 6 Figures の <b>Export</b>（Ctrl+E）で、1 段幅またはページ幅で書き出せます。<a href="../../docs/peaks.html">4 Peaks</a>と<a href="../../docs/figures.html">6 Figures</a>をご覧ください。</p></div></details>
+</div>
+<div class="faq-group">
+<h3>物理とプロジェクト</h3>
+<details data-k="physics models klemens balkanski anharmonic spectral weight どんな物理モデルをフィットできますか？ ピークのシフトと幅の温度依存に対する klemens の 3 フォノン崩壊と balkanski の 4 フォノン崩壊、バンドのスペクトル重み、そして追跡した値への任意の独自モデル。各ピークフィットの不確かさで重み付けします。 physics models をご覧ください。" id="physics"><summary>どんな物理モデルをフィットできますか？</summary><div>
+<p>ピークのシフトと幅の温度依存に対する Klemens の 3 フォノン崩壊と Balkanski の 4 フォノン崩壊、バンドのスペクトル重み、そして追跡した値への任意の独自モデル。各ピークフィットの不確かさで重み付けします。<a href="../../docs/models.html">Physics models</a>をご覧ください。</p></div></details>
+<details data-k="results saved project folder where 結果はどこに保存されますか？ 選んだプロジェクトフォルダーに、ステージごとのサブフォルダーとして、作業しながら保存されます。 projects and files をご覧ください。" id="saved"><summary>結果はどこに保存されますか？</summary><div>
+<p>選んだプロジェクトフォルダーに、ステージごとのサブフォルダーとして、作業しながら保存されます。<a href="../../docs/projects.html">Projects and files</a>をご覧ください。</p></div></details>
+<details data-k="open projects matlab version mat old matlab 版のプロジェクトを開けますか？ はい。プロジェクトフォルダーはそのまま開けます。matlab 版が .mat ファイルに保存していたデータは、ポータブルな形式に書き出すために一度だけ matlab が必要です。" id="old-projects"><summary>MATLAB 版のプロジェクトを開けますか？</summary><div>
+<p>はい。プロジェクトフォルダーはそのまま開けます。MATLAB 版が <code>.mat</code> ファイルに保存していたデータは、ポータブルな形式に書き出すために一度だけ MATLAB が必要です。</p></div></details>
+</div>
+<div class="faq-group">
+<h3>問題の報告と引用</h3>
+<details data-k="report problem bug crash issue 問題を報告するには？ github でバグ報告 を作成するか、プログラムの help › report a problem… を使ってください。バージョン、windows のバージョン、手順、エラーメッセージ、可能なら小さなサンプルファイルを添えてください。機密データ、個人情報、パスワードはアップロードしないでください。" id="bug"><summary>問題を報告するには？</summary><div>
+<p><a href="https://github.com/shubham-farswan/RamanSuite/issues/new?template=bug.yml">GitHub でバグ報告</a>を作成するか、プログラムの <b>Help › Report a problem…</b> を使ってください。バージョン、Windows のバージョン、手順、エラーメッセージ、可能なら小さなサンプルファイルを添えてください。機密データ、個人情報、パスワードはアップロードしないでください。</p></div></details>
+<details data-k="question suggest feature idea discussions 質問や機能の提案はどこで？ プロジェクトの github discussions で：質問は q&amp;a、機能の提案は ideas へ。 お問い合わせ をご覧ください。" id="ideas"><summary>質問や機能の提案はどこで？</summary><div>
+<p>プロジェクトの <a href="https://github.com/shubham-farswan/RamanSuite/discussions">GitHub Discussions</a> で：質問は Q&amp;A、機能の提案は Ideas へ。<a href="../../ja/contact/">お問い合わせ</a>をご覧ください。</p></div></details>
+<details data-k="cite citation reference paper bibtex ramansuite はどう引用すればよいですか？ 引用できる論文が出るまでは、プログラムそのものを引用してください：s. farswan and k. sen, ramansuite , version 1.0.0, q² lab, department of physics, iit delhi (2026)。 引用ページ に bibtex とともにコピーできる形で用意しています。" id="cite"><summary>RamanSuite はどう引用すればよいですか？</summary><div>
+<p>引用できる論文が出るまでは、プログラムそのものを引用してください：S. Farswan and K. Sen, <i>RamanSuite</i>, version 1.0.0, Q² Lab, Department of Physics, IIT Delhi (2026)。<a href="../../ja/citation/">引用ページ</a>に BibTeX とともにコピーできる形で用意しています。</p></div></details>
+</div>
+<p class="none" hidden="">一致する質問がありません。<a href="../../docs/">ドキュメント</a>を見るか、<a href="https://github.com/shubham-farswan/RamanSuite/discussions">GitHub で質問</a>してください。</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+<div class="foot-in">
+<div class="foot-brand">
+<a class="brand" href="../../ja/"><img alt="" class="brand-logo" height="28" src="../../assets/logo.png" width="28"/><span>RamanSuite</span></a>
+<p>物性・材料・デバイス研究のためのラマン分光解析。</p>
+</div>
+<nav aria-label="プロジェクト" class="foot-links">
+<a href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
+<a href="https://github.com/shubham-farswan/RamanSuite/releases">リリース</a>
+<a href="../../license/">ライセンス</a>
+<a href="../../ja/citation/">引用</a>
+<a href="../../ja/contact/">お問い合わせ</a>
+</nav>
+</div>
+<div class="foot-in foot-small">
+<p>© 2026 Shubham Farswan, Q² Lab, Department of Physics, IIT Delhi。<a href="../../license/">MIT ライセンス</a>で公開。</p>
+<nav aria-label="その他">
+<a href="../../ja/about/">概要</a>
+<a href="../../blog/">ブログ</a>
+<a href="../../ja/changelog/">変更履歴</a>
+<a href="../../ja/privacy/">プライバシー</a>
+<a href="../../ja/software/">その他のソフトウェア</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+[
+  {
+    "name": "RamanSuite",
+    "this": true,
+    "icon": "assets/logo.png",
+    "tagline": "Raman spectroscopy analysis",
+    "text": "A folder of Raman spectra taken through correction, fitting, peak tracking, phonon physics, figures and the report.",
+    "tags": ["Windows", "Python"],
+    "link": "index.html"
+  },
+  {
+    "name": "DocBit",
+    "icon": "assets/products/docbit.png",
+    "tagline": "Your document library, offline",
+    "text": "Organise, read and highlight PDFs, e-books (EPUB, DjVu) and Office files in one library on your own computer, with Obsidian notes and a browser extension to add papers as you find them.",
+    "tags": ["Windows", "C++ / Qt"],
+    "link": "https://github.com/shubham-farswan/pdf-library-manager"
+  },
+  {
+    "name": "Temperature Controller",
+    "icon": "assets/products/temperature.svg",
+    "tagline": "Lake Shore 335, from your desktop",
+    "text": "Live plots of the sample and cold head, setpoint, PID, ramp and heater control, CSV logging, and setpoint sequences that wait until the sample has really settled, with a TCP interface for measurement programs.",
+    "tags": ["Windows", "Python"],
+    "link": "https://github.com/shubham-farswan/Lakeshore-GUI"
+  },
+  {
+    "name": "R-T Measurement",
+    "icon": "assets/products/rt.svg",
+    "tagline": "Resistance against temperature",
+    "text": "Resistance measured point by point as the Temperature Controller steps through the temperatures, each point taken once the sample has settled.",
+    "tags": ["Windows"],
+    "link": "",
+    "soon": true
+  }
+]

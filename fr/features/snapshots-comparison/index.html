@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html data-repo="shubham-farswan/RamanSuite" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Instantanés et comparaison · RamanSuite</title>
+<meta content="Gardez un modèle, essayez-en un autre et comparez-les côte à côte : courbes, R², RMSE, AIC et chaque paramètre. Revenez en arrière quand vous voulez." name="description"/>
+
+<meta content="#F7F8FB" name="theme-color"/>
+<link href="../../../assets/favicon.png" rel="icon" type="image/png"/>
+<link href="../../../assets/logo.png" rel="apple-touch-icon"/>
+<style>
+    /* the loading screen: here in the page, not in style.css, so it shows before anything has downloaded */
+    .splash { display: none; }
+    html.js .splash { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; background: #F7F8FB;
+      opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .45s ease, visibility 0s linear .45s; }
+    html.js[data-theme="dark"] .splash { background: #101725; }
+    html.js[data-theme="sepia"] .splash { background: #F7F1E7; }
+    html.splash-on .splash { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .35s ease; }
+    .splash-in { display: grid; justify-items: center; gap: 14px; }
+    .splash-in img { width: 72px; height: 72px; animation: splash-pulse 1.6s ease-in-out infinite;
+      filter: drop-shadow(0 10px 18px rgba(30, 60, 140, .45)); }
+    .splash-name { font: 700 22px/1 Georgia, "Times New Roman", serif; letter-spacing: -.01em; color: #121D3A; }
+    html[data-theme="dark"] .splash-name { color: #E8EDF7; }
+    .splash-bar { width: 132px; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(37, 72, 184, .15); }
+    .splash-bar i { display: block; width: 40%; height: 100%; border-radius: 3px;
+      background: linear-gradient(90deg, #2548B8, #1E9E8A); animation: splash-run 1.2s ease-in-out infinite; }
+    @keyframes splash-pulse { 50% { transform: scale(1.05); filter: drop-shadow(0 14px 26px rgba(30, 60, 140, .6)); } }
+    @keyframes splash-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    @media (prefers-reduced-motion: reduce) { .splash-in img, .splash-bar i { animation: none; } }
+  </style>
+<link href="../../../style.css?v=56dec0e9cc" rel="stylesheet"/>
+<script>
+    // the theme before the first paint: ?theme=, the visitor's choice, else the light default
+    (function () {
+      var d = document.documentElement, t = null;
+      d.className = "js";
+      var q = /[?&]theme=(light|dark|sepia)/.exec(location.search);
+      try { t = q ? q[1] : localStorage.getItem("rs-theme"); } catch (e) { t = q && q[1]; }
+      if (t === "dark" || t === "sepia") d.setAttribute("data-theme", t);
+      // the loading screen: only if the page takes more than a moment (a fast load never shows it),
+      // gone as soon as everything has arrived, and never longer than ten seconds
+      var shown = setTimeout(function () { d.classList.add("splash-on"); }, 350);
+      function done() { clearTimeout(shown); d.classList.remove("splash-on"); }
+      window.addEventListener("load", done);
+      window.addEventListener("pageshow", function (e) { if (e.persisted) done(); });
+      setTimeout(done, 10000);
+    })();
+  </script>
+<script defer="" src="../../../site.js?v=7180e3c351"></script>
+</head>
+<body class="page-features">
+<div aria-hidden="true" class="splash"><div class="splash-in"><img alt="" src="data:image/png;base64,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"/><span class="splash-name">RamanSuite</span><span class="splash-bar"><i></i></span></div></div>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-head">
+<div class="head-in">
+<a aria-label="Accueil RamanSuite" class="brand" href="../../../fr/"><img alt="" class="brand-logo" height="30" src="../../../assets/logo.png" width="30"/><span>RamanSuite</span></a>
+<span class="brand-sub">Analyse de spectroscopie Raman</span>
+<nav aria-label="Principal" class="nav" id="site-nav">
+<ul class="nav-list">
+<li><a class="nav-a" data-nav="home" href="../../../fr/">Accueil</a></li>
+<li class="dd">
+<a aria-current="page" class="nav-a" data-nav="features" href="../../../fr/features/">Fonctionnalités</a>
+<button aria-controls="dd-features" aria-expanded="false" aria-label="Plus sur les fonctionnalités" class="dd-btn" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="14"><path d="m6.5 11 7.5 7.5 7.5-7.5"></path></svg></button>
+<div class="dd-menu" id="dd-features"><a href="../../../fr/features/spectral-processing/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M3 14h5l2.5-5 3 10 2.5-8 2 3h7"></path></svg><span>Traitement spectral</span></a><a href="../../../fr/features/peak-fitting/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M3 21.5c4.5 0 5.8-1.4 7.2-6.5S12.4 6 14 6s2.4 4 3.8 9 2.7 6.5 7.2 6.5"></path></svg><span>Ajustement des pics</span></a><a href="../../../fr/features/guided-optimisation/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="m5 14.5 6 6L23 8"></path></svg><span>Optimisation guidée</span></a><a href="../../../fr/features/background-modelling/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M3 19c4.5 0 5.5-9 8.5-9s4 6 6.5 6 3-3.5 7-3.5"></path><path d="M3 23h22" stroke-dasharray="2.2 2.6"></path></svg><span>Modélisation du fond</span></a><a href="../../../fr/features/snapshots-comparison/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><rect height="13" rx="2" width="13" x="10" y="10"></rect><path d="M6 18V7a2 2 0 0 1 2-2h10"></path></svg><span>Instantanés et comparaison</span></a><a href="../../../fr/features/peak-tracking/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M11 5.8a3 3 0 0 1 6 0v10.8a5.2 5.2 0 1 1-6 0z"></path><path d="M14 10.5v9"></path><circle cx="14" cy="20.4" r="1.9"></circle></svg><span>Analyse en température</span></a><a href="../../../fr/features/phonon-physics/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="m14 3.5 9.5 5.3v10.4L14 24.5l-9.5-5.3V8.8z"></path><path d="M4.5 8.8 14 14l9.5-5.2M14 14v10.5"></path></svg><span>Physique des phonons</span></a><a href="../../../fr/features/figures/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 4v19.5h20"></path><path d="M9 19.5v-6M13 19.5v-10M17 19.5v-4.5M21 19.5V8"></path></svg><span>Figures de publication</span></a><a href="../../../fr/features/reporting/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 4 3.5 9.5 14 15l10.5-5.5z"></path><path d="m3.5 14 10.5 5.5L24.5 14M3.5 18.5 14 24l10.5-5.5"></path></svg><span>Flux de travail reproductible</span></a><a href="../../../fr/features/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"></path></svg><span>Toutes les fonctionnalités</span></a></div>
+</li>
+<li class="dd">
+<a class="nav-a" data-nav="docs" href="../../../docs/">Documentation</a>
+<button aria-controls="dd-docs" aria-expanded="false" aria-label="Plus de documentation" class="dd-btn" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="14"><path d="m6.5 11 7.5 7.5 7.5-7.5"></path></svg></button>
+<div class="dd-menu" id="dd-docs"><a href="../../../docs/start.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg><span>Installation et démarrage</span></a><a href="../../../docs/tour.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M3.5 8.5a2 2 0 0 1 2-2h5l2.2 2.5h9.8a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2z"></path><path d="M3.5 12.5h21"></path></svg><span>Votre première analyse</span></a><a href="../../../docs/fit.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M3 21.5c4.5 0 5.8-1.4 7.2-6.5S12.4 6 14 6s2.4 4 3.8 9 2.7 6.5 7.2 6.5"></path></svg><span>Ajustement</span></a><a href="../../../docs/shapes.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M3 18h3.5l2-4 2 6 3-14 3.2 14 2-7 1.8 5H25"></path></svg><span>Formes de raies et fonds</span></a><a href="../../../docs/models.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="m14 3.5 9.5 5.3v10.4L14 24.5l-9.5-5.3V8.8z"></path><path d="M4.5 8.8 14 14l9.5-5.2M14 14v10.5"></path></svg><span>Modèles physiques</span></a><a href="../../../docs/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 7.5c-2.6-2-6-2.6-9.5-2v15c3.5-.6 6.9 0 9.5 2 2.6-2 6-2.6 9.5-2v-15c-3.5-.6-6.9 0-9.5 2z"></path><path d="M14 7.5v15"></path></svg><span>Toute la documentation</span></a></div>
+</li>
+<li><a class="nav-a" data-nav="tutorials" href="../../../fr/tutorials/">Tutoriels</a></li>
+<li><a class="nav-a" data-nav="examples" href="../../../fr/examples/">Exemples</a></li>
+<li class="dd">
+<a class="nav-a" data-nav="help" href="../../../fr/help/">Aide</a>
+<button aria-controls="dd-help" aria-expanded="false" aria-label="Plus d'aide" class="dd-btn" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="14"><path d="m6.5 11 7.5 7.5 7.5-7.5"></path></svg></button>
+<div class="dd-menu" id="dd-help"><a href="../../../fr/help/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><circle cx="14" cy="14" r="10.5"></circle><path d="M10.9 11.1a3.3 3.3 0 0 1 6.4 1.1c0 2.3-3.3 2.8-3.3 4.9"></path><path d="M14 20.6v.2"></path></svg><span>Aide et FAQ</span></a><a href="../../../docs/troubleshooting.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><circle cx="14" cy="14" r="10.5"></circle><path d="M14 12.5v7M14 8.6v.2"></path></svg><span>Problèmes courants</span></a><a href="../../../fr/contact/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><rect height="15" rx="2" width="20" x="4" y="6.5"></rect><path d="m4.5 7.5 9.5 7.5 9.5-7.5"></path></svg><span>Contact et collaboration</span></a><a href="../../../fr/changelog/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><circle cx="14" cy="14" r="10.5"></circle><path d="M14 8v6l4.2 2.6"></path></svg><span>Nouveautés</span></a><a href="../../../fr/citation/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M6 21v-6.3c0-4.3 2-7 5-8.2M6 14.7h5V21H6zM16 21v-6.3c0-4.3 2-7 5-8.2M16 14.7h5V21h-5z"></path></svg><span>Citer RamanSuite</span></a></div>
+</li>
+</ul>
+<div class="nav-extra">
+<a class="nav-a" href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
+<a class="nav-a" data-nav="citation" href="../../../fr/citation/">Citation et remerciements</a>
+<a class="btn btn-pri wide" href="../../../fr/download/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>Télécharger</a>
+<div aria-label="Apparence" class="appearance" role="group">
+<span>Apparence</span>
+<button aria-label="Thème clair" data-set-theme="light" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><circle cx="14" cy="14" r="4.5"></circle><path d="M14 3v2.5M14 22.5V25M3 14h2.5M22.5 14H25M6.2 6.2 8 8M20 20l1.8 1.8M6.2 21.8 8 20M20 8l1.8-1.8"></path></svg></button>
+<button aria-label="Thème sombre" data-set-theme="dark" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><path d="M22.5 16.6A9.5 9.5 0 0 1 11.4 5.5a9.5 9.5 0 1 0 11.1 11.1z"></path></svg></button>
+<button aria-label="Thème sépia" data-set-theme="sepia" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><path d="M5 5.5h11.5a3.5 3.5 0 0 1 3.5 3.5v14H8.5A3.5 3.5 0 0 1 5 19.5z"></path><path d="M20 9h3v14h-3M9 10.5h7M9 14h7"></path></svg></button>
+</div>
+</div>
+</nav>
+<div class="head-act">
+<a class="btn btn-sec gh" href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
+<a class="btn btn-pri dl" href="../../../fr/download/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>Télécharger</a>
+<a aria-label="Rechercher dans la documentation" class="icon-btn" href="../../../docs/#find"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><circle cx="12.5" cy="12.5" r="7.5"></circle><path d="m18 18 6 6"></path></svg></a>
+<div class="lang dd" translate="no"><button aria-controls="dd-lang" aria-expanded="false" aria-label="Language: Français" class="lang-btn dd-btn" type="button"><svg aria-hidden="true" class="ic" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewbox="0 0 28 28" width="20"><circle cx="14" cy="14" r="10.5"></circle><path d="M3.5 14h21M14 3.5c3 3 4.4 6.6 4.4 10.5S17 21.5 14 24.5M14 3.5C11 6.5 9.6 10.1 9.6 14s1.4 7.5 4.4 10.5"></path></svg><span class="lang-code">FR</span></button><div class="dd-menu lang-menu" id="dd-lang"><a href="../../../features/snapshots-comparison/" hreflang="en" lang="en"><span>English</span><small>English</small></a><a href="../../../hi/features/snapshots-comparison/" hreflang="hi" lang="hi"><span>हिन्दी</span><small>Hindi</small></a><a href="../../../zh/features/snapshots-comparison/" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span><small>Chinese (Simplified)</small></a><a href="../../../ja/features/snapshots-comparison/" hreflang="ja" lang="ja"><span>日本語</span><small>Japanese</small></a><a href="../../../de/features/snapshots-comparison/" hreflang="de" lang="de"><span>Deutsch</span><small>German</small></a><a aria-current="true" href="../../../fr/features/snapshots-comparison/" hreflang="fr" lang="fr"><span>Français</span><small>French</small></a><a href="../../../es/features/snapshots-comparison/" hreflang="es" lang="es"><span>Español</span><small>Spanish</small></a></div></div>
+<button aria-label="Changer de thème" class="icon-btn theme-btn" title="Thème : clair, sombre ou sépia" type="button">
+<span class="t-light"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><circle cx="14" cy="14" r="4.5"></circle><path d="M14 3v2.5M14 22.5V25M3 14h2.5M22.5 14H25M6.2 6.2 8 8M20 20l1.8 1.8M6.2 21.8 8 20M20 8l1.8-1.8"></path></svg></span><span class="t-dark"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><path d="M22.5 16.6A9.5 9.5 0 0 1 11.4 5.5a9.5 9.5 0 1 0 11.1 11.1z"></path></svg></span><span class="t-sepia"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><path d="M5 5.5h11.5a3.5 3.5 0 0 1 3.5 3.5v14H8.5A3.5 3.5 0 0 1 5 19.5z"></path><path d="M20 9h3v14h-3M9 10.5h7M9 14h7"></path></svg></span>
+</button>
+<button aria-controls="site-nav" aria-expanded="false" aria-label="Menu" class="icon-btn menu-btn" type="button">
+<span class="m-open"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="24"><path d="M4 8h20M4 14h20M4 20h20"></path></svg></span><span class="m-close"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="24"><path d="m7 7 14 14M21 7 7 21"></path></svg></span>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<section class="page-head"><div class="wrap"><nav aria-label="Fil d'Ariane" class="crumbs"><ol><li><a href="../../../fr/features/">Fonctionnalités</a></li><li aria-current="page">Instantanés et comparaison</li></ol></nav><p class="eyebrow">Fonctionnalités / Instantanés et comparaison</p><h1>Essayer un modèle, comparer, revenir en arrière</h1><p class="lede">Les instantanés gardent un ajustement exactement tel quel, Compare en dispose plusieurs côte à côte sur le même spectre, et l'arbre des ajustements montre comment chaque modèle a mené au suivant. Chaque comparaison est accompagnée de ses chiffres.</p></div></section><div class="wrap">
+<div class="split">
+<figure class="panel shot-panel">
+<figcaption><b>3 Fit › Snapshots</b><span>Capture d'écran de RamanSuite 1.0.0</span></figcaption>
+<img alt="La fenêtre Snapshots : un modèle enregistré listé avec son R², sa courbe tracée sur le spectre, et la qualité d'ajustement et chaque paramètre de pic côte à côte." height="852" loading="lazy" src="../../../assets/screens/w_snapshots.webp" width="1360"/>
+</figure>
+<aside class="panel facts">
+<h2>En un coup d'œil</h2>
+<dl><div><dt>Instantané</dt><dd>Formes, valeurs, bornes, fond, plage, règle et poids, sous un nom</dd></div><div><dt>Comparaison</dt><dd>Les courbes sur le même spectre, avec R², RMSE, AIC et chaque paramètre</dd></div><div><dt>Arbre des ajustements</dt><dd>L'ajustement final comme racine et chaque instantané comme branche ; composantes utilisées ou écartées</dd></div><div><dt>Également classés</dt><dd>Formes de fond, et décroissance à trois contre quatre phonons, par AIC</dd></div></dl>
+<a class="btn btn-pri" href="../../../docs/fit.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 7.5c-2.6-2-6-2.6-9.5-2v15c3.5-.6 6.9 0 9.5 2 2.6-2 6-2.6 9.5-2v-15c-3.5-.6-6.9 0-9.5 2z"></path><path d="M14 7.5v15"></path></svg>Lire le guide</a>
+</aside>
+</div>
+<section class="section">
+<h2>Ce qu'il fait</h2>
+<ul class="feature-list"><li><b>Enregistrer l'état actuel</b><span>Le modèle tel quel, sous le nom que vous lui donnez.</span><code>3 Fit › Snapshots</code></li><li><b>Restaurer et annuler</b><span>Rappelez n'importe quel instantané, ou annulez le dernier ajustement.</span><code>Snapshots › Restore</code></li><li><b>Côte à côte</b><span>Sélectionnez-en plusieurs et comparez leurs courbes sur ce spectre, avec R², RMSE, AIC et chaque paramètre.</span><code>Snapshots › Compare</code></li><li><b>L'arbre des ajustements</b><span>L'ajustement final et ses instantanés sous forme d'arbre : cochez les composantes qui comptent, et prévisualisez la physique qui en découle.</span><code>3 Fit › Fit tree</code></li><li><b>Laisser les données décider</b><span>Formes de fond, et décroissance anharmonique à trois contre quatre phonons, comparées par AIC.</span><code>Background tool · 5 Physics</code></li></ul>
+<p class="hint">La ligne grise sous chaque élément indique où il se trouve dans le programme.</p>
+</section>
+<section class="section related">
+<h2>En savoir plus</h2>
+<ul class="link-list"><li><a href="../../../docs/fit.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 7.5c-2.6-2-6-2.6-9.5-2v15c3.5-.6 6.9 0 9.5 2 2.6-2 6-2.6 9.5-2v-15c-3.5-.6-6.9 0-9.5 2z"></path><path d="M14 7.5v15"></path></svg>3 Fit</a></li><li><a href="../../../docs/fitting.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 7.5c-2.6-2-6-2.6-9.5-2v15c3.5-.6 6.9 0 9.5 2 2.6-2 6-2.6 9.5-2v-15c-3.5-.6-6.9 0-9.5 2z"></path><path d="M14 7.5v15"></path></svg>Fitting: errors and good practice</a></li><li><a href="../../../docs/physics.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 7.5c-2.6-2-6-2.6-9.5-2v15c3.5-.6 6.9 0 9.5 2 2.6-2 6-2.6 9.5-2v-15c-3.5-.6-6.9 0-9.5 2z"></path><path d="M14 7.5v15"></path></svg>5 Physics</a></li></ul>
+</section>
+<nav aria-label="Autres fonctionnalités" class="pager">
+<a class="prev" href="../../../fr/features/background-modelling/"><small>Précédent</small>← Modélisation du fond</a>
+<a class="next" href="../../../fr/features/peak-tracking/"><small>Suivant</small>Analyse en température →</a>
+</nav>
+</div>
+</main>
+<footer class="site-foot">
+<div class="foot-in">
+<div class="foot-brand">
+<a class="brand" href="../../../fr/"><img alt="" class="brand-logo" height="28" src="../../../assets/logo.png" width="28"/><span>RamanSuite</span></a>
+<p>Analyse Raman pour la recherche en matière condensée, en matériaux et en composants.</p>
+</div>
+<nav aria-label="Projet" class="foot-links">
+<a href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
+<a href="https://github.com/shubham-farswan/RamanSuite/releases">Versions</a>
+<a href="../../../license/">Licence</a>
+<a href="../../../fr/citation/">Citation</a>
+<a href="../../../fr/contact/">Contact</a>
+</nav>
+</div>
+<div class="foot-in foot-small">
+<p>© 2026 Shubham Farswan, Q² Lab, Department of Physics, IIT Delhi. Publié sous <a href="../../../license/">licence MIT</a>.</p>
+<nav aria-label="Plus">
+<a href="../../../fr/about/">À propos</a>
+<a href="../../../blog/">Blog</a>
+<a href="../../../fr/changelog/">Journal des modifications</a>
+<a href="../../../fr/privacy/">Confidentialité</a>
+<a href="../../../fr/software/">Autres logiciels</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

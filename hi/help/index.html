@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html data-repo="shubham-farswan/RamanSuite" lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>सहायता और सामान्य प्रश्न · RamanSuite</title>
+<meta content="RamanSuite के बारे में सामान्य प्रश्नों के उत्तर (इंस्टॉल करना, डेटा फ़ॉर्मेट, फिटिंग, भौतिकी, प्रोजेक्ट, उद्धरण) और समस्या की रिपोर्ट कैसे करें।" name="description"/>
+
+<meta content="#F7F8FB" name="theme-color"/>
+<link href="../../assets/favicon.png" rel="icon" type="image/png"/>
+<link href="../../assets/logo.png" rel="apple-touch-icon"/>
+<style>
+    /* the loading screen: here in the page, not in style.css, so it shows before anything has downloaded */
+    .splash { display: none; }
+    html.js .splash { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; background: #F7F8FB;
+      opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .45s ease, visibility 0s linear .45s; }
+    html.js[data-theme="dark"] .splash { background: #101725; }
+    html.js[data-theme="sepia"] .splash { background: #F7F1E7; }
+    html.splash-on .splash { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .35s ease; }
+    .splash-in { display: grid; justify-items: center; gap: 14px; }
+    .splash-in img { width: 72px; height: 72px; animation: splash-pulse 1.6s ease-in-out infinite;
+      filter: drop-shadow(0 10px 18px rgba(30, 60, 140, .45)); }
+    .splash-name { font: 700 22px/1 Georgia, "Times New Roman", serif; letter-spacing: -.01em; color: #121D3A; }
+    html[data-theme="dark"] .splash-name { color: #E8EDF7; }
+    .splash-bar { width: 132px; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(37, 72, 184, .15); }
+    .splash-bar i { display: block; width: 40%; height: 100%; border-radius: 3px;
+      background: linear-gradient(90deg, #2548B8, #1E9E8A); animation: splash-run 1.2s ease-in-out infinite; }
+    @keyframes splash-pulse { 50% { transform: scale(1.05); filter: drop-shadow(0 14px 26px rgba(30, 60, 140, .6)); } }
+    @keyframes splash-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    @media (prefers-reduced-motion: reduce) { .splash-in img, .splash-bar i { animation: none; } }
+  </style>
+<link href="../../style.css?v=56dec0e9cc" rel="stylesheet"/>
+<script>
+    // the theme before the first paint: ?theme=, the visitor's choice, else the light default
+    (function () {
+      var d = document.documentElement, t = null;
+      d.className = "js";
+      var q = /[?&]theme=(light|dark|sepia)/.exec(location.search);
+      try { t = q ? q[1] : localStorage.getItem("rs-theme"); } catch (e) { t = q && q[1]; }
+      if (t === "dark" || t === "sepia") d.setAttribute("data-theme", t);
+      // the loading screen: only if the page takes more than a moment (a fast load never shows it),
+      // gone as soon as everything has arrived, and never longer than ten seconds
+      var shown = setTimeout(function () { d.classList.add("splash-on"); }, 350);
+      function done() { clearTimeout(shown); d.classList.remove("splash-on"); }
+      window.addEventListener("load", done);
+      window.addEventListener("pageshow", function (e) { if (e.persisted) done(); });
+      setTimeout(done, 10000);
+    })();
+  </script>
+<script defer="" src="../../site.js?v=7180e3c351"></script>
+</head>
+<body class="page-help">
+<div aria-hidden="true" class="splash"><div class="splash-in"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAB3RJTUUH6goKDTMaX9dlmAAADnNJREFUeJzdm2msXddVx39r733GO7zBL3Zix3EdxwGcpk5SMqEOQcrQJCUdIiJAovAJCIiWL5AgRWKW0i98KIIPgIIQUotQQ/kABcUtTShNTVqRQJPUTZN4iJPafk78xnvvmfbmwz7n3fvsZ/sl7xG/eElHd9p3n7X+e621115nLdlzyy+ySlL1ZetrI9Lb5tEg6nxjNOBOmzQFxoHgHbG5/lQAM0CPIY8KEKA61x+NH7MiCV74sv58HXA/8FFgFx4Asxau15FKPACvAE8BjwPP1b8ZPAhupT/K1Tf/0krfN2oEcBPwx8Ad68fvu0L7gEeAZ+rPozItkSnLM74bHfgo8FD93uGRlHrMRiSL51PjF+wO4PPAw/VvZ4BgimqZZowO+CpwN0PbN2wclT8b6ZH3JV6eh4APAPewAgimHAIgnCl8jnd0G13wlcjgtSHHy/JVhiBI/dsyE2gc3qMMhQ/fVZbXnwQvQwPCo3hzWHLuMvUTv0D9RYV3eP/FEKWzbhHvMXL1pYCb8Y5RA5VB6WYAeG8PQ5u/WKiJBxRexjtpTACRxilch/eajotL+IYan3AHXtbnAGVEVAPA/fXAig0BwKj1rRjDvBNqZLufBgBENV7woyvc+QLQuW6/ZiCayRtZbQNAig9v4YIGOeI5FEGUIAgOB87hnMM5WCMIjWy78DL3msPQeH1dUBIRRBTaaLQxiFY467BlSVVWWFuBw4OyNmrk7RnvAzdCsONX3QQBYRIRpSlRHFIWJYNen6w3oMxzrLWIWzMAhvoku5rj8LtCIoLSGhNFpN0unakJKh2QOEswO4djBmsdrihx65iO2DAAIArRBhOGxJ027YkJPnnbHva/cJQfHDhC2BtQDHJsZXF2KZJdM20IAAQQpVBKY4IAtGHTZIffuHcvzjqe/8HrBGGIaIOoCnF2PfwAAI0PuPAkyoOgDU40k50EgIlOgjYGZwyiNIgCAbmYNADwAanSKK1BaTqtCICxVoTSGqU0ojxI3gVcZAA0GiDagFJ0Uw9AOwnRxlBpXWuARhS4te8EwAYBQACUQmREAxoA4gBjNIXyAIgokOZwt3a64AA0sanIUMVFKTqJT0XEoSEIAvqN+isF1jUx4pppgznBxtY13VZELysJjSIKvQNsNEDE4XDrcmi54BoA9TYofnVFe03opiHHZ/oERhGFAYjfJlH64jIBoM4zq9oMNEobOknAsZk+2za1iKOgdn6ND1BcNAAsnf5qExClMEbTSUJ++MYs26fapFGAUwrRtY+oAbhofICIQC08ShMEhlZkODE7QARaSTg0AdGgbO0I104XXAOAJQ1Q2qt4GBiSyDA9N8BaRycJcTL0DyIKJ+tmAuuVADp9nvMxODJepN7+vJOLo4Ao0EzPZZTW0W0NNaDxAX4nWO29zk7/jxqwOmAF8SYgfgt0omjFIUYLb83nZEXFWCvC1WGyjwatvwAv/DtfxHXyASsxsNpVkaEGaA1K0UlDBOHUYk4vq5hoR/VBqd4JVIVzzYFobRq8DhrgGfCW1DDT5O/8+/P+X8mSgE404+2Iylrm+wVz/YJNndjbvzbeUdYnwnOv/uoWYI0ACCLUDqxWZfCZG2txtrHTszPTmIAojdYapxRT3Zh+XtHLKk4t5FyxuY1pDkSNI7S1+MLSfZtHfs65VecO3zEA4g/lKKUwgcGEBmM0DijzkjIvKMsK7GjUNqIhozPVAChjQGk2jyfM9QqywnJiLuO6KycJw4CsORaLBlWXgCifRFXKa4Wzlqq0WOu3yvOBsAYfICglmDAgTiNa3RQdBoAj62X05nu4fk5VVDjnhiYiQL1CS1Rng1S9wpdNpEzPZdjKcexUn7E0pJ2GZLM+ShRVIBaU9vcP45AoDlAi5HlJ1s8psoKqOn0BVgDgHWuACMpogjikNdYiHe8wMdEiLyrmZxZwFqrK4aw/uyutlnL9tjYPa70nbxygNgYdBmybTHj+tVkUwhunBkSBYlM34c3jGmVqR6jBBAFxK6Yz3kJFEZWD1FXMzyz6BRjkWOw5cwdm2XOQVTpUqVPY2hiiOCJIEy65pMtf/dqNPHtohj/40v+StEuyQUFVWkQUQRQQhD7sKIuKIisoihJbWW//xiDG0GlFbB6LOfjdNwgUHDs1oKwcV2xuc+AVnzMUnaMQD34nJWi3uHHPpWyfSvmXZ47iHJSl9QvgynOawnINWO2OIoJohQ4CoiSiVIb7brycJFDctGuCa6/cxHefHxDGEUVREYQB7W5KkET+OXVRsjDXg8UBRV6itMIEAU4btm5q0Y4NLx9bIFTCm3MZx2YGXLN9jCe+YwiiAK39A60o8eBv3TLG7/3sNYwlhrx0/NM3D5K2Coq8xFYO26TR3WkwuFEfsOrt1Ht+pTUmDAiiiKSdcNfeLfz5voP81O5J7r3hMp45cII4icizkrSTkIy3uXRzl1YScPD1GRChqhzWgjaKMA5x2rD3fRMsDEoOn+ihHAwGJc8emuWmqyaJk4iqLDFRhnPQ6qQUOuAzt+3kyHSPbx44ya/evpOv/89xelVF2C+wlaMqvRlY65b7BAFFfQ5HhldzLF12ae+AlPHe2tSrb4OAD1w5yVQ34j9enOYbL0zzkT1TXDLRJkgi4jQmaSfE7ZQ/+vlr+ZsHP8jOyycwSUySRoRJRNxKSNsJOgq5c+8WvvPKKWYXMsqiQuP4+vdOsGtLi/fvnKTUAeOTHSY2daiCiN1XTHDv9Vv44rde4x+ePkoUaD51y+UMlGFsvE3aaZG0U8IkwgTGp9xGZFXLBffBiDIGHQSYIMCEASYMCcKQIAoJ44gojYnTmHYnxZqAB269nP8+OMOJUwP+8/snKSvHAx/azrwztMfbLDjNp2/dzmQ74NlDs3zu7qvIVUDSbTE+NUZ3U5d5Am6/fit7tnX48v43MNYxGJSoyvLikVmefPFN/vCBPWzdOoFrtXHtNtu2jvOnn7mW/S/P8PT3T1IMCv5i30EevGMnN/zYZvpBRDrZZWyqS3usTZjEqGXpdYXu/vinQGRcRH5TtNY6MARRKFEcEMQhYRQQJSFxEhGnEUkrptVOSLsJi2K464Pb+OWPbOdPvvJDTkzPM8gtJ/sVn/vYlVSiOLZY8aFrtvA7P3MVX/i3V/ni06/zW3dfSRIHvHh8QJTGTEy0+fSt2/ndT+zmr588wteePYbLcnrzGc45kjjg2dcWuXn3JL9+506u2zXJPTdcxmfv3sWh6T6//+UD9Of6SGV56cSAybGY3/74VbTSiEw0lTY4J5RFRVlYsZYK+DNEZmX7fX8LsENEXtJGhWEcurQdS5iEIPXjBxEcghMftppAM9GJ+Nj1l/LZu97HY08d5bF9r1It9FBK0O2U+27ZxoO378BaSELFl779Ix772qtURcWH917KI5/cTVZYFgYl4y1fcfvYk6/x+LePYnsDZt9aoL8wQBtNZywl6aaErYjb3r+ZvTu6OAfPHZ7lqeenKfoZvZlFytLSnWyh4oh7fnIrP3frVq7YFPOFJw7x9984RDG74GZPLUo+KHJr7dXAYdn+ib8D2KGUvBSEQZh2Yze2qSPtsZROYkhCTSs2jKUBU92QbRMxu7ak7L60RaAVf/nvR/jK/tdx/QEzby6CwNhEig1CpiYSdlySMj2Xc3R6EQYZtrKoJOKSyZTrdo7ViY+MF16b462ZProsmZ/t0V/IKLICUUKUhCStiKQVUYjC1qGvco7AWfqLGb2FAc46knZMuxNTGkMch+zY0mJxUHL8+Bxzby64xbm+FHmRW+uuBg4bRA3z8loThiGVMnz8xq38yk9fzmJWoUQoraOfV7y1WHDk5IAnvneY/S+d4uSpProomJ8bkA0KfwhyfdJWxXRecOzYPEqAqqK3MMBWjlZpOZ6X/POP5uvSLYfGUeUlC4s52SCnKCqs9VtXNiipKkeelYShQWm/cxWVZTErKfKSso443UJGWVjiNCTLSw7M9xGgGORkWUllHY7m2cKyOMBXxZWVIxX41oG3eOmNBeb6Jf2sYjGr6GUlg6wiLyrEWoyz2LxkYTEjGxQUhQXn6DsvgDYarQTr/FZUFCXUQUoQFGijEIHCOsrSUhYVVekvXwsh4OqI0lVUpWPQLxHlNcBHkz6idHXBZ5FXHqy8QhuF0QrnoCgqyrwGtT6CL48DkCWU+/MDDhaWl+u8m9RBRFOqIpVntldPWi5jGlzhozCRCqn9iKtPiHhloMhtnQihLn9x9Rjnt+qGyfrWlfWnTBlJhTUVM24kkKksHvCqQhWWTGSJb2sdzg3n9RqAAqFwUFpLmGcV1mUE/dIzP8KcbV6tW46+dfX5xsNl3UjCZin2qm8OiPUBUKOGo+GZH9McmkaUs/64clgvywK5eq3OOAOMCF+Ko0AaExBmgBnnSMvSYW1JkTeF4SPJjZFCpeYmZzB9mtgrMXn2XMnIHCvlOlab+zj9PqNz+y9napmbQknpIbziYCsOW1m01I+gzzhENOrJiOqNMr2CTOdi8qyCrJj1PQsCy8aeNmZ5MYlF0OBewXeXqDrHhMV3Wny4MTK3bIYz51/K9Jzj3qvh/exj3k6u7zxjhz83h4Cn6s/KyLBQ8nF8h8Vozf155pS3x+eFp0a2x+vXpUJJhS8d3YevpS254GVz606NTPuoy2SpAYDhOj6CB6B5+vjeWt+zU1MqD15GqGVrAGiKiJ/B99g8xMXRMNFQgZfl83gZDXXDxGhStOmvexjfYzPaMvNe1QTHUPh/xcsGI72EoymxRk0svrdmtGlqg5TQvy1qmqYa4e+pv1/eNHVaVni0q+oehm1zjU94L7XNNQvWtM3BSm1zK6TFR0F4GPhHho2TG10LRrfw1TVOnuXBSNM0pesJ7uS93zq7YoX1uR6MuHripnn6uZFJN3LzdENN83S54j9qWs2TocZjjram90672Uaht90+/3+WLxRcvGk34AAAAABJRU5ErkJggg=="/><span class="splash-name">RamanSuite</span><span class="splash-bar"><i></i></span></div></div>
+<a class="skip" href="#main">सामग्री पर जाएँ</a>
+<header class="site-head">
+<div class="head-in">
+<a aria-label="RamanSuite मुखपृष्ठ" class="brand" href="../../hi/"><img alt="" class="brand-logo" height="30" src="../../assets/logo.png" width="30"/><span>RamanSuite</span></a>
+<span class="brand-sub">रामन स्पेक्ट्रोस्कोपी विश्लेषण</span>
+<nav aria-label="मुख्य" class="nav" id="site-nav">
+<ul class="nav-list">
+<li><a class="nav-a" data-nav="home" href="../../hi/">मुखपृष्ठ</a></li>
+<li class="dd">
+<a class="nav-a" data-nav="features" href="../../hi/features/">विशेषताएँ</a>
+<button aria-controls="dd-features" aria-expanded="false" aria-label="विशेषताओं के बारे में और" class="dd-btn" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="14"><path d="m6.5 11 7.5 7.5 7.5-7.5"></path></svg></button>
+<div class="dd-menu" id="dd-features"><a href="../../hi/features/spectral-processing/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M3 14h5l2.5-5 3 10 2.5-8 2 3h7"></path></svg><span>स्पेक्ट्रल प्रोसेसिंग</span></a><a href="../../hi/features/peak-fitting/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M3 21.5c4.5 0 5.8-1.4 7.2-6.5S12.4 6 14 6s2.4 4 3.8 9 2.7 6.5 7.2 6.5"></path></svg><span>पीक फिटिंग</span></a><a href="../../hi/features/guided-optimisation/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="m5 14.5 6 6L23 8"></path></svg><span>निर्देशित ऑप्टिमाइज़ेशन</span></a><a href="../../hi/features/background-modelling/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M3 19c4.5 0 5.5-9 8.5-9s4 6 6.5 6 3-3.5 7-3.5"></path><path d="M3 23h22" stroke-dasharray="2.2 2.6"></path></svg><span>बैकग्राउंड मॉडलिंग</span></a><a href="../../hi/features/snapshots-comparison/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><rect height="13" rx="2" width="13" x="10" y="10"></rect><path d="M6 18V7a2 2 0 0 1 2-2h10"></path></svg><span>स्नैपशॉट और तुलना</span></a><a href="../../hi/features/peak-tracking/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M11 5.8a3 3 0 0 1 6 0v10.8a5.2 5.2 0 1 1-6 0z"></path><path d="M14 10.5v9"></path><circle cx="14" cy="20.4" r="1.9"></circle></svg><span>तापमान विश्लेषण</span></a><a href="../../hi/features/phonon-physics/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="m14 3.5 9.5 5.3v10.4L14 24.5l-9.5-5.3V8.8z"></path><path d="M4.5 8.8 14 14l9.5-5.2M14 14v10.5"></path></svg><span>फ़ोनॉन भौतिकी</span></a><a href="../../hi/features/figures/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 4v19.5h20"></path><path d="M9 19.5v-6M13 19.5v-10M17 19.5v-4.5M21 19.5V8"></path></svg><span>प्रकाशन योग्य चित्र</span></a><a href="../../hi/features/reporting/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 4 3.5 9.5 14 15l10.5-5.5z"></path><path d="m3.5 14 10.5 5.5L24.5 14M3.5 18.5 14 24l10.5-5.5"></path></svg><span>पुनरुत्पादनीय कार्यप्रवाह</span></a><a href="../../hi/features/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"></path></svg><span>सभी विशेषताएँ</span></a></div>
+</li>
+<li class="dd">
+<a class="nav-a" data-nav="docs" href="../../docs/">प्रलेखन</a>
+<button aria-controls="dd-docs" aria-expanded="false" aria-label="और प्रलेखन" class="dd-btn" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="14"><path d="m6.5 11 7.5 7.5 7.5-7.5"></path></svg></button>
+<div class="dd-menu" id="dd-docs"><a href="../../docs/start.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg><span>इंस्टॉल करना और शुरू करना</span></a><a href="../../docs/tour.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M3.5 8.5a2 2 0 0 1 2-2h5l2.2 2.5h9.8a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2z"></path><path d="M3.5 12.5h21"></path></svg><span>आपका पहला विश्लेषण</span></a><a href="../../docs/fit.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M3 21.5c4.5 0 5.8-1.4 7.2-6.5S12.4 6 14 6s2.4 4 3.8 9 2.7 6.5 7.2 6.5"></path></svg><span>फिटिंग</span></a><a href="../../docs/shapes.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M3 18h3.5l2-4 2 6 3-14 3.2 14 2-7 1.8 5H25"></path></svg><span>लाइन आकार और बैकग्राउंड</span></a><a href="../../docs/models.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="m14 3.5 9.5 5.3v10.4L14 24.5l-9.5-5.3V8.8z"></path><path d="M4.5 8.8 14 14l9.5-5.2M14 14v10.5"></path></svg><span>भौतिक मॉडल</span></a><a href="../../docs/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 7.5c-2.6-2-6-2.6-9.5-2v15c3.5-.6 6.9 0 9.5 2 2.6-2 6-2.6 9.5-2v-15c-3.5-.6-6.9 0-9.5 2z"></path><path d="M14 7.5v15"></path></svg><span>संपूर्ण प्रलेखन</span></a></div>
+</li>
+<li><a class="nav-a" data-nav="tutorials" href="../../hi/tutorials/">ट्यूटोरियल</a></li>
+<li><a class="nav-a" data-nav="examples" href="../../hi/examples/">उदाहरण</a></li>
+<li class="dd">
+<a aria-current="page" class="nav-a" data-nav="help" href="../../hi/help/">सहायता</a>
+<button aria-controls="dd-help" aria-expanded="false" aria-label="और सहायता" class="dd-btn" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="14"><path d="m6.5 11 7.5 7.5 7.5-7.5"></path></svg></button>
+<div class="dd-menu" id="dd-help"><a href="../../hi/help/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><circle cx="14" cy="14" r="10.5"></circle><path d="M10.9 11.1a3.3 3.3 0 0 1 6.4 1.1c0 2.3-3.3 2.8-3.3 4.9"></path><path d="M14 20.6v.2"></path></svg><span>सहायता और सामान्य प्रश्न</span></a><a href="../../docs/troubleshooting.html"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><circle cx="14" cy="14" r="10.5"></circle><path d="M14 12.5v7M14 8.6v.2"></path></svg><span>सामान्य समस्याएँ</span></a><a href="../../hi/contact/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><rect height="15" rx="2" width="20" x="4" y="6.5"></rect><path d="m4.5 7.5 9.5 7.5 9.5-7.5"></path></svg><span>संपर्क और सहयोग</span></a><a href="../../hi/changelog/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><circle cx="14" cy="14" r="10.5"></circle><path d="M14 8v6l4.2 2.6"></path></svg><span>नया क्या है</span></a><a href="../../hi/citation/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M6 21v-6.3c0-4.3 2-7 5-8.2M6 14.7h5V21H6zM16 21v-6.3c0-4.3 2-7 5-8.2M16 14.7h5V21h-5z"></path></svg><span>RamanSuite का उद्धरण दें</span></a></div>
+</li>
+</ul>
+<div class="nav-extra">
+<a class="nav-a" href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
+<a class="nav-a" data-nav="citation" href="../../hi/citation/">उद्धरण और श्रेय</a>
+<a class="btn btn-pri wide" href="../../hi/download/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>डाउनलोड करें</a>
+<div aria-label="रूप" class="appearance" role="group">
+<span>रूप</span>
+<button aria-label="हल्की थीम" data-set-theme="light" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><circle cx="14" cy="14" r="4.5"></circle><path d="M14 3v2.5M14 22.5V25M3 14h2.5M22.5 14H25M6.2 6.2 8 8M20 20l1.8 1.8M6.2 21.8 8 20M20 8l1.8-1.8"></path></svg></button>
+<button aria-label="गहरी थीम" data-set-theme="dark" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><path d="M22.5 16.6A9.5 9.5 0 0 1 11.4 5.5a9.5 9.5 0 1 0 11.1 11.1z"></path></svg></button>
+<button aria-label="सीपिया थीम" data-set-theme="sepia" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><path d="M5 5.5h11.5a3.5 3.5 0 0 1 3.5 3.5v14H8.5A3.5 3.5 0 0 1 5 19.5z"></path><path d="M20 9h3v14h-3M9 10.5h7M9 14h7"></path></svg></button>
+</div>
+</div>
+</nav>
+<div class="head-act">
+<a class="btn btn-sec gh" href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
+<a class="btn btn-pri dl" href="../../hi/download/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>डाउनलोड करें</a>
+<a aria-label="प्रलेखन में खोजें" class="icon-btn" href="../../docs/#find"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><circle cx="12.5" cy="12.5" r="7.5"></circle><path d="m18 18 6 6"></path></svg></a>
+<div class="lang dd" translate="no"><button aria-controls="dd-lang" aria-expanded="false" aria-label="Language: हिन्दी" class="lang-btn dd-btn" type="button"><svg aria-hidden="true" class="ic" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewbox="0 0 28 28" width="20"><circle cx="14" cy="14" r="10.5"></circle><path d="M3.5 14h21M14 3.5c3 3 4.4 6.6 4.4 10.5S17 21.5 14 24.5M14 3.5C11 6.5 9.6 10.1 9.6 14s1.4 7.5 4.4 10.5"></path></svg><span class="lang-code">HI</span></button><div class="dd-menu lang-menu" id="dd-lang"><a href="../../help/" hreflang="en" lang="en"><span>English</span><small>English</small></a><a aria-current="true" href="../../hi/help/" hreflang="hi" lang="hi"><span>हिन्दी</span><small>Hindi</small></a><a href="../../zh/help/" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span><small>Chinese (Simplified)</small></a><a href="../../ja/help/" hreflang="ja" lang="ja"><span>日本語</span><small>Japanese</small></a><a href="../../de/help/" hreflang="de" lang="de"><span>Deutsch</span><small>German</small></a><a href="../../fr/help/" hreflang="fr" lang="fr"><span>Français</span><small>French</small></a><a href="../../es/help/" hreflang="es" lang="es"><span>Español</span><small>Spanish</small></a></div></div>
+<button aria-label="थीम बदलें" class="icon-btn theme-btn" title="थीम: हल्की, गहरी या सीपिया" type="button">
+<span class="t-light"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><circle cx="14" cy="14" r="4.5"></circle><path d="M14 3v2.5M14 22.5V25M3 14h2.5M22.5 14H25M6.2 6.2 8 8M20 20l1.8 1.8M6.2 21.8 8 20M20 8l1.8-1.8"></path></svg></span><span class="t-dark"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><path d="M22.5 16.6A9.5 9.5 0 0 1 11.4 5.5a9.5 9.5 0 1 0 11.1 11.1z"></path></svg></span><span class="t-sepia"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><path d="M5 5.5h11.5a3.5 3.5 0 0 1 3.5 3.5v14H8.5A3.5 3.5 0 0 1 5 19.5z"></path><path d="M20 9h3v14h-3M9 10.5h7M9 14h7"></path></svg></span>
+</button>
+<button aria-controls="site-nav" aria-expanded="false" aria-label="मेनू" class="icon-btn menu-btn" type="button">
+<span class="m-open"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="24"><path d="M4 8h20M4 14h20M4 20h20"></path></svg></span><span class="m-close"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="24"><path d="m7 7 14 14M21 7 7 21"></path></svg></span>
+</button>
+</div>
+</div>
+</header>
+<main id="main">
+<section class="page-head"><div class="wrap">
+<p class="eyebrow">सहायता केंद्र</p>
+<h1>हम कैसे मदद कर सकते हैं?</h1>
+<p class="lede">सामान्य प्रश्नों में खोजें, प्रलेखन पढ़ें, या RamanSuite बनाने वालों के साथ एक पुनरुत्पादनीय समस्या साझा करें।</p>
+<label class="find big"><span class="sr">प्रश्नों में खोजें</span><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><circle cx="12.5" cy="12.5" r="7.5"></circle><path d="m18 18 6 6"></path></svg><input data-autofocus="" data-find="" placeholder="इंस्टॉलेशन, फ़ाइल फ़ॉर्मेट, फिटिंग खोजें…" type="search"/><kbd>Ctrl K</kbd></label>
+</div></section>
+<div class="wrap">
+<div class="cards c3">
+<a class="card" href="../../docs/"><span class="card-top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="30"><path d="M14 7.5c-2.6-2-6-2.6-9.5-2v15c3.5-.6 6.9 0 9.5 2 2.6-2 6-2.6 9.5-2v-15c-3.5-.6-6.9 0-9.5 2z"></path><path d="M14 7.5v15"></path></svg><span class="card-title">प्रलेखन पढ़ें</span></span>
+<span class="card-text">इंस्टॉलेशन, हर चरण का चरण-दर-चरण विवरण और मॉडल संदर्भ।</span>
+<span class="card-act">प्रलेखन खोलें<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="m11 6.5 7.5 7.5-7.5 7.5"></path></svg></span></a>
+<a class="card" href="https://github.com/shubham-farswan/RamanSuite/issues/new?template=bug.yml"><span class="card-top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="30"><path d="M10 11a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0z"></path><path d="M14 11v10M10 14H5M18 14h5M10 19H5.5M18 19h4.5M11 7.2 9 4.5M17 7.2l2-2.7M10.5 10h7"></path></svg><span class="card-title">बग रिपोर्ट करें</span></span>
+<span class="card-text">बताएँ कि आपने क्या किया, क्या अपेक्षा थी और क्या हुआ, संस्करण और एक सुरक्षित नमूना फ़ाइल के साथ।</span>
+<span class="card-act">GitHub Issues<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="m11 6.5 7.5 7.5-7.5 7.5"></path></svg></span></a>
+<a class="card" href="../../hi/contact/"><span class="card-top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="30"><rect height="15" rx="2" width="20" x="4" y="6.5"></rect><path d="m4.5 7.5 9.5 7.5 9.5-7.5"></path></svg><span class="card-title">संपर्क और प्रतिक्रिया</span></span>
+<span class="card-text">प्रश्न, विशेषताओं के विचार, या कोई सहयोग।</span>
+<span class="card-act">संपर्क पृष्ठ<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="m11 6.5 7.5 7.5-7.5 7.5"></path></svg></span></a>
+</div>
+<section aria-labelledby="faq-title" class="faq" id="faq">
+<h2 class="section-title" id="faq-title">अक्सर पूछे जाने वाले प्रश्न</h2>
+<div class="faq-group">
+<h3>RamanSuite के बारे में</h3>
+<details data-k="what is ramansuite about overview series temperature pressure ramansuite क्या है? तापमान, दबाव, क्षेत्र, डोपिंग या आपके अपने किसी चर के सापेक्ष ली गई रामन स्पेक्ट्रा की श्रृंखला का विश्लेषण करने वाला एक डेस्कटॉप प्रोग्राम। यह श्रृंखला पढ़ता है, उसे सुधारता है, लाइन आकार फिट करता है, हर पीक को ट्रैक करता है, भौतिकी फिट करता है, चित्र बनाता है और रिपोर्ट लिखता है, सब एक ही प्रोजेक्ट में। देखें विशेषताएँ ।" id="what"><summary>RamanSuite क्या है?</summary><div>
+<p>तापमान, दबाव, क्षेत्र, डोपिंग या आपके अपने किसी चर के सापेक्ष ली गई रामन स्पेक्ट्रा की श्रृंखला का विश्लेषण करने वाला एक डेस्कटॉप प्रोग्राम। यह श्रृंखला पढ़ता है, उसे सुधारता है, लाइन आकार फिट करता है, हर पीक को ट्रैक करता है, भौतिकी फिट करता है, चित्र बनाता है और रिपोर्ट लिखता है, सब एक ही प्रोजेक्ट में। देखें <a href="../../hi/features/">विशेषताएँ</a>।</p></div></details>
+<details data-k="who makes it author lab iit delhi team इसे कौन बनाता है? shubham farswan और डॉ. kaushik sen, q² lab, department of physics, iit delhi में। अधिक जानकारी परिचय पृष्ठ पर।" id="who"><summary>इसे कौन बनाता है?</summary><div>
+<p>Shubham Farswan और डॉ. Kaushik Sen, Q² Lab, Department of Physics, IIT Delhi में। अधिक जानकारी <a href="../../hi/about/">परिचय</a> पृष्ठ पर।</p></div></details>
+<details data-k="matlab version difference python old यह matlab संस्करण से कैसे अलग है? ramansuite एक matlab प्रोग्राम के रूप में शुरू हुआ। संस्करण 1.0.0 वही प्रोग्राम है जिसे python में फिर से लिखा गया है: वही चरण, उपकरण और सूत्र, पंक्ति-दर-पंक्ति लाए गए और matlab संस्करण के परिणामों से जाँचे गए। इसे matlab की आवश्यकता नहीं है, और इसकी विंडो बहुत तेज़ है। देखें नया क्या है ।" id="matlab"><summary>यह MATLAB संस्करण से कैसे अलग है?</summary><div>
+<p>RamanSuite एक MATLAB प्रोग्राम के रूप में शुरू हुआ। संस्करण 1.0.0 वही प्रोग्राम है जिसे Python में फिर से लिखा गया है: वही चरण, उपकरण और सूत्र, पंक्ति-दर-पंक्ति लाए गए और MATLAB संस्करण के परिणामों से जाँचे गए। इसे MATLAB की आवश्यकता नहीं है, और इसकी विंडो बहुत तेज़ है। देखें <a href="../../hi/changelog/">नया क्या है</a>।</p></div></details>
+<details data-k="license use work terms commercial mit open source free क्या मैं इसे अपने काम में उपयोग कर सकता हूँ? क्या यह निःशुल्क है? हाँ। ramansuite mit लाइसेंस के अंतर्गत निःशुल्क और ओपन सोर्स सॉफ़्टवेयर है: आप इसे उपयोग, कॉपी, संशोधित और साझा कर सकते हैं, व्यावसायिक काम में भी, बशर्ते कॉपीराइट और लाइसेंस सूचना साथ रहे। पूरा पाठ लाइसेंस पृष्ठ पर है।" id="use"><summary>क्या मैं इसे अपने काम में उपयोग कर सकता हूँ? क्या यह निःशुल्क है?</summary><div>
+<p>हाँ। RamanSuite MIT लाइसेंस के अंतर्गत निःशुल्क और ओपन सोर्स सॉफ़्टवेयर है: आप इसे उपयोग, कॉपी, संशोधित और साझा कर सकते हैं, व्यावसायिक काम में भी, बशर्ते कॉपीराइट और लाइसेंस सूचना साथ रहे। पूरा पाठ <a href="../../license/">लाइसेंस</a> पृष्ठ पर है।</p></div></details>
+</div>
+<div class="faq-group">
+<h3>इंस्टॉल करना</h3>
+<details data-k="platforms systems windows mac linux matlab requirements supported कौन-से प्लेटफ़ॉर्म समर्थित हैं? क्या मुझे matlab चाहिए? 64-बिट windows 10 और 11। न matlab चाहिए न python: इंस्टॉलर ramansuite की ज़रूरत की हर चीज़ साथ लाता है। देखें आवश्यकताएँ ।" id="platforms"><summary>कौन-से प्लेटफ़ॉर्म समर्थित हैं? क्या मुझे MATLAB चाहिए?</summary><div>
+<p>64-बिट Windows 10 और 11। न MATLAB चाहिए न Python: इंस्टॉलर RamanSuite की ज़रूरत की हर चीज़ साथ लाता है। देखें <a href="../../hi/download/#requirements">आवश्यकताएँ</a>।</p></div></details>
+<details data-k="windows protected smartscreen safe installer signed run anyway windows कहता है कि उसने मेरे pc को सुरक्षित किया। क्या इंस्टॉलर सुरक्षित है? इंस्टॉलर अभी किसी प्रमाणपत्र से हस्ताक्षरित नहीं है, इसलिए windows smartscreen उसे नहीं पहचानता। अधिक जानकारी पर क्लिक करें, फिर फिर भी चलाएँ पर। इसे केवल इसी साइट से या प्रोजेक्ट के github रिलीज़ से डाउनलोड करें।" id="smartscreen"><summary>Windows कहता है कि उसने मेरे PC को सुरक्षित किया। क्या इंस्टॉलर सुरक्षित है?</summary><div>
+<p>इंस्टॉलर अभी किसी प्रमाणपत्र से हस्ताक्षरित नहीं है, इसलिए Windows SmartScreen उसे नहीं पहचानता। <b>अधिक जानकारी</b> पर क्लिक करें, फिर <b>फिर भी चलाएँ</b> पर। इसे केवल इसी साइट से या प्रोजेक्ट के GitHub रिलीज़ से डाउनलोड करें।</p></div></details>
+<details data-k="first start slow normal launch पहली बार शुरू होने में देर लगती है। क्या यह सामान्य है? हाँ: इंस्टॉल करने के बाद पहली शुरुआत में अधिक समय लगता है जब windows नई फ़ाइलों की जाँच करता है। अगली शुरुआतें तेज़ होती हैं। देखें सामान्य समस्याएँ ।" id="slow-start"><summary>पहली बार शुरू होने में देर लगती है। क्या यह सामान्य है?</summary><div>
+<p>हाँ: इंस्टॉल करने के बाद पहली शुरुआत में अधिक समय लगता है जब Windows नई फ़ाइलों की जाँच करता है। अगली शुरुआतें तेज़ होती हैं। देखें <a href="../../docs/troubleshooting.html">सामान्य समस्याएँ</a>।</p></div></details>
+<details data-k="update uninstall remove upgrade मैं इसे अपडेट या अनइंस्टॉल कैसे करूँ? अपडेट करने के लिए पुरानी प्रति को सेटिंग्स › ऐप्स से अनइंस्टॉल करें और नई इंस्टॉल करें; आपके प्रोजेक्ट और सेटिंग्स बने रहते हैं। हटाने के लिए इसे सेटिंग्स › ऐप्स से अनइंस्टॉल करें।" id="update"><summary>मैं इसे अपडेट या अनइंस्टॉल कैसे करूँ?</summary><div>
+<p>अपडेट करने के लिए पुरानी प्रति को <b>सेटिंग्स › ऐप्स</b> से अनइंस्टॉल करें और नई इंस्टॉल करें; आपके प्रोजेक्ट और सेटिंग्स बने रहते हैं। हटाने के लिए इसे <b>सेटिंग्स › ऐप्स</b> से अनइंस्टॉल करें।</p></div></details>
+</div>
+<div class="faq-group">
+<h3>डेटा</h3>
+<details data-k="file formats read txt csv dat asc wdf renishaw horiba witec spc jcamp यह कौन-से फ़ाइल फ़ॉर्मेट पढ़ सकता है? दो या अधिक कॉलम वाली टेक्स्ट फ़ाइलें: .txt , .csv , .dat , .asc , .prn , .tsv और .xy । renishaw .wdf , horiba labspec, witec, spc या jcamp जैसे उपकरण फ़ॉर्मेट के लिए उपकरण के सॉफ़्टवेयर से टेक्स्ट में निर्यात करें, या अपना रीडर जोड़ें ( extending ramansuite )।" id="formats"><summary>यह कौन-से फ़ाइल फ़ॉर्मेट पढ़ सकता है?</summary><div>
+<p>दो या अधिक कॉलम वाली टेक्स्ट फ़ाइलें: <code>.txt</code>, <code>.csv</code>, <code>.dat</code>, <code>.asc</code>, <code>.prn</code>, <code>.tsv</code> और <code>.xy</code>। Renishaw <code>.wdf</code>, HORIBA LabSpec, WITec, SPC या JCAMP जैसे उपकरण फ़ॉर्मेट के लिए उपकरण के सॉफ़्टवेयर से टेक्स्ट में निर्यात करें, या अपना रीडर जोड़ें (<a href="../../docs/extending.html">Extending RamanSuite</a>)।</p></div></details>
+<details data-k="temperature file name rules metadata variable इसे हर स्पेक्ट्रम का तापमान कैसे पता चलता है? फ़ाइल के नाम से, नियमों के अनुसार: tfo_633nm_10k.txt को 10 k पढ़ा जाता है। नियम metadata rules… में बदलें, या स्पेक्ट्रा तालिका में मान लिखें। देखें file names and variables ।" id="temperature"><summary>इसे हर स्पेक्ट्रम का तापमान कैसे पता चलता है?</summary><div>
+<p>फ़ाइल के नाम से, नियमों के अनुसार: <code>TFO_633nm_10K.txt</code> को 10 K पढ़ा जाता है। नियम <b>Metadata rules…</b> में बदलें, या स्पेक्ट्रा तालिका में मान लिखें। देखें <a href="../../docs/variables.html">File names and variables</a>।</p></div></details>
+<details data-k="different grids wavenumber regrid मेरे स्पेक्ट्रा अलग-अलग वेवनंबर ग्रिड पर हैं। 1 data में regrid चुनें और फ़ोल्डर फिर से स्कैन करें। देखें 1 data ।" id="grids"><summary>मेरे स्पेक्ट्रा अलग-अलग वेवनंबर ग्रिड पर हैं।</summary><div>
+<p>1 Data में <b>Regrid</b> चुनें और फ़ोल्डर फिर से स्कैन करें। देखें <a href="../../docs/data.html">1 Data</a>।</p></div></details>
+</div>
+<div class="faq-group">
+<h3>फिटिंग</h3>
+<details data-k="line shapes lorentzian gaussian voigt fano dho breit wigner background कौन-कौन से लाइन आकार उपलब्ध हैं? लॉरेंट्ज़ियन, गॉसियन, voigt, स्यूडो-voigt, fano, dho और breit-wigner पीक, और स्थिरांक से घनीय तक के बैकग्राउंड, mfl, घात नियम और अधिक। देखें line shapes and backgrounds ।" id="shapes"><summary>कौन-कौन से लाइन आकार उपलब्ध हैं?</summary><div>
+<p>लॉरेंट्ज़ियन, गॉसियन, Voigt, स्यूडो-Voigt, Fano, DHO और Breit-Wigner पीक, और स्थिरांक से घनीय तक के बैकग्राउंड, MFL, घात नियम और अधिक। देखें <a href="../../docs/shapes.html">Line shapes and backgrounds</a>।</p></div></details>
+<details data-k="own shape formula custom component क्या मैं ऐसा आकार फिट कर सकता हूँ जो सूची में नहीं है? हाँ: 3 fit › new component… , इसे सूत्र के रूप में लिखें, और x के अलावा हर प्रतीक एक फिट किया जाने वाला पैरामीटर बन जाता है। देखें extending ramansuite ।" id="own-shape"><summary>क्या मैं ऐसा आकार फिट कर सकता हूँ जो सूची में नहीं है?</summary><div>
+<p>हाँ: <b>3 Fit › New component…</b>, इसे सूत्र के रूप में लिखें, और x के अलावा हर प्रतीक एक फिट किया जाने वाला पैरामीटर बन जाता है। देखें <a href="../../docs/extending.html">Extending RamanSuite</a>।</p></div></details>
+<details data-k="fit fail converge good bad residual bound error aic मेरा फिट अभिसरित क्यों नहीं होता, और कैसे जानूँ कि फिट अच्छा है? समझदार मानों से शुरू करें (seed from data, या पीकों को खींचकर सही जगह रखें), सीमाएँ भौतिक रखें, और बड़ा बैकग्राउंड हो तो पहले उसे फिट करें। फिर details… में अवशेष, r², χ²ᵣ, aic और मानक त्रुटियाँ देखें, और सीमा पर अटके पैरामीटरों पर ध्यान दें। देखें fitting: errors and good practice ।" id="converge"><summary>मेरा फिट अभिसरित क्यों नहीं होता, और कैसे जानूँ कि फिट अच्छा है?</summary><div>
+<p>समझदार मानों से शुरू करें (Seed from data, या पीकों को खींचकर सही जगह रखें), सीमाएँ भौतिक रखें, और बड़ा बैकग्राउंड हो तो पहले उसे फिट करें। फिर <b>Details…</b> में अवशेष, R², χ²ᵣ, AIC और मानक त्रुटियाँ देखें, और सीमा पर अटके पैरामीटरों पर ध्यान दें। देखें <a href="../../docs/fitting.html">Fitting: errors and good practice</a>।</p></div></details>
+<details data-k="gpu speed cores threads hardware क्या यह gpu का उपयोग करता है? नहीं। फिटिंग प्रोसेसर पर, उसके कोर का उपयोग करके चलती है; edit › hardware and speed… तय करता है कि कितने। देखें hardware and speed ।" id="gpu"><summary>क्या यह GPU का उपयोग करता है?</summary><div>
+<p>नहीं। फिटिंग प्रोसेसर पर, उसके कोर का उपयोग करके चलती है; <b>Edit › Hardware and speed…</b> तय करता है कि कितने। देखें <a href="../../docs/hardware.html">Hardware and speed</a>।</p></div></details>
+<details data-k="export parameters figures table origin excel copy मैं फिट पैरामीटर और चित्र कैसे निर्यात करूँ? 4 peaks में copy तालिका को origin या excel के लिए कॉलम के रूप में क्लिपबोर्ड पर रखता है, और export… उसे फ़ाइल में लिखता है। चित्र 6 figures से export (ctrl+e) द्वारा निर्यात होते हैं, कॉलम या पूरे पृष्ठ के आकार में। देखें 4 peaks और 6 figures ।" id="export"><summary>मैं फिट पैरामीटर और चित्र कैसे निर्यात करूँ?</summary><div>
+<p>4 Peaks में <b>Copy</b> तालिका को Origin या Excel के लिए कॉलम के रूप में क्लिपबोर्ड पर रखता है, और <b>Export…</b> उसे फ़ाइल में लिखता है। चित्र 6 Figures से <b>Export</b> (Ctrl+E) द्वारा निर्यात होते हैं, कॉलम या पूरे पृष्ठ के आकार में। देखें <a href="../../docs/peaks.html">4 Peaks</a> और <a href="../../docs/figures.html">6 Figures</a>।</p></div></details>
+</div>
+<div class="faq-group">
+<h3>भौतिकी और प्रोजेक्ट</h3>
+<details data-k="physics models klemens balkanski anharmonic spectral weight यह कौन-से भौतिक मॉडल फिट कर सकता है? तापमान के सापेक्ष पीक के विस्थापन और चौड़ाई के लिए क्लेमेंस तीन-फ़ोनॉन और बाल्कान्स्की चार-फ़ोनॉन एनहार्मोनिक क्षय, किसी बैंड का स्पेक्ट्रल भार, और ट्रैक किए गए मानों पर आपका कोई भी मॉडल, हर पीक फिट की अनिश्चितता से भारित। देखें physics models ।" id="physics"><summary>यह कौन-से भौतिक मॉडल फिट कर सकता है?</summary><div>
+<p>तापमान के सापेक्ष पीक के विस्थापन और चौड़ाई के लिए क्लेमेंस तीन-फ़ोनॉन और बाल्कान्स्की चार-फ़ोनॉन एनहार्मोनिक क्षय, किसी बैंड का स्पेक्ट्रल भार, और ट्रैक किए गए मानों पर आपका कोई भी मॉडल, हर पीक फिट की अनिश्चितता से भारित। देखें <a href="../../docs/models.html">Physics models</a>।</p></div></details>
+<details data-k="results saved project folder where मेरे परिणाम कहाँ सहेजे जाते हैं? आपके चुने हुए प्रोजेक्ट फ़ोल्डर में, हर चरण का एक उप-फ़ोल्डर, काम के साथ-साथ सहेजा जाता है। देखें projects and files ।" id="saved"><summary>मेरे परिणाम कहाँ सहेजे जाते हैं?</summary><div>
+<p>आपके चुने हुए प्रोजेक्ट फ़ोल्डर में, हर चरण का एक उप-फ़ोल्डर, काम के साथ-साथ सहेजा जाता है। देखें <a href="../../docs/projects.html">Projects and files</a>।</p></div></details>
+<details data-k="open projects matlab version mat old क्या मैं matlab संस्करण के प्रोजेक्ट खोल सकता हूँ? हाँ। प्रोजेक्ट फ़ोल्डर जैसे हैं वैसे ही खुलते हैं; जो डेटा matlab संस्करण .mat फ़ाइलों में रखता था, उसे एक बार matlab चाहिए ताकि उसे पोर्टेबल रूप में निर्यात किया जा सके।" id="old-projects"><summary>क्या मैं MATLAB संस्करण के प्रोजेक्ट खोल सकता हूँ?</summary><div>
+<p>हाँ। प्रोजेक्ट फ़ोल्डर जैसे हैं वैसे ही खुलते हैं; जो डेटा MATLAB संस्करण <code>.mat</code> फ़ाइलों में रखता था, उसे एक बार MATLAB चाहिए ताकि उसे पोर्टेबल रूप में निर्यात किया जा सके।</p></div></details>
+</div>
+<div class="faq-group">
+<h3>समस्याएँ बताना और उद्धरण देना</h3>
+<details data-k="report problem bug crash issue मैं किसी समस्या की रिपोर्ट कैसे करूँ? github पर बग रिपोर्ट खोलें, या प्रोग्राम में help › report a problem… का उपयोग करें। संस्करण, windows संस्करण, कदम, त्रुटि का पाठ और, संभव हो तो, एक छोटी नमूना फ़ाइल दें। गोपनीय डेटा, व्यक्तिगत विवरण या पासवर्ड अपलोड न करें।" id="bug"><summary>मैं किसी समस्या की रिपोर्ट कैसे करूँ?</summary><div>
+<p><a href="https://github.com/shubham-farswan/RamanSuite/issues/new?template=bug.yml">GitHub पर बग रिपोर्ट</a> खोलें, या प्रोग्राम में <b>Help › Report a problem…</b> का उपयोग करें। संस्करण, Windows संस्करण, कदम, त्रुटि का पाठ और, संभव हो तो, एक छोटी नमूना फ़ाइल दें। गोपनीय डेटा, व्यक्तिगत विवरण या पासवर्ड अपलोड न करें।</p></div></details>
+<details data-k="question suggest feature idea discussions मैं प्रश्न कैसे पूछूँ या कोई विशेषता कैसे सुझाऊँ? प्रोजेक्ट के github discussions में: प्रश्नों के लिए q&amp;a, विशेषताओं के लिए ideas। देखें संपर्क ।" id="ideas"><summary>मैं प्रश्न कैसे पूछूँ या कोई विशेषता कैसे सुझाऊँ?</summary><div>
+<p>प्रोजेक्ट के <a href="https://github.com/shubham-farswan/RamanSuite/discussions">GitHub Discussions</a> में: प्रश्नों के लिए Q&amp;A, विशेषताओं के लिए Ideas। देखें <a href="../../hi/contact/">संपर्क</a>।</p></div></details>
+<details data-k="cite citation reference paper bibtex मुझे ramansuite का उद्धरण कैसे देना चाहिए? जब तक उद्धृत करने के लिए कोई शोधपत्र नहीं है, कृपया प्रोग्राम का ही उद्धरण दें: s. farswan and k. sen, ramansuite , version 1.0.0, q² lab, department of physics, iit delhi (2026)। उद्धरण पृष्ठ पर यह bibtex सहित कॉपी करने के लिए तैयार है।" id="cite"><summary>मुझे RamanSuite का उद्धरण कैसे देना चाहिए?</summary><div>
+<p>जब तक उद्धृत करने के लिए कोई शोधपत्र नहीं है, कृपया प्रोग्राम का ही उद्धरण दें: S. Farswan and K. Sen, <i>RamanSuite</i>, version 1.0.0, Q² Lab, Department of Physics, IIT Delhi (2026)। <a href="../../hi/citation/">उद्धरण पृष्ठ</a> पर यह BibTeX सहित कॉपी करने के लिए तैयार है।</p></div></details>
+</div>
+<p class="none" hidden="">कोई प्रश्न मेल नहीं खाता। <a href="../../docs/">प्रलेखन</a> देखें, या <a href="https://github.com/shubham-farswan/RamanSuite/discussions">GitHub पर पूछें</a>।</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+<div class="foot-in">
+<div class="foot-brand">
+<a class="brand" href="../../hi/"><img alt="" class="brand-logo" height="28" src="../../assets/logo.png" width="28"/><span>RamanSuite</span></a>
+<p>संघनित पदार्थ, सामग्री और उपकरण अनुसंधान के लिए रामन स्पेक्ट्रोस्कोपी विश्लेषण।</p>
+</div>
+<nav aria-label="प्रोजेक्ट" class="foot-links">
+<a href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
+<a href="https://github.com/shubham-farswan/RamanSuite/releases">रिलीज़</a>
+<a href="../../license/">लाइसेंस</a>
+<a href="../../hi/citation/">उद्धरण</a>
+<a href="../../hi/contact/">संपर्क</a>
+</nav>
+</div>
+<div class="foot-in foot-small">
+<p>© 2026 Shubham Farswan, Q² Lab, Department of Physics, IIT Delhi. <a href="../../license/">MIT लाइसेंस</a> के अंतर्गत जारी।</p>
+<nav aria-label="और">
+<a href="../../hi/about/">परिचय</a>
+<a href="../../blog/">ब्लॉग</a>
+<a href="../../hi/changelog/">परिवर्तन सूची</a>
+<a href="../../hi/privacy/">गोपनीयता</a>
+<a href="../../hi/software/">अन्य सॉफ़्टवेयर</a>
+</nav>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-repo="shubham-farswan/RamanSuite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Physics models · RamanSuite docs</title>
+  <meta name="description" content="RamanSuite documentation: Physics models.">
+  
+  <meta name="theme-color" content="#F7F8FB">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/logo.png">
+  <style>
+    /* the loading screen: here in the page, not in style.css, so it shows before anything has downloaded */
+    .splash { display: none; }
+    html.js .splash { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; background: #F7F8FB;
+      opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .45s ease, visibility 0s linear .45s; }
+    html.js[data-theme="dark"] .splash { background: #101725; }
+    html.js[data-theme="sepia"] .splash { background: #F7F1E7; }
+    html.splash-on .splash { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .35s ease; }
+    .splash-in { display: grid; justify-items: center; gap: 14px; }
+    .splash-in img { width: 72px; height: 72px; animation: splash-pulse 1.6s ease-in-out infinite;
+      filter: drop-shadow(0 10px 18px rgba(30, 60, 140, .45)); }
+    .splash-name { font: 700 22px/1 Georgia, "Times New Roman", serif; letter-spacing: -.01em; color: #121D3A; }
+    html[data-theme="dark"] .splash-name { color: #E8EDF7; }
+    .splash-bar { width: 132px; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(37, 72, 184, .15); }
+    .splash-bar i { display: block; width: 40%; height: 100%; border-radius: 3px;
+      background: linear-gradient(90deg, #2548B8, #1E9E8A); animation: splash-run 1.2s ease-in-out infinite; }
+    @keyframes splash-pulse { 50% { transform: scale(1.05); filter: drop-shadow(0 14px 26px rgba(30, 60, 140, .6)); } }
+    @keyframes splash-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    @media (prefers-reduced-motion: reduce) { .splash-in img, .splash-bar i { animation: none; } }
+  </style>
+  <link rel="stylesheet" href="../style.css?v=56dec0e9cc">
+  <script>
+    // the theme before the first paint: ?theme=, the visitor's choice, else the light default
+    (function () {
+      var d = document.documentElement, t = null;
+      d.className = "js";
+      var q = /[?&]theme=(light|dark|sepia)/.exec(location.search);
+      try { t = q ? q[1] : localStorage.getItem("rs-theme"); } catch (e) { t = q && q[1]; }
+      if (t === "dark" || t === "sepia") d.setAttribute("data-theme", t);
+      // the loading screen: only if the page takes more than a moment (a fast load never shows it),
+      // gone as soon as everything has arrived, and never longer than ten seconds
+      var shown = setTimeout(function () { d.classList.add("splash-on"); }, 350);
+      function done() { clearTimeout(shown); d.classList.remove("splash-on"); }
+      window.addEventListener("load", done);
+      window.addEventListener("pageshow", function (e) { if (e.persisted) done(); });
+      setTimeout(done, 10000);
+    })();
+  </script>
+  <script src="../site.js?v=7180e3c351" defer></script>
+</head>
+<body class="page-docs">
+  <div class="splash" aria-hidden="true"><div class="splash-in"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAB3RJTUUH6goKDTMaX9dlmAAADnNJREFUeJzdm2msXddVx39r733GO7zBL3Zix3EdxwGcpk5SMqEOQcrQJCUdIiJAovAJCIiWL5AgRWKW0i98KIIPgIIQUotQQ/kABcUtTShNTVqRQJPUTZN4iJPafk78xnvvmfbmwz7n3fvsZ/sl7xG/eElHd9p3n7X+e621115nLdlzyy+ySlL1ZetrI9Lb5tEg6nxjNOBOmzQFxoHgHbG5/lQAM0CPIY8KEKA61x+NH7MiCV74sv58HXA/8FFgFx4Asxau15FKPACvAE8BjwPP1b8ZPAhupT/K1Tf/0krfN2oEcBPwx8Ad68fvu0L7gEeAZ+rPozItkSnLM74bHfgo8FD93uGRlHrMRiSL51PjF+wO4PPAw/VvZ4BgimqZZowO+CpwN0PbN2wclT8b6ZH3JV6eh4APAPewAgimHAIgnCl8jnd0G13wlcjgtSHHy/JVhiBI/dsyE2gc3qMMhQ/fVZbXnwQvQwPCo3hzWHLuMvUTv0D9RYV3eP/FEKWzbhHvMXL1pYCb8Y5RA5VB6WYAeG8PQ5u/WKiJBxRexjtpTACRxilch/eajotL+IYan3AHXtbnAGVEVAPA/fXAig0BwKj1rRjDvBNqZLufBgBENV7woyvc+QLQuW6/ZiCayRtZbQNAig9v4YIGOeI5FEGUIAgOB87hnMM5WCMIjWy78DL3msPQeH1dUBIRRBTaaLQxiFY467BlSVVWWFuBw4OyNmrk7RnvAzdCsONX3QQBYRIRpSlRHFIWJYNen6w3oMxzrLWIWzMAhvoku5rj8LtCIoLSGhNFpN0unakJKh2QOEswO4djBmsdrihx65iO2DAAIArRBhOGxJ027YkJPnnbHva/cJQfHDhC2BtQDHJsZXF2KZJdM20IAAQQpVBKY4IAtGHTZIffuHcvzjqe/8HrBGGIaIOoCnF2PfwAAI0PuPAkyoOgDU40k50EgIlOgjYGZwyiNIgCAbmYNADwAanSKK1BaTqtCICxVoTSGqU0ojxI3gVcZAA0GiDagFJ0Uw9AOwnRxlBpXWuARhS4te8EwAYBQACUQmREAxoA4gBjNIXyAIgokOZwt3a64AA0sanIUMVFKTqJT0XEoSEIAvqN+isF1jUx4pppgznBxtY13VZELysJjSIKvQNsNEDE4XDrcmi54BoA9TYofnVFe03opiHHZ/oERhGFAYjfJlH64jIBoM4zq9oMNEobOknAsZk+2za1iKOgdn6ND1BcNAAsnf5qExClMEbTSUJ++MYs26fapFGAUwrRtY+oAbhofICIQC08ShMEhlZkODE7QARaSTg0AdGgbO0I104XXAOAJQ1Q2qt4GBiSyDA9N8BaRycJcTL0DyIKJ+tmAuuVADp9nvMxODJepN7+vJOLo4Ao0EzPZZTW0W0NNaDxAX4nWO29zk7/jxqwOmAF8SYgfgt0omjFIUYLb83nZEXFWCvC1WGyjwatvwAv/DtfxHXyASsxsNpVkaEGaA1K0UlDBOHUYk4vq5hoR/VBqd4JVIVzzYFobRq8DhrgGfCW1DDT5O/8+/P+X8mSgE404+2Iylrm+wVz/YJNndjbvzbeUdYnwnOv/uoWYI0ACCLUDqxWZfCZG2txtrHTszPTmIAojdYapxRT3Zh+XtHLKk4t5FyxuY1pDkSNI7S1+MLSfZtHfs65VecO3zEA4g/lKKUwgcGEBmM0DijzkjIvKMsK7GjUNqIhozPVAChjQGk2jyfM9QqywnJiLuO6KycJw4CsORaLBlWXgCifRFXKa4Wzlqq0WOu3yvOBsAYfICglmDAgTiNa3RQdBoAj62X05nu4fk5VVDjnhiYiQL1CS1Rng1S9wpdNpEzPZdjKcexUn7E0pJ2GZLM+ShRVIBaU9vcP45AoDlAi5HlJ1s8psoKqOn0BVgDgHWuACMpogjikNdYiHe8wMdEiLyrmZxZwFqrK4aw/uyutlnL9tjYPa70nbxygNgYdBmybTHj+tVkUwhunBkSBYlM34c3jGmVqR6jBBAFxK6Yz3kJFEZWD1FXMzyz6BRjkWOw5cwdm2XOQVTpUqVPY2hiiOCJIEy65pMtf/dqNPHtohj/40v+StEuyQUFVWkQUQRQQhD7sKIuKIisoihJbWW//xiDG0GlFbB6LOfjdNwgUHDs1oKwcV2xuc+AVnzMUnaMQD34nJWi3uHHPpWyfSvmXZ47iHJSl9QvgynOawnINWO2OIoJohQ4CoiSiVIb7brycJFDctGuCa6/cxHefHxDGEUVREYQB7W5KkET+OXVRsjDXg8UBRV6itMIEAU4btm5q0Y4NLx9bIFTCm3MZx2YGXLN9jCe+YwiiAK39A60o8eBv3TLG7/3sNYwlhrx0/NM3D5K2Coq8xFYO26TR3WkwuFEfsOrt1Ht+pTUmDAiiiKSdcNfeLfz5voP81O5J7r3hMp45cII4icizkrSTkIy3uXRzl1YScPD1GRChqhzWgjaKMA5x2rD3fRMsDEoOn+ihHAwGJc8emuWmqyaJk4iqLDFRhnPQ6qQUOuAzt+3kyHSPbx44ya/evpOv/89xelVF2C+wlaMqvRlY65b7BAFFfQ5HhldzLF12ae+AlPHe2tSrb4OAD1w5yVQ34j9enOYbL0zzkT1TXDLRJkgi4jQmaSfE7ZQ/+vlr+ZsHP8jOyycwSUySRoRJRNxKSNsJOgq5c+8WvvPKKWYXMsqiQuP4+vdOsGtLi/fvnKTUAeOTHSY2daiCiN1XTHDv9Vv44rde4x+ePkoUaD51y+UMlGFsvE3aaZG0U8IkwgTGp9xGZFXLBffBiDIGHQSYIMCEASYMCcKQIAoJ44gojYnTmHYnxZqAB269nP8+OMOJUwP+8/snKSvHAx/azrwztMfbLDjNp2/dzmQ74NlDs3zu7qvIVUDSbTE+NUZ3U5d5Am6/fit7tnX48v43MNYxGJSoyvLikVmefPFN/vCBPWzdOoFrtXHtNtu2jvOnn7mW/S/P8PT3T1IMCv5i30EevGMnN/zYZvpBRDrZZWyqS3usTZjEqGXpdYXu/vinQGRcRH5TtNY6MARRKFEcEMQhYRQQJSFxEhGnEUkrptVOSLsJi2K464Pb+OWPbOdPvvJDTkzPM8gtJ/sVn/vYlVSiOLZY8aFrtvA7P3MVX/i3V/ni06/zW3dfSRIHvHh8QJTGTEy0+fSt2/ndT+zmr588wteePYbLcnrzGc45kjjg2dcWuXn3JL9+506u2zXJPTdcxmfv3sWh6T6//+UD9Of6SGV56cSAybGY3/74VbTSiEw0lTY4J5RFRVlYsZYK+DNEZmX7fX8LsENEXtJGhWEcurQdS5iEIPXjBxEcghMftppAM9GJ+Nj1l/LZu97HY08d5bF9r1It9FBK0O2U+27ZxoO378BaSELFl779Ix772qtURcWH917KI5/cTVZYFgYl4y1fcfvYk6/x+LePYnsDZt9aoL8wQBtNZywl6aaErYjb3r+ZvTu6OAfPHZ7lqeenKfoZvZlFytLSnWyh4oh7fnIrP3frVq7YFPOFJw7x9984RDG74GZPLUo+KHJr7dXAYdn+ib8D2KGUvBSEQZh2Yze2qSPtsZROYkhCTSs2jKUBU92QbRMxu7ak7L60RaAVf/nvR/jK/tdx/QEzby6CwNhEig1CpiYSdlySMj2Xc3R6EQYZtrKoJOKSyZTrdo7ViY+MF16b462ZProsmZ/t0V/IKLICUUKUhCStiKQVUYjC1qGvco7AWfqLGb2FAc46knZMuxNTGkMch+zY0mJxUHL8+Bxzby64xbm+FHmRW+uuBg4bRA3z8loThiGVMnz8xq38yk9fzmJWoUQoraOfV7y1WHDk5IAnvneY/S+d4uSpProomJ8bkA0KfwhyfdJWxXRecOzYPEqAqqK3MMBWjlZpOZ6X/POP5uvSLYfGUeUlC4s52SCnKCqs9VtXNiipKkeelYShQWm/cxWVZTErKfKSso443UJGWVjiNCTLSw7M9xGgGORkWUllHY7m2cKyOMBXxZWVIxX41oG3eOmNBeb6Jf2sYjGr6GUlg6wiLyrEWoyz2LxkYTEjGxQUhQXn6DsvgDYarQTr/FZUFCXUQUoQFGijEIHCOsrSUhYVVekvXwsh4OqI0lVUpWPQLxHlNcBHkz6idHXBZ5FXHqy8QhuF0QrnoCgqyrwGtT6CL48DkCWU+/MDDhaWl+u8m9RBRFOqIpVntldPWi5jGlzhozCRCqn9iKtPiHhloMhtnQihLn9x9Rjnt+qGyfrWlfWnTBlJhTUVM24kkKksHvCqQhWWTGSJb2sdzg3n9RqAAqFwUFpLmGcV1mUE/dIzP8KcbV6tW46+dfX5xsNl3UjCZin2qm8OiPUBUKOGo+GZH9McmkaUs/64clgvywK5eq3OOAOMCF+Ko0AaExBmgBnnSMvSYW1JkTeF4SPJjZFCpeYmZzB9mtgrMXn2XMnIHCvlOlab+zj9PqNz+y9napmbQknpIbziYCsOW1m01I+gzzhENOrJiOqNMr2CTOdi8qyCrJj1PQsCy8aeNmZ5MYlF0OBewXeXqDrHhMV3Wny4MTK3bIYz51/K9Jzj3qvh/exj3k6u7zxjhz83h4Cn6s/KyLBQ8nF8h8Vozf155pS3x+eFp0a2x+vXpUJJhS8d3YevpS254GVz606NTPuoy2SpAYDhOj6CB6B5+vjeWt+zU1MqD15GqGVrAGiKiJ/B99g8xMXRMNFQgZfl83gZDXXDxGhStOmvexjfYzPaMvNe1QTHUPh/xcsGI72EoymxRk0svrdmtGlqg5TQvy1qmqYa4e+pv1/eNHVaVni0q+oehm1zjU94L7XNNQvWtM3BSm1zK6TFR0F4GPhHho2TG10LRrfw1TVOnuXBSNM0pesJ7uS93zq7YoX1uR6MuHripnn6uZFJN3LzdENN83S54j9qWs2TocZjjram90672Uaht90+/3+WLxRcvGk34AAAAABJRU5ErkJggg==" alt=""><span class="splash-name">RamanSuite</span><span class="splash-bar"><i></i></span></div></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="head-in">
+      <a class="brand" href="../index.html" aria-label="RamanSuite home"><img class="brand-logo" src="../assets/logo.png" width="30" height="30" alt=""><span>RamanSuite</span></a>
+      <span class="brand-sub">Raman spectroscopy analysis</span>
+
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a class="nav-a" data-nav="home" href="../index.html">Home</a></li>
+          <li class="dd">
+            <a class="nav-a" data-nav="features" href="../features/">Features</a>
+            <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-features" aria-label="More about features"><svg class="ic" width="14" height="14" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6.5 11 7.5 7.5 7.5-7.5"/></svg></button>
+            <div class="dd-menu" id="dd-features"><a href="../features/spectral-processing/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 14h5l2.5-5 3 10 2.5-8 2 3h7"/></svg><span>Spectral processing</span></a><a href="../features/peak-fitting/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21.5c4.5 0 5.8-1.4 7.2-6.5S12.4 6 14 6s2.4 4 3.8 9 2.7 6.5 7.2 6.5"/></svg><span>Peak fitting</span></a><a href="../features/guided-optimisation/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 14.5 6 6L23 8"/></svg><span>Guided optimisation</span></a><a href="../features/background-modelling/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19c4.5 0 5.5-9 8.5-9s4 6 6.5 6 3-3.5 7-3.5"/><path d="M3 23h22" stroke-dasharray="2.2 2.6"/></svg><span>Background modelling</span></a><a href="../features/snapshots-comparison/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="10" y="10" width="13" height="13" rx="2"/><path d="M6 18V7a2 2 0 0 1 2-2h10"/></svg><span>Snapshots and comparison</span></a><a href="../features/peak-tracking/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5.8a3 3 0 0 1 6 0v10.8a5.2 5.2 0 1 1-6 0z"/><path d="M14 10.5v9"/><circle cx="14" cy="20.4" r="1.9"/></svg><span>Temperature analysis</span></a><a href="../features/phonon-physics/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14 3.5 9.5 5.3v10.4L14 24.5l-9.5-5.3V8.8z"/><path d="M4.5 8.8 14 14l9.5-5.2M14 14v10.5"/></svg><span>Phonon physics</span></a><a href="../features/figures/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4v19.5h20"/><path d="M9 19.5v-6M13 19.5v-10M17 19.5v-4.5M21 19.5V8"/></svg><span>Publication figures</span></a><a href="../features/reporting/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4 3.5 9.5 14 15l10.5-5.5z"/><path d="m3.5 14 10.5 5.5L24.5 14M3.5 18.5 14 24l10.5-5.5"/></svg><span>Reproducible workflow</span></a><a href="../features/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"/></svg><span>All features</span></a></div>
+          </li>
+          <li class="dd">
+            <a class="nav-a" data-nav="docs" aria-current="page" href="../docs/">Documentation</a>
+            <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-docs" aria-label="More documentation"><svg class="ic" width="14" height="14" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6.5 11 7.5 7.5 7.5-7.5"/></svg></button>
+            <div class="dd-menu" id="dd-docs"><a href="../docs/start.html"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"/></svg><span>Installing and starting</span></a><a href="../docs/tour.html"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 8.5a2 2 0 0 1 2-2h5l2.2 2.5h9.8a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2z"/><path d="M3.5 12.5h21"/></svg><span>Your first analysis</span></a><a href="../docs/fit.html"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21.5c4.5 0 5.8-1.4 7.2-6.5S12.4 6 14 6s2.4 4 3.8 9 2.7 6.5 7.2 6.5"/></svg><span>Fitting</span></a><a href="../docs/shapes.html"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 18h3.5l2-4 2 6 3-14 3.2 14 2-7 1.8 5H25"/></svg><span>Line shapes and backgrounds</span></a><a href="../docs/models.html"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14 3.5 9.5 5.3v10.4L14 24.5l-9.5-5.3V8.8z"/><path d="M4.5 8.8 14 14l9.5-5.2M14 14v10.5"/></svg><span>Physics models</span></a><a href="../docs/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 7.5c-2.6-2-6-2.6-9.5-2v15c3.5-.6 6.9 0 9.5 2 2.6-2 6-2.6 9.5-2v-15c-3.5-.6-6.9 0-9.5 2z"/><path d="M14 7.5v15"/></svg><span>All documentation</span></a></div>
+          </li>
+          <li><a class="nav-a" data-nav="tutorials" href="../tutorials/">Tutorials</a></li>
+          <li><a class="nav-a" data-nav="examples" href="../examples/">Examples</a></li>
+          <li class="dd">
+            <a class="nav-a" data-nav="help" href="../help/">Help</a>
+            <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-help" aria-label="More help"><svg class="ic" width="14" height="14" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6.5 11 7.5 7.5 7.5-7.5"/></svg></button>
+            <div class="dd-menu" id="dd-help"><a href="../help/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="10.5"/><path d="M10.9 11.1a3.3 3.3 0 0 1 6.4 1.1c0 2.3-3.3 2.8-3.3 4.9"/><path d="M14 20.6v.2"/></svg><span>Help and FAQ</span></a><a href="../docs/troubleshooting.html"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="10.5"/><path d="M14 12.5v7M14 8.6v.2"/></svg><span>Common problems</span></a><a href="../contact/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="6.5" width="20" height="15" rx="2"/><path d="m4.5 7.5 9.5 7.5 9.5-7.5"/></svg><span>Contact and collaborate</span></a><a href="../changelog/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="10.5"/><path d="M14 8v6l4.2 2.6"/></svg><span>What&#x27;s new</span></a><a href="../citation/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 21v-6.3c0-4.3 2-7 5-8.2M6 14.7h5V21H6zM16 21v-6.3c0-4.3 2-7 5-8.2M16 14.7h5V21h-5z"/></svg><span>Cite RamanSuite</span></a></div>
+          </li>
+        </ul>
+        <div class="nav-extra">
+          <a class="nav-a" href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
+          <a class="nav-a" data-nav="citation" href="../citation/">Citation and credits</a>
+          <a class="btn btn-pri wide" href="../download/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"/></svg>Download</a>
+          <div class="appearance" role="group" aria-label="Appearance">
+            <span>Appearance</span>
+            <button type="button" data-set-theme="light" aria-label="Light theme"><svg class="ic" width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="4.5"/><path d="M14 3v2.5M14 22.5V25M3 14h2.5M22.5 14H25M6.2 6.2 8 8M20 20l1.8 1.8M6.2 21.8 8 20M20 8l1.8-1.8"/></svg></button>
+            <button type="button" data-set-theme="dark" aria-label="Dark theme"><svg class="ic" width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22.5 16.6A9.5 9.5 0 0 1 11.4 5.5a9.5 9.5 0 1 0 11.1 11.1z"/></svg></button>
+            <button type="button" data-set-theme="sepia" aria-label="Sepia theme"><svg class="ic" width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5.5h11.5a3.5 3.5 0 0 1 3.5 3.5v14H8.5A3.5 3.5 0 0 1 5 19.5z"/><path d="M20 9h3v14h-3M9 10.5h7M9 14h7"/></svg></button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="head-act">
+        <a class="btn btn-sec gh" href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
+        <a class="btn btn-pri dl" href="../download/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"/></svg>Download</a>
+        <a class="icon-btn" href="../docs/#find" aria-label="Search the documentation"><svg class="ic" width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12.5" cy="12.5" r="7.5"/><path d="m18 18 6 6"/></svg></a>
+        <div class="lang dd" translate="no"><button class="lang-btn dd-btn" type="button" aria-expanded="false" aria-controls="dd-lang" aria-label="Language: English"><svg class="ic" width="20" height="20" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="14" r="10.5"/><path d="M3.5 14h21M14 3.5c3 3 4.4 6.6 4.4 10.5S17 21.5 14 24.5M14 3.5C11 6.5 9.6 10.1 9.6 14s1.4 7.5 4.4 10.5"/></svg><span class="lang-code">EN</span></button><div class="dd-menu lang-menu" id="dd-lang"><a href="../" hreflang="en" lang="en" aria-current="true"><span>English</span><small>English</small></a><a href="../hi/" hreflang="hi" lang="hi"><span>हिन्दी</span><small>Hindi</small></a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span><small>Chinese (Simplified)</small></a><a href="../ja/" hreflang="ja" lang="ja"><span>日本語</span><small>Japanese</small></a><a href="../de/" hreflang="de" lang="de"><span>Deutsch</span><small>German</small></a><a href="../fr/" hreflang="fr" lang="fr"><span>Français</span><small>French</small></a><a href="../es/" hreflang="es" lang="es"><span>Español</span><small>Spanish</small></a></div></div>
+        <button class="icon-btn theme-btn" type="button" aria-label="Change the theme" title="Theme: light, dark or sepia">
+          <span class="t-light"><svg class="ic" width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="4.5"/><path d="M14 3v2.5M14 22.5V25M3 14h2.5M22.5 14H25M6.2 6.2 8 8M20 20l1.8 1.8M6.2 21.8 8 20M20 8l1.8-1.8"/></svg></span><span class="t-dark"><svg class="ic" width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22.5 16.6A9.5 9.5 0 0 1 11.4 5.5a9.5 9.5 0 1 0 11.1 11.1z"/></svg></span><span class="t-sepia"><svg class="ic" width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5.5h11.5a3.5 3.5 0 0 1 3.5 3.5v14H8.5A3.5 3.5 0 0 1 5 19.5z"/><path d="M20 9h3v14h-3M9 10.5h7M9 14h7"/></svg></span>
+        </button>
+        <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+          <span class="m-open"><svg class="ic" width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h20M4 14h20M4 20h20"/></svg></span><span class="m-close"><svg class="ic" width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 7 14 14M21 7 7 21"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+<div class="wrap doc-layout has-toc"><details class="doc-side" open><summary>Contents</summary>
+<label class="find small"><span class="sr">Search the documentation</span><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12.5" cy="12.5" r="7.5"/><path d="m18 18 6 6"/></svg><input type="search" placeholder="Search the docs" data-find=""></label>
+<nav class="doc-nav" aria-label="Documentation">
+<h2>Getting started</h2><ul>
+<li data-k="installing and starting install installer add-on runtime window rail status bar menu"><a href="start.html">Installing and starting</a></li>
+<li data-k="your first analysis tutorial walkthrough quick start first steps"><a href="tour.html">Your first analysis</a></li>
+<li data-k="projects and files project folder save session open tree archive files"><a href="projects.html">Projects and files</a></li>
+</ul>
+<h2>Step by step</h2><ul>
+<li data-k="1  data load scan pattern normalise offset conditions regrid"><a href="data.html">1 Data</a></li>
+<li data-k="2  correct dark calibration silicon filter white light bose provenance"><a href="correct.html">2 Correct</a></li>
+<li data-k="3  fit model peak background auto-model final save fit all bounds tie fix snapshots undock weights restarts seed"><a href="fit.html">3 Fit</a></li>
+<li data-k="4  peaks centre fwhm against copy relative intensity area"><a href="peaks.html">4 Peaks</a></li>
+<li data-k="5  physics klemens balkanski spectral weight power law your analysis correlations"><a href="physics.html">5 Physics</a></li>
+<li data-k="6  figures figure export subplot stack colour map latex script font style caption property"><a href="figures.html">6 Figures</a></li>
+<li data-k="7  report report paper draft latex pdf overleaf magazine publish"><a href="report.html">7 Report</a></li>
+<li data-k="data cleaning cosmic spike stitch delete points bridge undo"><a href="cleaning.html">Data cleaning</a></li>
+</ul>
+<h2>In depth</h2><ul>
+<li data-k="line shapes and backgrounds lorentzian gaussian voigt fano dho drude mfl sloppygauss"><a href="shapes.html">Line shapes and backgrounds</a></li>
+<li data-k="fitting: errors and good practice error confidence chi2 aic residual correlation standard error"><a href="fitting.html">Fitting: errors and good practice</a></li>
+<li data-k="physics models anharmonic order parameter landau phonon decay spin-phonon"><a href="models.html" aria-current="page">Physics models</a></li>
+<li data-k="file names and variables temperature pressure magnetic field electric field doping metadata rules variable"><a href="variables.html">File names and variables</a></li>
+<li data-k="extending ramansuite custom component plugin reader userlib new model"><a href="extending.html">Extending RamanSuite</a></li>
+<li data-k="using ramansuite from matlab script command line api workspace batch"><a href="scripting.html">Using RamanSuite from MATLAB</a></li>
+</ul>
+<h2>Settings</h2><ul>
+<li data-k="hardware and speed speed gpu parallel threads slow low-spec"><a href="hardware.html">Hardware and speed</a></li>
+<li data-k="preferences and habits preferences overwrite archive habits learned"><a href="prefs.html">Preferences and habits</a></li>
+</ul>
+<h2>Reference</h2><ul>
+<li data-k="welcome about version features overview what it can do"><a href="welcome.html">Welcome</a></li>
+<li data-k="keyboard shortcuts keys f1 f5 mouse"><a href="shortcuts.html">Keyboard shortcuts</a></li>
+<li data-k="common problems problem slow bound missing error faq"><a href="troubleshooting.html">Common problems</a></li>
+<li data-k="glossary terms definitions"><a href="glossary.html">Glossary</a></li>
+<li data-k="references papers citation books"><a href="bibliography.html">References</a></li>
+</ul>
+<p class="none" hidden>No page matches. <a href="../help/">Ask for help</a>.</p></nav></details><article class="doc"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Docs</a></li><li aria-current="page">In depth</li><li aria-current="page">Physics models</li></ol></nav><h1>Physics models</h1><div class="prose">
+<p>The trend models of stage 5, for how a fitted quantity changes with temperature (or any
+variable). In all of them n(&omega;) = 1/(e<sup>&#8463;&omega;/k<sub>B</sub>T</sup> &minus; 1), with
+&#8463;&omega;/k<sub>B</sub> = 1.4388 K per cm<sup>&minus;1</sup>.</p>
+
+<h2 id="anharmonic-phonon-decay">Anharmonic phonon decay</h2>
+<h3>Klemens: three-phonon</h3>
+<div class="formula">&omega;(T) = &omega;<sub>0</sub> &minus; C [1 + 2n(&omega;<sub>0</sub>/2)]
+&nbsp;&nbsp;&nbsp; &Gamma;(T) = &Gamma;<sub>0</sub> + A [1 + 2n(&omega;<sub>0</sub>/2)]</div>
+<p>An optical phonon &omega;<sub>0</sub> decays into two acoustic phonons of &omega;<sub>0</sub>/2 and
+opposite momenta. The frequency falls and the width grows with their occupation. Models:
+<i>klemensShift</i> (&omega;<sub>0</sub>, C), <i>klemensWidth</i> (&Gamma;<sub>0</sub>, A; &omega;<sub>0</sub>
+fixed: take it from the shift fit).</p>
+<h3>Balkanski: three- and four-phonon</h3>
+<div class="formula">&omega;(T) = &omega;<sub>0</sub> &minus; C [1 + 2n(&omega;<sub>0</sub>/2)] &minus;
+D [1 + 3n(&omega;<sub>0</sub>/3) + 3n&sup2;(&omega;<sub>0</sub>/3)]</div>
+<p>Adds decay into three phonons. Worth its extra parameter only at high temperature or for
+strongly anharmonic modes: with <i>both, compared</i> the AIC decides. Models: <i>balkanskiShift</i>,
+<i>balkanskiWidth</i>.</p>
+<div class="note">A phonon that departs from these curves below an ordering temperature,
+hardening or softening beyond the anharmonic line, is the signature of spin-phonon
+coupling, a structural transition or electron-phonon effects. Fit the anharmonic model above
+the transition and <i>extrapolate</i> it below: the difference is the effect.</div>
+
+<h2 id="order-parameters">Order parameters</h2>
+<table>
+<tr><th>Model</th><th>Form</th><th>For</th></tr>
+<tr><td>landauOP</td><td>I(T) = A (T<sub>c</sub> &minus; T)<sup>2&beta;</sup> + C below T<sub>c</sub>, C above</td>
+<td>An intensity proportional to the order parameter squared (e.g. a zone-folded mode)</td></tr>
+<tr><td>powerLawOP</td><td>M(T) = M<sub>0</sub>(1 &minus; T/T<sub>c</sub>)<sup>&beta;</sup> + C</td>
+<td>A quantity proportional to the order parameter itself</td></tr>
+</table>
+
+<h2 id="general-trends">General trends</h2>
+<table>
+<tr><th>Model</th><th>Form</th></tr>
+<tr><td>powerLawT</td><td>y = A x<sup>n</sup> + c<sub>0</sub>, for a spectral weight or a width</td></tr>
+<tr><td>expDecayT</td><td>exponential decay in temperature</td></tr>
+<tr><td>linearT</td><td>a straight line</td></tr>
+<tr><td>constantT</td><td>a constant: the test of whether a trend is a trend at all</td></tr>
+</table>
+
+<h2 id="your-own-model">Your own model</h2>
+<p><span class="ui">New model&hellip;</span> in Spectral weight or Your analysis: write the formula in
+x and the parameters (e.g. <code>A*exp(-Ea./(8.617e-5*x)) + c0</code>), give each parameter a start
+and bounds, preview, and add it to the library: it is then offered everywhere a model is chosen,
+in every project.</p>
+<p class="see">See also: <a href="physics.html">5 Physics</a> &middot;
+<a href="bibliography.html">References</a></p>
+</div><nav class="pager" aria-label="Previous and next"><a class="prev" href="fitting.html"><small>Previous</small>← Fitting: errors and good practice</a><a class="next" href="variables.html"><small>Next</small>File names and variables →</a></nav></article><aside class="on-page" aria-label="On this page"><p class="side-label">On this page</p><ul><li><a href="#anharmonic-phonon-decay">Anharmonic phonon decay</a></li><li><a href="#order-parameters">Order parameters</a></li><li><a href="#general-trends">General trends</a></li><li><a href="#your-own-model">Your own model</a></li></ul><p class="ver">For RamanSuite 1.0.0</p></aside></div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/logo.png" width="28" height="28" alt=""><span>RamanSuite</span></a>
+        <p>Raman spectroscopy analysis for condensed matter, materials and device research.</p>
+      </div>
+      <nav class="foot-links" aria-label="Project">
+        <a href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
+        <a href="https://github.com/shubham-farswan/RamanSuite/releases">Releases</a>
+        <a href="../license/">License</a>
+        <a href="../citation/">Citation</a>
+        <a href="../contact/">Contact</a>
+      </nav>
+    </div>
+    <div class="foot-in foot-small">
+      <p>© 2026 Shubham Farswan, Q² Lab, Department of Physics, IIT Delhi. Released under the <a href="../license/">MIT License</a>.</p>
+      <nav aria-label="More">
+        <a href="../about/">About</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../changelog/">Changelog</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="../software/">More software</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

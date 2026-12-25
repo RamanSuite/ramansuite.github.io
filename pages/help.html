@@ -1,0 +1,135 @@
+<!--
+path: help/
+title: Help and FAQ · RamanSuite
+description: Answers to common questions about RamanSuite (installing, data formats, fitting, physics, projects, citing it) and how to report a problem.
+nav: help
+-->
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Support center</p>
+  <h1>How can we help?</h1>
+  <p class="lede">Search the common questions, read the documentation, or share a reproducible problem with the
+    people who make RamanSuite.</p>
+  <label class="find big"><span class="sr">Search the questions</span>{{icon:search:22}}<input type="search"
+    placeholder="Search installation, file formats, fitting…" data-find="" data-autofocus=""><kbd>Ctrl K</kbd></label>
+</div></section>
+
+<div class="wrap">
+  <div class="cards c3">
+    <a class="card" href="{{root}}docs/"><span class="card-top">{{icon:book:30}}<span class="card-title">Read the documentation</span></span>
+      <span class="card-text">Installation, every stage step by step, and the model reference.</span>
+      <span class="card-act">Open the docs{{icon:chevron:18}}</span></a>
+    <a class="card" href="{{gh}}/issues/new?template=bug.yml"><span class="card-top">{{icon:bug:30}}<span class="card-title">Report a bug</span></span>
+      <span class="card-text">Say what you did, what you expected and what happened, with the version and a safe sample file.</span>
+      <span class="card-act">GitHub Issues{{icon:chevron:18}}</span></a>
+    <a class="card" href="{{root}}contact/"><span class="card-top">{{icon:mail:30}}<span class="card-title">Contact and feedback</span></span>
+      <span class="card-text">Questions, ideas for features, or a collaboration.</span>
+      <span class="card-act">Contact page{{icon:chevron:18}}</span></a>
+  </div>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="section-title">Frequently asked questions</h2>
+
+    <div class="faq-group">
+    <h3>About RamanSuite</h3>
+    <details id="what" data-k="what is ramansuite about overview series temperature pressure"><summary>What is RamanSuite?</summary><div>
+      <p>A desktop program for analysing a series of Raman spectra taken against temperature, pressure, field,
+      doping or a variable of your own. It reads the series, corrects it, fits the line shapes, follows each peak,
+      fits the physics, draws the figures and writes the report, all in one project. See <a href="{{root}}features/">Features</a>.</p></div></details>
+    <details id="who" data-k="who makes it author lab iit delhi team"><summary>Who makes it?</summary><div>
+      <p>Shubham Farswan and Dr. Kaushik Sen, at Q² Lab, Department of Physics, IIT Delhi. More on the
+      <a href="{{root}}about/">About</a> page.</p></div></details>
+    <details id="matlab" data-k="matlab version difference python old"><summary>How is it different from the MATLAB version?</summary><div>
+      <p>RamanSuite began as a MATLAB program. Version 1.0.0 is the same program written again in Python: the same
+      stages, tools and formulas, ported line for line and checked against the MATLAB version's results. It needs no
+      MATLAB, and its window is much faster. See <a href="{{root}}changelog/">What's new</a>.</p></div></details>
+    <details id="use" data-k="license use work terms commercial mit open source free"><summary>Can I use it in my work? Is it free?</summary><div>
+      <p>Yes. RamanSuite is free and open-source software under the MIT License: you may use, copy, modify and share
+      it, in commercial work too, as long as the copyright and licence notice stay with it. The full text is on the
+      <a href="{{root}}license/">License</a> page.</p></div></details>
+    </div>
+
+    <div class="faq-group">
+    <h3>Installing</h3>
+    <details id="platforms" data-k="platforms systems windows mac linux matlab requirements supported"><summary>Which platforms are supported? Do I need MATLAB?</summary><div>
+      <p>64-bit Windows 10 and 11. No MATLAB or Python is needed: the installer brings everything RamanSuite
+      needs. See the <a href="{{root}}download/#requirements">requirements</a>.</p></div></details>
+    <details id="smartscreen" data-k="windows protected smartscreen safe installer signed run anyway"><summary>Windows says it protected my PC. Is the installer safe?</summary><div>
+      <p>The installer is not yet signed with a certificate, so Windows SmartScreen does not recognise it. Click
+      <b>More info</b>, then <b>Run anyway</b>. Download it only from this site or the project's GitHub releases.</p></div></details>
+    <details id="slow-start" data-k="first start slow normal launch"><summary>The first start is slow. Is that normal?</summary><div>
+      <p>Yes: the first start after installing takes longer while Windows checks the new files. The next starts
+      are quicker. See <a href="{{root}}docs/troubleshooting.html">Common problems</a>.</p></div></details>
+    <details id="update" data-k="update uninstall remove upgrade"><summary>How do I update or uninstall it?</summary><div>
+      <p>To update, uninstall the old copy from <b>Settings › Apps</b> and install the new one; your projects and
+      settings are kept. To remove it, uninstall it from <b>Settings › Apps</b>.</p></div></details>
+    </div>
+
+    <div class="faq-group">
+    <h3>Data</h3>
+    <details id="formats" data-k="file formats read txt csv dat asc wdf renishaw horiba witec spc jcamp"><summary>Which file formats can it read?</summary><div>
+      <p>Text files of two or more columns: <code>.txt</code>, <code>.csv</code>, <code>.dat</code>, <code>.asc</code>,
+      <code>.prn</code>, <code>.tsv</code> and <code>.xy</code>. For instrument formats such as Renishaw <code>.wdf</code>,
+      HORIBA LabSpec, WITec, SPC or JCAMP, export to text from the instrument's software, or add a reader of your
+      own (<a href="{{root}}docs/extending.html">Extending RamanSuite</a>).</p></div></details>
+    <details id="temperature" data-k="temperature file name rules metadata variable"><summary>How does it know each spectrum's temperature?</summary><div>
+      <p>From the file name, by rules: <code>TFO_633nm_10K.txt</code> is read as 10 K. Edit the rules in
+      <b>Metadata rules…</b>, or type a value in the spectra table. See
+      <a href="{{root}}docs/variables.html">File names and variables</a>.</p></div></details>
+    <details id="grids" data-k="different grids wavenumber regrid"><summary>My spectra are on different wavenumber grids.</summary><div>
+      <p>Tick <b>Regrid</b> in 1 Data and scan the folder again. See <a href="{{root}}docs/data.html">1 Data</a>.</p></div></details>
+    </div>
+
+    <div class="faq-group">
+    <h3>Fitting</h3>
+    <details id="shapes" data-k="line shapes lorentzian gaussian voigt fano dho breit wigner background"><summary>Which line shapes are there?</summary><div>
+      <p>Lorentzian, Gaussian, Voigt, pseudo-Voigt, Fano, DHO and Breit-Wigner peaks, and backgrounds from a
+      constant to cubic, MFL, power laws and more. See <a href="{{root}}docs/shapes.html">Line shapes and backgrounds</a>.</p></div></details>
+    <details id="own-shape" data-k="own shape formula custom component"><summary>Can I fit a shape that is not in the list?</summary><div>
+      <p>Yes: <b>3 Fit › New component…</b>, write it as a formula, and every symbol other than x becomes a fitted
+      parameter. See <a href="{{root}}docs/extending.html">Extending RamanSuite</a>.</p></div></details>
+    <details id="converge" data-k="fit fail converge good bad residual bound error aic"><summary>Why does my fit fail to converge, and how do I know a fit is good?</summary><div>
+      <p>Start from sensible values (Seed from data, or drag the peaks into place), keep bounds physical, and fit
+      the background first if it is large. Then look at the residual, R², χ²ᵣ, AIC and the standard errors in
+      <b>Details…</b>, and watch for parameters held at a bound. See
+      <a href="{{root}}docs/fitting.html">Fitting: errors and good practice</a>.</p></div></details>
+    <details id="gpu" data-k="gpu speed cores threads hardware"><summary>Does it use the GPU?</summary><div>
+      <p>No. Fitting runs on the processor, using its cores; <b>Edit › Hardware and speed…</b> sets how many. See
+      <a href="{{root}}docs/hardware.html">Hardware and speed</a>.</p></div></details>
+    <details id="export" data-k="export parameters figures table origin excel copy"><summary>How do I export fit parameters and figures?</summary><div>
+      <p>In 4 Peaks, <b>Copy</b> puts the table on the clipboard as columns for Origin or Excel, and
+      <b>Export…</b> writes it to a file. Figures are exported from 6 Figures with <b>Export</b> (Ctrl+E), sized for
+      a column or the page. See <a href="{{root}}docs/peaks.html">4 Peaks</a> and <a href="{{root}}docs/figures.html">6 Figures</a>.</p></div></details>
+    </div>
+
+    <div class="faq-group">
+    <h3>Physics and projects</h3>
+    <details id="physics" data-k="physics models klemens balkanski anharmonic spectral weight"><summary>Which physics models can it fit?</summary><div>
+      <p>Klemens three-phonon and Balkanski four-phonon anharmonic decay for a peak's shift and width against
+      temperature, the spectral weight of a band, and any model of your own on the tracked values, weighted by the
+      uncertainty of each peak fit. See <a href="{{root}}docs/models.html">Physics models</a>.</p></div></details>
+    <details id="saved" data-k="results saved project folder where"><summary>Where are my results saved?</summary><div>
+      <p>In the project folder you chose, one sub-folder per stage, saved as you go. See
+      <a href="{{root}}docs/projects.html">Projects and files</a>.</p></div></details>
+    <details id="old-projects" data-k="open projects matlab version mat old"><summary>Can I open projects from the MATLAB version?</summary><div>
+      <p>Yes. Project folders open as they are; data that the MATLAB version kept in <code>.mat</code> files needs
+      MATLAB once, to export them to a portable form.</p></div></details>
+    </div>
+
+    <div class="faq-group">
+    <h3>Reporting problems and citing</h3>
+    <details id="bug" data-k="report problem bug crash issue"><summary>How do I report a problem?</summary><div>
+      <p>Open a <a href="{{gh}}/issues/new?template=bug.yml">bug report on GitHub</a>, or use
+      <b>Help › Report a problem…</b> in the program. Give the version, Windows version, the steps, the error text
+      and, if you can, a small sample file. Do not upload confidential data, personal details or passwords.</p></div></details>
+    <details id="ideas" data-k="question suggest feature idea discussions"><summary>How do I ask a question or suggest a feature?</summary><div>
+      <p>In the project's <a href="{{gh}}/discussions">GitHub Discussions</a>: Q&amp;A for questions, Ideas for
+      features. See <a href="{{root}}contact/">Contact</a>.</p></div></details>
+    <details id="cite" data-k="cite citation reference paper bibtex"><summary>How should I cite RamanSuite?</summary><div>
+      <p>Until there is a paper to cite, please cite the program itself: S. Farswan and K. Sen, <i>RamanSuite</i>,
+      version {{version}}, Q² Lab, Department of Physics, IIT Delhi (2026). The
+      <a href="{{root}}citation/">citation page</a> has it ready to copy, with BibTeX.</p></div></details>
+    </div>
+    <p class="none" hidden>No question matches. Try the <a href="{{root}}docs/">documentation</a>, or
+      <a href="{{gh}}/discussions">ask on GitHub</a>.</p>
+  </section>
+</div>

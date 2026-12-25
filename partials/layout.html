@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-repo="{{repo}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <!--ALT-->
+  <meta name="theme-color" content="#F7F8FB">
+  <link rel="icon" href="{{root}}assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="{{root}}assets/logo.png">
+  <style>
+    /* the loading screen: here in the page, not in style.css, so it shows before anything has downloaded */
+    .splash { display: none; }
+    html.js .splash { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; background: #F7F8FB;
+      opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .45s ease, visibility 0s linear .45s; }
+    html.js[data-theme="dark"] .splash { background: #101725; }
+    html.js[data-theme="sepia"] .splash { background: #F7F1E7; }
+    html.splash-on .splash { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .35s ease; }
+    .splash-in { display: grid; justify-items: center; gap: 14px; }
+    .splash-in img { width: 72px; height: 72px; animation: splash-pulse 1.6s ease-in-out infinite;
+      filter: drop-shadow(0 10px 18px rgba(30, 60, 140, .45)); }
+    .splash-name { font: 700 22px/1 Georgia, "Times New Roman", serif; letter-spacing: -.01em; color: #121D3A; }
+    html[data-theme="dark"] .splash-name { color: #E8EDF7; }
+    .splash-bar { width: 132px; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(37, 72, 184, .15); }
+    .splash-bar i { display: block; width: 40%; height: 100%; border-radius: 3px;
+      background: linear-gradient(90deg, #2548B8, #1E9E8A); animation: splash-run 1.2s ease-in-out infinite; }
+    @keyframes splash-pulse { 50% { transform: scale(1.05); filter: drop-shadow(0 14px 26px rgba(30, 60, 140, .6)); } }
+    @keyframes splash-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    @media (prefers-reduced-motion: reduce) { .splash-in img, .splash-bar i { animation: none; } }
+  </style>
+  <link rel="stylesheet" href="{{root}}style.css?v={{v_css}}">
+  <script>
+    // the theme before the first paint: ?theme=, the visitor's choice, else the light default
+    (function () {
+      var d = document.documentElement, t = null;
+      d.className = "js";
+      var q = /[?&]theme=(light|dark|sepia)/.exec(location.search);
+      try { t = q ? q[1] : localStorage.getItem("rs-theme"); } catch (e) { t = q && q[1]; }
+      if (t === "dark" || t === "sepia") d.setAttribute("data-theme", t);
+      // the loading screen: only if the page takes more than a moment (a fast load never shows it),
+      // gone as soon as everything has arrived, and never longer than ten seconds
+      var shown = setTimeout(function () { d.classList.add("splash-on"); }, 350);
+      function done() { clearTimeout(shown); d.classList.remove("splash-on"); }
+      window.addEventListener("load", done);
+      window.addEventListener("pageshow", function (e) { if (e.persisted) done(); });
+      setTimeout(done, 10000);
+    })();
+  </script>
+  <script src="{{root}}site.js?v={{v_js}}" defer></script>
+</head>
+<body class="page-{{nav}}">
+  <div class="splash" aria-hidden="true"><div class="splash-in"><img src="{{splash_icon}}" alt=""><span class="splash-name">RamanSuite</span><span class="splash-bar"><i></i></span></div></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="head-in">
+      <a class="brand" href="{{root}}index.html" aria-label="RamanSuite home"><img class="brand-logo" src="{{root}}assets/logo.png" width="30" height="30" alt=""><span>RamanSuite</span></a>
+      <span class="brand-sub">Raman spectroscopy analysis</span>
+
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a class="nav-a" data-nav="home" href="{{root}}index.html">Home</a></li>
+          <li class="dd">
+            <a class="nav-a" data-nav="features" href="{{root}}features/">Features</a>
+            <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-features" aria-label="More about features">{{icon:chevron-down:14}}</button>
+            <div class="dd-menu" id="dd-features">{{dd_features}}</div>
+          </li>
+          <li class="dd">
+            <a class="nav-a" data-nav="docs" href="{{root}}docs/">Documentation</a>
+            <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-docs" aria-label="More documentation">{{icon:chevron-down:14}}</button>
+            <div class="dd-menu" id="dd-docs">{{dd_docs}}</div>
+          </li>
+          <li><a class="nav-a" data-nav="tutorials" href="{{root}}tutorials/">Tutorials</a></li>
+          <li><a class="nav-a" data-nav="examples" href="{{root}}examples/">Examples</a></li>
+          <li class="dd">
+            <a class="nav-a" data-nav="help" href="{{root}}help/">Help</a>
+            <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-help" aria-label="More help">{{icon:chevron-down:14}}</button>
+            <div class="dd-menu" id="dd-help">{{dd_help}}</div>
+          </li>
+        </ul>
+        <div class="nav-extra">
+          <a class="nav-a" href="{{gh}}">GitHub</a>
+          <a class="nav-a" data-nav="citation" href="{{root}}citation/">Citation and credits</a>
+          <a class="btn btn-pri wide" href="{{root}}download/">{{icon:download:18}}Download</a>
+          <div class="appearance" role="group" aria-label="Appearance">
+            <span>Appearance</span>
+            <button type="button" data-set-theme="light" aria-label="Light theme">{{icon:sun:22}}</button>
+            <button type="button" data-set-theme="dark" aria-label="Dark theme">{{icon:moon:22}}</button>
+            <button type="button" data-set-theme="sepia" aria-label="Sepia theme">{{icon:sepia:22}}</button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="head-act">
+        <a class="btn btn-sec gh" href="{{gh}}">GitHub</a>
+        <a class="btn btn-pri dl" href="{{root}}download/">{{icon:download:18}}Download</a>
+        <a class="icon-btn" href="{{root}}docs/#find" aria-label="Search the documentation">{{icon:search:22}}</a>
+        <!--LANG-->
+        <button class="icon-btn theme-btn" type="button" aria-label="Change the theme" title="Theme: light, dark or sepia">
+          <span class="t-light">{{icon:sun:22}}</span><span class="t-dark">{{icon:moon:22}}</span><span class="t-sepia">{{icon:sepia:22}}</span>
+        </button>
+        <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+          <span class="m-open">{{icon:menu:24}}</span><span class="m-close">{{icon:close:24}}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+{{content}}
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <a class="brand" href="{{root}}index.html"><img class="brand-logo" src="{{root}}assets/logo.png" width="28" height="28" alt=""><span>RamanSuite</span></a>
+        <p>Raman spectroscopy analysis for condensed matter, materials and device research.</p>
+      </div>
+      <nav class="foot-links" aria-label="Project">
+        <a href="{{gh}}">GitHub</a>
+        <a href="{{gh}}/releases">Releases</a>
+        <a href="{{root}}license/">License</a>
+        <a href="{{root}}citation/">Citation</a>
+        <a href="{{root}}contact/">Contact</a>
+      </nav>
+    </div>
+    <div class="foot-in foot-small">
+      <p>© {{year}} Shubham Farswan, Q² Lab, Department of Physics, IIT Delhi. Released under the <a href="{{root}}license/">MIT License</a>.</p>
+      <nav aria-label="More">
+        <a href="{{root}}about/">About</a>
+        <a href="{{root}}blog/index.html">Blog</a>
+        <a href="{{root}}changelog/">Changelog</a>
+        <a href="{{root}}privacy/">Privacy</a>
+        <a href="{{root}}software/">More software</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

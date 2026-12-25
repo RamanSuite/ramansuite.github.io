@@ -1,0 +1,770 @@
+ce0cb6e4	RamanSuite · From raw spectra to physical insight
+441c98e6	RamanSuite
+0a4470d6	Skip to content
+94ca596a	Raman spectroscopy analysis
+70f8bb9a	Home
+fc338f87	Features
+fec5522d	Spectral processing
+2ba03e9f	Peak fitting
+47e068a7	Guided optimisation
+73fbf59d	Background modelling
+4f2ffcf5	Snapshots and comparison
+ac158ad9	Temperature analysis
+8f927ed5	Phonon physics
+8ea2224d	Publication figures
+e1b48418	Reproducible workflow
+f136c558	All features
+9e9cf322	Documentation
+002dfac6	Installing and starting
+2c44109c	Your first analysis
+5165daf4	Fitting
+5b235fe5	Line shapes and backgrounds
+f659e951	Physics models
+cacdfdfc	All documentation
+65417164	Tutorials
+eb01bf04	Examples
+c47ae153	Help
+b5e65ca9	Help and FAQ
+38d604ab	Common problems
+42e3011c	Contact and collaborate
+4d8dc5fe	What's new
+fc3ac943	Cite RamanSuite
+5442e2b6	GitHub
+e53ea799	Citation and credits
+2d71ad3b	⟦1⟧Download
+41def7a0	Appearance
+f74333ef	Raman<span>Suite</span>
+f0fa3d08	A whole temperature series, taken from raw counts to physical insight: corrected, fitted with real error bars, every peak followed across the series, anharmonic models fitted to the trends, and the figures and report written from the same project.
+85b976db	Voigt · Fano · DHO
+6cb56e5f	Bose correction
+33731c57	Klemens fits
+c9154ebb	LaTeX report
+ce8a4315	⟦1⟧Download 1.0.0
+ef0f523b	Get started ⟦1⟧
+a8a4e1ca	⟦1⟧Windows 10 and 11, 64-bit · free and open source, MIT License
+a1b03fbc	RamanSuite · Figures
+3ecc0f27	RamanSuite · Data
+bf901607	RamanSuite · Fit
+e8075825	Physics · Klemens fit
+ab8ef338	Calibration, baseline, Bose
+497844c4	Voigt, Fano, DHO, constraints
+7b1dcd76	ω(T), Γ(T), area, any variable
+76172943	Klemens, Balkanski, spectral weight
+35e84cac	Panels, stacks, colour maps
+10c42078	From data to a written report
+05f80306	The Raman<span>Suite</span> workflow
+bd569346	Seven stages, in the order the work is done.
+4e0bb55d	1. Data
+f0593b7c	Read a folder of spectra
+c43eb891	2. Correct
+c63d905e	Dark, calibration, Bose
+a90d9248	3. Fit
+20768411	Line shapes and errors
+43c9167e	4. Peaks
+a269d4d7	Every peak, every spectrum
+818ec995	5. Physics
+53d3733b	Anharmonic decay
+1d9aa097	6. Figures
+477d1c98	Journal figures
+40db6b93	7. Report
+14d2a3da	The draft, in LaTeX
+09133e3f	Made for hard fits
+c913281e	Optimisation, made easy
+a12910d7	Overlapping peaks, a curved background, a model you are not sure of: the tools that get a fit right are part of the program, one click away.
+bbfd02bc	Fit each peak on its own first, then the whole spectrum. Starts, bounds and restarts that take a crowded fit to a good answer, quickly.
+f2e76d30	See how ⟦1⟧
+836b48cf	The background modelled on its own: through the data with the peaks masked or through points you place, every shape ranked by AIC, then sent to the fit.
+e68b0263	Keep a model, try another, and compare them side by side: curves, R², RMSE, AIC and every parameter. Go back whenever you like.
+3b49f6e2	Explore RamanSuite
+bef643fa	The help that comes with the program: every stage, line shape and model.
+58020adc	Open the docs⟦1⟧
+400ac77a	Step-by-step guides for the common analysis tasks.
+09c2d11f	Start a tutorial⟦1⟧
+0176f31c	Worked series, synthetic and measured, with what to expect.
+92d0252d	See the examples⟦1⟧
+99177691	Common questions, problems, and how to reach us.
+2839b43a	Get help⟦1⟧
+cfd6067b	View changelog ⟦1⟧
+54d4a673	Nov 2026
+1780b625	RamanSuite 1.0.0: the same analysis, without MATLAB
+aaac0ede	News and notes on the ⟦1⟧blog</a>.
+2e7fa537	Raman spectroscopy analysis for condensed matter, materials and device research.
+8fa41d59	Releases
+3229609e	License
+6eb49155	Citation
+b37456c4	Contact
+fa6e1e76	© 2026 Shubham Farswan, Q² Lab, Department of Physics, IIT Delhi. Released under the ⟦1⟧MIT License</a>.
+6b21fb79	About
+0b9d2b23	Blog
+164b3d48	Changelog
+cf01481f	Privacy
+ebf94dfe	More software
+4711714b	RamanSuite home
+62bce942	Main
+521c98ac	More about features
+2bbc7fbd	More documentation
+86bfc103	More help
+9e5ba0f0	Light theme
+d51c5960	Dark theme
+bc72bfb7	Sepia theme
+d70ef167	Search the documentation
+267be391	Change the theme
+c5055bb0	Theme: light, dark or sepia
+57f5f5ef	Menu
+1f9c9c4e	Highlights
+754782fd	Publication figures: the Figures stage
+2bb28993	Spectral processing: a temperature series in the Data stage
+1a2d43fe	Peak fitting: a spectrum fitted with two peaks in the Fit stage
+8e1b2423	Phonon physics: the Klemens fit of a peak shift against temperature
+ca09c54b	Capabilities
+f6f4da8d	Project
+4bab2d8f	More
+aa667c8a	RamanSuite takes a series of Raman spectra through correction, line-shape fitting, peak tracking, phonon physics, figures and the report, in one reproducible workflow. Windows 10 and 11.
+a343bfb1	Features · RamanSuite
+1bdbaf5d	A complete spectral workflow
+024b1844	Each part of the analysis, from the raw files to the physical interpretation and the report.
+9eb1ff5d	Read a whole series at once, then dark subtraction, calibration, filter response, baseline and Bose correction.
+d067dea8	Explore spectral processing⟦1⟧
+da19f121	Lorentzian, Voigt, Fano, DHO and more, with bounds, ties and real error bars, for one spectrum or the whole series.
+be8b65cf	Explore peak fitting⟦1⟧
+a913411b	Explore guided optimisation⟦1⟧
+64868db0	Explore background modelling⟦1⟧
+404aecd3	Explore snapshots and comparison⟦1⟧
+c4c8a02a	Centre, FWHM, area and height of every peak against temperature, pressure or your own variable, with error bars from the fits.
+1320d7a4	Explore temperature analysis⟦1⟧
+4ab2f9f5	Klemens and Balkanski anharmonic decay, the spectral weight of a band, and any model of your own on the tracked peaks.
+f5441ded	Explore phonon physics⟦1⟧
+d3db551e	Spectra, peak parameters and fits as journal figures: panels, stacks and colour maps, with every style choice kept.
+1054e946	Explore publication figures⟦1⟧
+a399e91d	A project that records every step, and a draft report written from it, edited block by block or as LaTeX.
+fdaf88c0	Explore reproducible workflow⟦1⟧
+b311485c	<b>One program, seven stages.</b> Data, Correct, Fit, Peaks, Physics, Figures and Report sit on the program's rail in that order. Every feature above is documented in full in the ⟦1⟧documentation</a>.
+3fffdb01	Everything RamanSuite does: spectral processing, peak fitting, temperature analysis, phonon physics, publication figures and a reproducible, reported workflow.
+8452db8d	Tutorials · RamanSuite
+d05a8538	Learn by doing
+b75099dc	From first spectrum to analysis
+4a70efd1	Guided walkthroughs of the common tasks, each a page of the documentation written step by step.
+2e7dd82e	All tutorials
+60575a6e	Beginner
+b1cfe72f	Intermediate
+4d064726	Advanced
+88e0e521	From a folder of spectra to a fitted series, the whole way through once.
+3e0d504b	Beginner · Getting started⟦1⟧
+eb0c1b3b	Read a series
+d2366dec	Scan a folder, read each spectrum's temperature from its name, and take a first look.
+c52ecf78	Beginner · 1 Data⟦1⟧
+e0e34a3d	Correct the instrument
+14186615	Dark, calibration, filter, baseline and Bose, one step at a time.
+eaa002f5	Beginner · 2 Correct⟦1⟧
+6feaf18d	Fit a spectrum, then the series
+5ea3aa27	Build a model, fit one spectrum, then every spectrum in order.
+1a7cbef7	Intermediate · 3 Fit⟦1⟧
+c642099b	Judge a fit
+762189ec	Residuals, standard errors, AIC, and parameters held at a bound.
+22493daa	Intermediate · In depth⟦1⟧
+6412f473	Track peaks across temperature
+9f1e0251	Centre, width and area of each peak against the variable, with error bars.
+f7abc629	Intermediate · 4 Peaks⟦1⟧
+6e7b88d1	Fit an anharmonic model
+63da04cf	Klemens and Balkanski decay fitted to a peak's shift and width.
+4fe975f0	Advanced · 5 Physics⟦1⟧
+e7bd4b21	Make figures for a paper
+77b01949	Layout, style, labels and export, saved with the project.
+51af8e76	Intermediate · 6 Figures⟦1⟧
+c5bae87d	Write the report
+7e6d482d	A draft from the analysis, edited and published as a PDF.
+d80930de	Beginner · 7 Report⟦1⟧
+e6dc84a8	Add your own line shape
+c55eb6e0	Write a component as a formula, or a reader for your instrument's files.
+050e4380	Advanced · In depth⟦1⟧
+1dbc765c	No tutorial at this level yet.
+f4b49430	New to RamanSuite? Begin with ⟦1⟧Your first analysis</a>.
+5f63e9fc	Show tutorials by level
+98a7463f	Step-by-step guides to RamanSuite: the first analysis, corrections, fitting, peak tracking, physics, figures and the report.
+687fb594	Examples · RamanSuite
+31699710	Reproducible examples
+172dddb9	A library of worked spectra
+5d343cc5	Example series with their settings and the results to expect, for checking the analysis independently.
+82247f42	All examples
+76ecec7c	Synthetic
+b718f8c3	Experimental
+dd6eb8ed	Synthetic temperature series
+aff5dcf7	A series generated from the forward model with known phonon constants, put through the correction chain and the fits, and compared with what was planted.
+e5e429bc	Data
+1b1a8be2	Generated by the script; nothing to download
+fd02e3d6	Expected output
+21d86cd9	Planted and recovered ω₀, C₃, Γ₀, Γ₃ with errors and pulls, as CSV
+525f61b6	Where
+f1f85986	MATLAB/examples/synthetic in the source
+baa26c04	Synthetic · included in the source
+1e9856a4	Measured TbFeO₃ series
+0f67674d	A measured TbFeO₃ series taken from raw counts to ω(T), Γ(T) and the spectral weight, shown beside the magnetic susceptibility.
+3b55ffbd	Deposited separately; not yet public
+ddff910a	ω(T), Γ(T) and the spectral weight of the tracked phonons
+2856746b	MATLAB/examples/TbFeO3 in the source
+1f3872e7	Experimental · data not yet public
+88164fa4	No example of this kind yet.
+998b91a6	Synthetic series are generated with known constants, so what the fit recovers can be compared with what was planted. Measured data are published only with permission.
+d20dc569	Show examples by kind
+1aad9dd6	Worked RamanSuite examples: a synthetic temperature series and a measured TbFeO3 series.
+7bebaeba	Help and FAQ · RamanSuite
+e33d5d11	Support center
+d9961547	How can we help?
+5c35f702	Search the common questions, read the documentation, or share a reproducible problem with the people who make RamanSuite.
+913f5160	Search the questions
+f9743247	Read the documentation
+dd6625de	Installation, every stage step by step, and the model reference.
+fbb446a6	Report a bug
+fb0257c9	Say what you did, what you expected and what happened, with the version and a safe sample file.
+2a859ccd	GitHub Issues⟦1⟧
+fa626f7a	Contact and feedback
+73e64492	Questions, ideas for features, or a collaboration.
+2212e7c8	Contact page⟦1⟧
+af90cef8	Frequently asked questions
+6b098040	About RamanSuite
+c8bc7838	What is RamanSuite?
+7e55b0e7	A desktop program for analysing a series of Raman spectra taken against temperature, pressure, field, doping or a variable of your own. It reads the series, corrects it, fits the line shapes, follows each peak, fits the physics, draws the figures and writes the report, all in one project. See ⟦1⟧Features</a>.
+f0392b51	Who makes it?
+e39c8b1a	Shubham Farswan and Dr. Kaushik Sen, at Q² Lab, Department of Physics, IIT Delhi. More on the ⟦1⟧About</a> page.
+3e481b0b	How is it different from the MATLAB version?
+551f41b8	RamanSuite began as a MATLAB program. Version 1.0.0 is the same program written again in Python: the same stages, tools and formulas, ported line for line and checked against the MATLAB version's results. It needs no MATLAB, and its window is much faster. See ⟦1⟧What's new</a>.
+88e862a9	Can I use it in my work? Is it free?
+3ff31003	Yes. RamanSuite is free and open-source software under the MIT License: you may use, copy, modify and share it, in commercial work too, as long as the copyright and licence notice stay with it. The full text is on the ⟦1⟧License</a> page.
+e3843261	Installing
+27f4ce64	Which platforms are supported? Do I need MATLAB?
+5d6c4a9e	64-bit Windows 10 and 11. No MATLAB or Python is needed: the installer brings everything RamanSuite needs. See the ⟦1⟧requirements</a>.
+22a5075d	Windows says it protected my PC. Is the installer safe?
+e8be3afd	The installer is not yet signed with a certificate, so Windows SmartScreen does not recognise it. Click <b>More info</b>, then <b>Run anyway</b>. Download it only from this site or the project's GitHub releases.
+69d538c0	The first start is slow. Is that normal?
+7f771af3	Yes: the first start after installing takes longer while Windows checks the new files. The next starts are quicker. See ⟦1⟧Common problems</a>.
+75cbceda	How do I update or uninstall it?
+cdec4694	To update, uninstall the old copy from <b>Settings › Apps</b> and install the new one; your projects and settings are kept. To remove it, uninstall it from <b>Settings › Apps</b>.
+4d8dac26	Which file formats can it read?
+893b1799	Text files of two or more columns: <code>.txt</code>, <code>.csv</code>, <code>.dat</code>, <code>.asc</code>, <code>.prn</code>, <code>.tsv</code> and <code>.xy</code>. For instrument formats such as Renishaw <code>.wdf</code>, HORIBA LabSpec, WITec, SPC or JCAMP, export to text from the instrument's software, or add a reader of your own (⟦1⟧Extending RamanSuite</a>).
+b6fea2b8	How does it know each spectrum's temperature?
+de6acfe0	From the file name, by rules: <code>TFO_633nm_10K.txt</code> is read as 10 K. Edit the rules in <b>Metadata rules…</b>, or type a value in the spectra table. See ⟦1⟧File names and variables</a>.
+c111c094	My spectra are on different wavenumber grids.
+9460807b	Tick <b>Regrid</b> in 1 Data and scan the folder again. See ⟦1⟧1 Data</a>.
+e100f975	Which line shapes are there?
+7f5847eb	Lorentzian, Gaussian, Voigt, pseudo-Voigt, Fano, DHO and Breit-Wigner peaks, and backgrounds from a constant to cubic, MFL, power laws and more. See ⟦1⟧Line shapes and backgrounds</a>.
+473e6916	Can I fit a shape that is not in the list?
+6bd2b3d2	Yes: <b>3 Fit › New component…</b>, write it as a formula, and every symbol other than x becomes a fitted parameter. See ⟦1⟧Extending RamanSuite</a>.
+ec86416d	Why does my fit fail to converge, and how do I know a fit is good?
+5ea91b2a	Start from sensible values (Seed from data, or drag the peaks into place), keep bounds physical, and fit the background first if it is large. Then look at the residual, R², χ²ᵣ, AIC and the standard errors in <b>Details…</b>, and watch for parameters held at a bound. See ⟦1⟧Fitting: errors and good practice</a>.
+8e41486d	Does it use the GPU?
+7d874732	No. Fitting runs on the processor, using its cores; <b>Edit › Hardware and speed…</b> sets how many. See ⟦1⟧Hardware and speed</a>.
+ebaf3d7e	How do I export fit parameters and figures?
+b7ac1f8c	In 4 Peaks, <b>Copy</b> puts the table on the clipboard as columns for Origin or Excel, and <b>Export…</b> writes it to a file. Figures are exported from 6 Figures with <b>Export</b> (Ctrl+E), sized for a column or the page. See ⟦1⟧4 Peaks</a> and ⟦2⟧6 Figures</a>.
+b29fe915	Physics and projects
+1d63fb73	Which physics models can it fit?
+74549d91	Klemens three-phonon and Balkanski four-phonon anharmonic decay for a peak's shift and width against temperature, the spectral weight of a band, and any model of your own on the tracked values, weighted by the uncertainty of each peak fit. See ⟦1⟧Physics models</a>.
+37512f94	Where are my results saved?
+df44d738	In the project folder you chose, one sub-folder per stage, saved as you go. See ⟦1⟧Projects and files</a>.
+12b73bc3	Can I open projects from the MATLAB version?
+5078b25e	Yes. Project folders open as they are; data that the MATLAB version kept in <code>.mat</code> files needs MATLAB once, to export them to a portable form.
+08e433d9	Reporting problems and citing
+6f12df2b	How do I report a problem?
+b0659dbc	Open a ⟦1⟧bug report on GitHub</a>, or use <b>Help › Report a problem…</b> in the program. Give the version, Windows version, the steps, the error text and, if you can, a small sample file. Do not upload confidential data, personal details or passwords.
+5206ca1c	How do I ask a question or suggest a feature?
+e2902714	In the project's ⟦1⟧GitHub Discussions</a>: Q&amp;A for questions, Ideas for features. See ⟦2⟧Contact</a>.
+faaa9e35	How should I cite RamanSuite?
+7b1db53a	Until there is a paper to cite, please cite the program itself: S. Farswan and K. Sen, <i>RamanSuite</i>, version 1.0.0, Q² Lab, Department of Physics, IIT Delhi (2026). The ⟦1⟧citation page</a> has it ready to copy, with BibTeX.
+811744de	No question matches. Try the ⟦1⟧documentation</a>, or ⟦2⟧ask on GitHub</a>.
+c9eec51e	Search installation, file formats, fitting…
+fe11c084	Answers to common questions about RamanSuite (installing, data formats, fitting, physics, projects, citing it) and how to report a problem.
+2ba92828	Download · RamanSuite
+e621ab03	Get RamanSuite
+0388ee8f	Download and install
+95a966b1	One installer for Windows with everything inside. No MATLAB or Python needed. Free and open source under the MIT License.
+703cf95d	<b>RamanSuite 1.0.0</b> For 64-bit Windows 10 and 11. Every release, with its notes and files, is on ⟦1⟧GitHub Releases</a>; see ⟦2⟧what's new</a>.
+b5688a5a	⟦1⟧Windows
+01a2223d	RamanSuite-1.0.0.msi
+20755d33	Installs RamanSuite for you or for everyone on the computer, with a Start menu entry. It is removed from Settings › Apps.
+df2bc84c	⟦1⟧Download the installer
+bff8621a	It is a desktop program: open this page on the computer you will analyse on.
+9ea65023	Run the installer. Choose whether RamanSuite is for you only or for everyone on the computer.
+27c8de74	If Windows says it protected your PC, click <b>More info</b>, then <b>Run anyway</b>. The installer is not yet signed, so Windows does not know it.
+199cd7eb	Start RamanSuite from the Start menu. The first start takes a little longer than the next ones.
+a8bc9728	Make a project with <b>File › New project…</b> (Ctrl+N) and go to 1 Data. ⟦1⟧Your first analysis</a> walks through the rest.
+a624b7f0	<b>Updating:</b> if an earlier copy of RamanSuite is installed, uninstall it first from Settings › Apps, then install the new one. Your projects and settings are kept.
+09a428f9	Requirements
+bc0792d8	System
+d80009ee	Windows 10 or 11, 64-bit
+89c8a285	Memory
+d3e54fe3	4 GB; 8 GB or more for long series
+ef995260	Disk
+83258ee3	About 700 MB
+0c6c4102	Optional
+94ea2ff5	LaTeX (MiKTeX or TeX Live), only to publish the report as a typeset PDF
+93f87c6c	⟦1⟧Get it from here
+0758faf3	Download RamanSuite only from this site or the project's GitHub releases. The release notes list what changed in each version.
+54fad068	View release notes ⟦1⟧
+9ee57d5c	⟦1⟧User guide
+4332e696	The whole program as one PDF, alongside the ⟦1⟧documentation</a>.
+c2407e04	Open the PDF ⟦1⟧
+ca0c11e0	Download RamanSuite 1.0.0 for 64-bit Windows 10 and 11: one installer, Python included, no MATLAB needed.
+baf6abc5	What's new · RamanSuite
+e0ed9591	Project updates
+31bf871e	What's new in RamanSuite
+e30d572e	Release notes, newest first: what was added, changed and fixed. The files of every release are on GitHub Releases.
+db83b75a	Version 1.0.0 · current
+907ba41a	November 2026 · Windows 10 and 11 · MIT License
+b68734c2	Added
+6fef9386	One Windows installer, with Python and every library inside. No MATLAB needed.
+b4762bb5	Plot tools on every plot: pan, zoom, restore the view, read off a point, export.
+055369ba	The background model, the snapshots, the fit tree and the parameters can each have a window of their own.
+1cd8a141	Released as free and open-source software under the MIT License.
+cb5424f6	Changed
+a3e92247	The program is written again in Python, with the same stages, tools and formulas as the MATLAB version, ported line for line and checked against its results.
+8802767a	The window opens and redraws much faster; stages are built the first time they are opened.
+b36c6077	Known limitations
+946f2483	The installer is not yet signed, so Windows SmartScreen asks before running it.
+19498ae2	Data that the MATLAB version kept in .mat files needs MATLAB once, to export them to a portable form.
+e10b1bcb	Read more in the ⟦1⟧announcement</a>.
+dbad94f1	Development history
+1223bc9b	Before 1.0.0, RamanSuite was developed in MATLAB. These notes record that work, newest first. Project folders from the MATLAB version open in RamanSuite as they are.
+e9c431a4	November to December 2026
+e1cdecca	A redesigned window, and tools rebuilt
+a6926e1c	MATLAB version, in development
+b2fc7c5a	A start screen for projects, with the recent ones; a new project opens in a window of its own.
+8bbb96cc	The window scales continuously to any screen size, from a laptop to a large monitor.
+e5c30a9b	On the fit plot: pan when zoomed, right-click to add a peak, fix or free a parameter, or change a colour.
+cbab4016	Next and previous spectrum buttons, and the Left and Right keys, to step through a series.
+a02708c7	One undo and redo history across every window (Ctrl+Z, Ctrl+Y); Delete removes the selected peak or term.
+c2f2162a	A sliding-window fit for the open spectrum; the fit tree, showing how each model led to the next.
+093b6774	Background tool: a library of shapes, the model's formula, a three-handle slider per parameter, the curve reshaped by mouse, and a warning when the background breaks its condition.
+e0ee5b59	A builder for new components: the formula rendered as you type, a live preview and sliders.
+c4b5063b	Figures: rotated text, marker colours, arrows and shapes, side-by-side panels, insets, and styles saved as templates.
+b51e43ca	Report: references from a BibTeX file, cited with \cite and numbered in order.
+114e8dcd	Every stage built from the same cards, with status at the foot and no explanations on the page.
+6d396781	Saving, recovery and undo reworked; a theme and settings window.
+ab98f5b8	Fixed
+7c64eed9	Normalise to max drew an empty plot after a range had been picked.
+1963f076	A range picked in a popped-out spectra window was not taken.
+c1dca329	Dialogs opened in the corner of the screen; they now open centred.
+6d7916e4	20 November 2026
+5bdbcbae	The project first, and peaks by hand
+0813aaf0	Opening RamanSuite asks which project to work on.
+00e7337c	Drag peaks, and backgrounds, by hand on the fit plot.
+2e34ea79	Peaks can be drawn apart from the background; Fit this peak and Each peak fit one peak at a time.
+ce130ee8	Fixed: a temperature after a grating in a file name was read as a decimal (1200_100K gave 1200.1 K).
+d0dabb8d	30 October 2026
+ed2fbd34	Background points placed by hand
+07550013	The background window can fit through points you place, or under a curve you place.
+e5c4aecf	Add background works as in the Fit stage, from the same list.
+ffaa14cf	Fixed: Compare models failed on some models; quadratic and cubic backgrounds now start from a least-squares fit; background fits worse than a flat line are avoided.
+7c4b2990	29 October 2026
+370e9f5b	Faster fitting, bounds from the data
+b0dd6a75	Fitting is much faster, and can be stopped.
+46ff98e2	Bounds measured from each peak in the data; a rule to keep every background term positive.
+e7e9d3bf	Background modelling in a window of its own; the instrument resolution in every Voigt.
+250ee56b	Corrected spectra are named for what was done to them.
+36a2ad08	14 October 2026
+c7b8d2b9	Baseline subtraction
+06e6b9a8	A fluorescence baseline step in 2 Correct.
+6e4ac157	13 October 2026
+64dbd33c	Data cleaning
+e4b3044d	Cosmic-ray removal and the rest of data cleaning.
+b96e508d	Any label or legend on a plot can be dragged anywhere.
+67fbd1a2	Preferences easier to read.
+b41ae216	9 October 2026
+fbf286c0	The report as a paper, and an installer
+aae5a865	Stage 7 writes the analysis up as a paper, in LaTeX.
+8c801cb5	Physics in three tabs: Klemens, spectral weight, and your analysis.
+019f9fa1	A complete help, a help viewer (F1) and a user guide.
+afa829ee	A program of its own, with an installer; it opens in half the time.
+d404deb2	Figures saved by name, with a caption; relative intensity for every peak; fit snapshots.
+a6e9d5e8	12 September 2026
+ea458fd1	A title card, a user guide, and faster loading
+647b0a8b	The Data stage plots what is ticked.
+4d282b58	A user guide, as a PDF, under Help.
+198c3c90	Loading is about eight times faster.
+4113b2cd	Windows no longer outlive the application.
+48c9f814	1 September 2026
+4ce570d2	The first version, and a window that learns
+d0fa0790	Six stages behind a rail: Data, Correct, Fit, Peaks, Physics and Figures.
+4f870cdd	Dark subtraction, wavenumber calibration, instrument response and Bose correction.
+c6bbde90	Models built from a library of 21 components; peaks followed across the series.
+752d4815	Klemens and Balkanski anharmonic fits; figures with journal styling.
+838031c8	Everything written into a project folder.
+d23affd0	The values you pick (the laser line, the normalisation, the line shape, the weights) are offered back as the starting state of the next window; Edit › What it has learned shows them all.
+ff2e1b85	⟦1⟧Versions
+7ceef8e6	November 2026
+64ee628c	Redesign
+64c672dc	Nov to Dec 2026
+01670a33	Project first
+e7396627	20 Nov 2026
+ce60f5c4	Background points
+1fd60afa	30 Oct 2026
+7324031c	Faster fitting
+5e93a3a4	29 Oct 2026
+e6ab7982	Baseline
+7c9617b3	14 Oct 2026
+90d10e52	13 Oct 2026
+391b5ae0	Report and installer
+64843c53	9 Oct 2026
+9a907a2a	User guide
+f1ae0a0f	12 Sep 2026
+401e8595	First version
+c7fc478a	1 Sep 2026
+faa3f884	⟦1⟧Releases
+54a4c021	Each release on GitHub has its notes and the installer to download.
+0cc17dcf	GitHub Releases ⟦1⟧
+a239107e	Versions
+afea25a7	RamanSuite release notes, newest first: what is in version 1.0.0, and the development history before it.
+91916248	Cite RamanSuite · RamanSuite
+da14bb26	Academic use
+6ab77e44	Make software-based research traceable by citing the version you used in your analysis.
+ac0d20f5	Recommended citation
+cdeef785	S. Farswan and K. Sen, <i>RamanSuite</i>, version 1.0.0, Q² Lab, Department of Physics, IIT Delhi (2026), https://github.com/shubham-farswan/RamanSuite.
+42e43607	⟦1⟧Copy citation
+7b180d90	⟦1⟧Copy BibTeX
+7cb92d13	BibTeX
+902239a9	⟦1⟧Which version?
+846e38a8	Cite the version you analysed with: it is in the window's title, and in Help › About. Change the version and year above to match it.
+7d86e2f7	All versions ⟦1⟧
+7ca4e958	⟦1⟧Used it in your work?
+7e8303a6	Tell us about the paper, thesis or poster in GitHub Discussions, under Show and tell.
+b12b3d24	Discussions ⟦1⟧
+d9086c58	How to cite RamanSuite in a paper or thesis: the recommended citation and a BibTeX entry, ready to copy.
+87d4c1f9	About · RamanSuite
+61759402	The project
+30b3dd30	Science, software and transparency
+aa836cb3	RamanSuite is built around the whole analysis, from measured spectra to results you can interpret and retrace.
+71911e5c	A program for analysing a series of Raman spectra, with an emphasis on consistent data treatment, physical modelling and reproducible reporting. A project keeps every stage of the work: the raw files, the chain of corrections, the fits and their errors, the tracked peaks, the physics, the figures and the report.
+efe82901	RamanSuite began as a MATLAB program. Version 1.0.0 is that program written again in Python: every calculation was ported line for line and checked against reference results from the MATLAB version.
+b5c4b33d	It is free and open-source software under the MIT License.
+a82bcebe	Project team
+0d50efa2	<b>Shubham Farswan</b> and <b>Dr. Kaushik Sen</b>, Q² Lab, Department of Physics, IIT Delhi.
+2d82a4b2	Contributing
+4341e63a	Questions and ideas go to GitHub Discussions, problems to GitHub Issues. Testing on your own data, readers for instrument file formats and physics models are especially welcome.
+df3960e7	Ways to get involved ⟦1⟧
+e749dfe7	⟦1⟧Contact
+82a985ce	Everything happens on GitHub, in the open: a question asked once is answered for everyone.
+7251349b	Contact options ⟦1⟧
+ab89cf42	⟦1⟧License
+cf2c1657	RamanSuite is released under the MIT License. Read the full text and the third-party software it includes.
+0595c52d	Read the license ⟦1⟧
+d8409ac7	RamanSuite is made at Q² Lab, Department of Physics, IIT Delhi: a Raman analysis program built around consistent data treatment, physical models and reproducible reports.
+d3be34ed	Contact and collaborate · RamanSuite
+bb102482	Everything happens on GitHub, in the open: a question asked once is answered for everyone, and an idea can be followed from the first post to the release that has it.
+cf94bdf3	Ask a question
+2bbe1d1d	How to fit a shape, read a file, or understand a result. Search first: it may already be answered.
+a2f7ef81	Discussions · Q&amp;A⟦1⟧
+b77aa8e1	Suggest a feature
+eccb6049	A line shape, a physics model, an instrument's file format, a figure layout: say what you need and why.
+0a65cc53	Discussions · Ideas⟦1⟧
+24f3f52d	Report a problem
+29c39e79	Something wrong or a crash. Say what you did, what you expected and what happened; the session log helps.
+8bd3e81b	Issues · Bug report⟦1⟧
+09e5be92	Collaborate
+f119f2f7	A joint project, or a part of RamanSuite you would like to build with us.
+8e2b0e68	Discussions · start a thread⟦1⟧
+538f0272	What we are glad to work on with you
+4d08ab1b	Testing on your data
+ee377973	Series from other instruments and materials, and where the program falls short on them.
+394c5395	Instrument file formats
+22b08d44	Readers for native files (Renishaw, HORIBA, WITec, …), with a sample file to test against.
+dad43e66	Models for your system: spin-phonon coupling, order parameters, pressure dependence.
+e2fe7b53	Please do not post confidential data, personal details or passwords in a public thread. Used RamanSuite in your work? Tell us in ⟦1⟧Show and tell</a>, and please ⟦2⟧cite it</a>.
+b3b96537	Ask a question, suggest a feature, report a problem or start a collaboration on RamanSuite, all on GitHub.
+268ba5c1	Privacy · RamanSuite
+c73c4e90	Your data stays yours
+2cf89389	Your spectra and results stay on your computer.
+b2146890	The program
+16b6fb10	RamanSuite has no account, no sign-in and no usage statistics. It reads and writes only the folders you choose, and its settings in your user profile.
+406bdb97	It goes on the internet only when you ask it to:
+1036cda3	<b>Help › Check for updates…</b> asks GitHub for the number of the latest release.
+dba91cc2	<b>Help › Report a problem…</b> and <b>RamanSuite home page</b> open the project's page in your browser.
+f1f7a18f	Nothing about your data is sent either time.
+36f80078	This website
+3ac3e1df	The site is plain pages, with no cookies, no tracking and no fonts or scripts from other sites. It is hosted by GitHub Pages, which keeps the usual server logs. Your choice of theme is kept in your browser only.
+9a1fc173	Questions
+51818acd	Ask on ⟦1⟧GitHub</a>.
+eea2d157	RamanSuite keeps your data on your computer. What the program and this website send, and when.
+f242ea6a	More software · RamanSuite
+1a190519	From the same author
+f12e6c02	Other programs by Shubham Farswan, the author of RamanSuite: for running measurements and for keeping a library of papers and books.
+0627f735	RamanSuite<span class="badge">You are here</span>
+fdc33135	A folder of Raman spectra taken through correction, fitting, peak tracking, phonon physics, figures and the report.
+96bb820c	Windows · Python
+9ca513c2	DocBit
+aaaf6e27	Your document library, offline
+532d894c	Organise, read and highlight PDFs, e-books (EPUB, DjVu) and Office files in one library on your own computer, with Obsidian notes and a browser extension to add papers as you find them.
+319ffaf3	Windows · C++ / Qt
+fcfecabb	Temperature Controller
+3fa63dd8	Lake Shore 335, from your desktop
+b39be926	Live plots of the sample and cold head, setpoint, PID, ramp and heater control, CSV logging, and setpoint sequences that wait until the sample has really settled, with a TCP interface for measurement programs.
+2ed7e6b7	R-T Measurement<span class="badge">Coming soon</span>
+17663235	Resistance against temperature
+08710aed	Resistance measured point by point as the Temperature Controller steps through the temperatures, each point taken once the sample has settled.
+26d9c28d	Windows
+d5d609a6	Other programs by Shubham Farswan, the author of RamanSuite: DocBit, the Lake Shore Temperature Controller and R-T Measurement.
+444ff92f	Page not found · RamanSuite
+157fc042	Error 404
+5558233e	This page is not here
+e322513c	It may have moved when the site was redesigned. Try one of these, or search the documentation.
+42f4ab45	⟦1⟧Home
+04333a8e	⟦1⟧Documentation
+704e5981	⟦1⟧Help and FAQ
+75861a24	This page does not exist.
+09f2b8a8	Spectral processing · RamanSuite
+52e11520	Features / Spectral processing
+66ff7108	From raw counts to corrected spectra
+f2909170	Read a whole series at once, say what each spectrum is, then correct the instrument step by step, each step a new version of the data.
+072fff87	1 Data and 2 Correct
+57905eeb	Screenshot of RamanSuite 1.0.0
+fca77b7e	At a glance
+1c6674de	Reads
+473dc7fb	Text files of two or more columns: .txt, .csv, .dat, .asc, .prn, .tsv, .xy
+ac018db1	Variables
+d033c817	Temperature, pressure, field, doping or your own, read from each file name
+ccc70f2d	Corrections
+2747b0ae	Dark, wavenumber calibration, filter response, baseline, Bose factor
+2d6d63bd	Keeps
+e989e85c	The chain of corrections, written with the data
+d5aa08b8	⟦1⟧Read the guide
+ca032b58	What it does
+b65185de	A folder at a time
+8525d1ce	Every spectrum in a folder, by a pattern, sub-folders too; spectra on different grids put on one.
+68d58f0d	Variables from file names
+51f399bc	Temperature, pressure, field, doping or your own variable, read from each name by rules you can edit.
+6f4072d1	Measurement conditions
+b9d719c6	Laser, grating, objective, power, time: kept with the project and written into the report.
+5e0088d3	Dark subtraction
+0b20199f	A dark reference picked from the files, subtracted, negatives clipped if you ask.
+5f88a474	Wavenumber calibration
+3212d30d	Against a standard line such as silicon, its shape fitted for the centre.
+9809987e	Instrument response
+a886c214	Filter correction from a white-light spectrum and its dark.
+fd6acbd6	A fluorescence background removed, by the method and range you choose.
+90427224	The Bose-Einstein thermal factor divided out, each spectrum at its own temperature.
+a0ea48d9	The grey line under each is where it is in the program.
+ad086cf5	Read more
+905f46cb	⟦1⟧1 Data
+c8d44789	⟦1⟧2 Correct
+f2a661fd	⟦1⟧Data cleaning
+ead8679b	⟦1⟧File names and variables
+bc469235	<small>Previous</small>← Reproducible workflow
+ca3ab5f9	<small>Next</small>Peak fitting →
+c766e665	Breadcrumb
+a9e3fc8b	The Correct stage of RamanSuite: the chain of corrections and the spectra they produce.
+14be7a9c	Other features
+c5fddb8d	Peak fitting · RamanSuite
+68ad7b1e	Features / Peak fitting
+345a3fab	Fit spectra with physical context
+e7cf1144	Line-shape fitting with real error bars: the measured spectrum, the model's components and the residual together, for one spectrum or the whole series.
+f98f2b20	3 Fit
+d11a8856	Peaks
+9fd498d7	Lorentzian, Gaussian, Voigt, pseudo-Voigt, Fano, DHO, Breit-Wigner
+078af51e	Backgrounds
+04da8fc3	Constant to cubic, MFL, power laws, continua, or your own formula
+2212b12d	Solver
+cdfcd67c	Bounded nonlinear least squares; weights none, Poisson or inverse
+7835db44	Outputs
+ecec4b1e	Standard errors, confidence intervals, correlations, R², χ²ᵣ, AIC, BIC
+27670752	Build the model
+23bc3e91	Peaks on a background, added from the library; auto-model and seed from data to begin.
+d6b93805	Your own components
+ed0e9e6c	Write f(x) as a formula; every symbol but x becomes a parameter.
+8b418a2a	Bounds, ties and fixed values
+b533331b	Per parameter, in the tables or by dragging peaks and their bounds on the plot.
+23d85151	Fit the series
+8a6e7f53	Fit all in batch order, each spectrum seeded from the last.
+b63ff453	The background on its own
+b34f8bd6	Fitted with the peaks masked, or through points you place; models compared by AIC.
+800076d7	Snapshots and the fit tree
+c2141d02	Save a model, compare two side by side, go back.
+29495206	⟦1⟧3 Fit
+97e5b9c1	⟦1⟧Line shapes and backgrounds
+c3062af9	⟦1⟧Fitting: errors and good practice
+f46fd3c1	⟦1⟧Extending RamanSuite
+dadd8a45	<small>Previous</small>← Spectral processing
+60f0d94e	<small>Next</small>Guided optimisation →
+c99818ac	The Fit stage of RamanSuite: a spectrum at 10 K fitted with two Lorentzian peaks on a linear background, with the residual below and the parameter tables.
+9ec6ef09	Guided optimisation · RamanSuite
+13006d0e	Features / Guided optimisation
+979622f0	Fits that converge, even when peaks crowd
+e112d4be	Everything that makes a hard fit easy: each peak fitted on its own before the full fit, starting values and bounds read from the data, restarts from perturbed starts, and a series seeded spectrum by spectrum.
+9fe1dd7c	Each peak first
+26ecd664	Every peak fitted alone over its own stretch, strongest first, the rest held
+fc612a2f	Starts
+3c4adb61	Auto-model and Seed from data place and size every peak from the spectrum
+b95a9705	Bounds
+ec480754	Read from each peak in the data before every fit: tight when sharp, wide when broad
+81727bc2	Restarts
+7ab69148	The fit repeated from perturbed starts, the best kept, across several cores
+e4115be2	Coming soon
+615fa1b9	A sliding-window fit, fitting the open spectrum window by window across its range.
+a9a60b88	Fit this peak
+53030dd2	Only the selected peak, over about 3 FWHM either side, with every other peak and the background held as they are.
+5b18524b	Each peak
+df74a28c	Every peak in turn, strongest first. The values found become the start values; Fit spectrum then fits everything from there.
+e8ab5c68	Auto-model and Seed from data
+f1d7a167	Peaks found and placed for you, or every peak's values started again from the spectrum on screen.
+a99e2eec	Bounds from the data
+e3a41706	Before every fit each peak is measured (its maximum, the floor under it, its half-height points) and bounded from that.
+10105c66	Restarts and refine
+d51473b1	Repeated from perturbed starts with the best kept; then up to three passes that ease open any bound a parameter is resting on.
+1923c0f5	Seeded across the series
+fb0f571b	In a batch, each spectrum starts from its neighbour's solution: the right start for a smooth series.
+1ef1017b	Drag peaks into place
+7a9c8a3a	Press on a peak and drag: sideways moves its centre, up and down its height, and the table follows.
+0eb86cbd	Stop at any time
+ba433327	Stop ends a run at once and keeps nothing from it: the model is as it was.
+394bab82	<small>Previous</small>← Peak fitting
+516a0fbd	<small>Next</small>Background modelling →
+2f78adfc	The Fit stage of RamanSuite: the Fit this peak and Each peak buttons above the parameter tables, with the fitted spectrum and its residual.
+63ecd01e	Background modelling · RamanSuite
+8b1bebb2	Features / Background modelling
+797293f2	Get the background right first
+b5dd92da	A window of its own for the background: choose what it is fitted to, build it from a library of shapes, compare them all by AIC, and send the best one to the main fit.
+18c95bf0	3 Fit › Background tool
+ce0802ac	Fit to
+d733de63	The data with the peaks masked, a curve through points you place, or the data under it
+b1985e38	Shapes
+a152e62c	Every background and continuum shape, a sloppy Gaussian, or your own formula
+8d105cf4	Compare
+e4066b45	Every shape fitted to the same points, alone and with a constant, ranked by AIC
+5506eb61	Conditions
+3b055806	Each term kept positive, or the whole background kept under the data
+a7f76cb8	Peaks masked for you
+d9ccca44	Each found peak and a few FWHM around it left out, plus any ranges you type.
+c817fe88	Points you place
+55dc6358	Click where the background is: a smooth curve is drawn through the points and the model is fitted to it.
+aeac7ce9	Compare models
+6f20da18	Every background and continuum shape fitted to the same points and ranked by AIC.
+048a0de5	Honest conditions
+1a4d9eaa	Each term kept positive, or the background kept under the data, within its noise.
+45b50a17	Send to the fit
+064193d0	The chosen model replaces the main model's background, values and bounds included; hold it fixed while the peaks are fitted on top.
+d0f82ce4	The residual beside it
+de059c50	Data minus model under the plot, so a wrong shape shows at once.
+f6b91309	<small>Previous</small>← Guided optimisation
+fe3d1222	<small>Next</small>Snapshots and comparison →
+c664d3ee	The background tool: what counts as background (the data, with the peaks masked), the model and its parameters, and the spectrum with its background points and the residual below.
+730daa5c	Snapshots and comparison · RamanSuite
+9a8e29e2	Features / Snapshots and comparison
+ec3b64f7	Try a model, compare, go back
+4b6fc50b	Snapshots keep a fit exactly as it is, Compare lays several side by side on the same spectrum, and the fit tree shows how each model led to the next. Every comparison comes with its numbers.
+0886434c	3 Fit › Snapshots
+b08ae37e	Snapshot
+9bc841db	Shapes, values, bounds, background, range, rule and weights, under a name
+ec3f10b3	Curves on the same spectrum, with R², RMSE, AIC and every parameter
+9b654c63	Fit tree
+1dbdfbd4	The final fit as the root and each snapshot a branch; components used or left out
+39862c3d	Also ranked
+5356a3fc	Background shapes, and three- against four-phonon decay, by AIC
+287c471d	Save current
+86c6c32a	The model as it is, under a name you give it.
+8bf99440	Restore and undo
+2a1f88b9	Bring back any snapshot, or undo the last fit.
+5f65cb44	Side by side
+3d6feca2	Select several and compare their curves on this spectrum, with R², RMSE, AIC and every parameter.
+f8cdb5d7	The fit tree
+39e5ba84	The final fit and its snapshots as a tree: tick which components count, and preview the physics from them.
+5c60cc20	Let the data decide
+865db7b8	Background shapes, and three- against four-phonon anharmonic decay, compared by AIC.
+0168c103	⟦1⟧5 Physics
+8cffebb7	<small>Previous</small>← Background modelling
+06e2b7ed	<small>Next</small>Temperature analysis →
+fb47ce07	The Snapshots window: a saved model listed with its R², its curve drawn over the spectrum, and the fit quality and every peak parameter side by side.
+72ff6afb	Temperature analysis · RamanSuite
+85cc4997	Features / Temperature analysis
+64686bd2	Follow every peak across the series
+3d8bc061	Peak position, linewidth, area and height against temperature, pressure, field or a variable of your own, carried from each fit with its uncertainty.
+01f35985	4 Peaks
+d1055552	Quantities
+459d7418	Centre, FWHM, height, area and relative intensity of each peak
+2d19e3d7	Against
+57fe43f7	Temperature, pressure, field, doping or your own variable
+805e86a8	Errors
+d5622913	From each fit's covariance, shown as error bars
+f3e4fadb	Export
+c8bfb839	Columns for Origin or Excel, or a file
+17b1ff3b	Peak parameters against any variable
+8e703738	Centre, FWHM, area and height against temperature, pressure or your own variable.
+0054be40	Relative values
+0907f489	Any quantity relative to another peak or to its first value.
+7123b573	Error bars from the fit
+3ef21ed9	Uncertainties carried from each fit, shown as error bars.
+6fc6082e	Copy and export
+b3ce0e0b	The table as columns for Origin or Excel, or exported to a file.
+3c6fb33e	⟦1⟧4 Peaks
+93278764	<small>Previous</small>← Snapshots and comparison
+1bb92a96	<small>Next</small>Phonon physics →
+355c2dd0	The Peaks stage of RamanSuite: a peak parameter plotted against temperature with error bars.
+af3a5e4f	Phonon physics · RamanSuite
+7046e376	Features / Phonon physics
+40aec14a	From peak trends to physical insight
+8dddf88d	Models fitted to the tracked peaks: anharmonic phonon decay for a peak's shift and width, the spectral weight of a band, and any formula of your own.
+b45dd09a	5 Physics
+bc692255	Decay models
+46b7a2bb	Klemens three-phonon and Balkanski four-phonon decay, compared by AIC
+408e9e84	Spectral weight
+537f4a6b	The integrated area of any band across the series
+2db639a8	Your analysis
+44bd9524	Power laws, order parameters, or your own formula on any table
+c4f103df	Weights
+02c0daa4	The uncertainty of each peak fit
+45b1c466	These are models fitted to measured peak parameters. RamanSuite does not calculate phonons from first principles.
+cbcc4a1f	Klemens anharmonic decay
+743fae09	A phonon's shift and width against temperature, with three- or four-phonon decay, weighted by the fit errors.
+4713c576	The area of a band across the series.
+581f9aa3	Any model on any table: power laws, order parameters, your own formula.
+10f85af0	The models explained
+97457144	Anharmonic decay, order parameters, Landau theory and spin-phonon coupling, with references.
+74c89406	⟦1⟧Physics models
+d7b0ffef	<small>Previous</small>← Temperature analysis
+7ac95070	<small>Next</small>Publication figures →
+d2f59105	The Physics stage of RamanSuite: an anharmonic decay model fitted to a peak's position against temperature.
+d9c8ff80	Publication figures · RamanSuite
+bbb013ef	Features / Publication figures
+8e4f4813	Figures ready for the journal
+bf2aa45f	Publication figures from the same data, redrawn as you change them and saved with the numbers behind them.
+12ac1468	6 Figures
+9c7f7325	Plots
+11529aa9	Spectra, peak parameters against a variable, a fit with its components
+28e6f54e	Layouts
+4baaa245	Panels, stacks and colour maps
+99a0efc6	Style
+2df07d0c	Fonts, lines, colours and ticks, kept as a reusable style
+57df7a43	Sized for a column or the page, with a caption, saved in the project
+e579c431	What to plot
+3c677d8a	Spectra, peak parameters against a variable, one fit with its components, or a plot from Physics or Peaks.
+de26e0dd	Layout and style
+e9c949ae	Panels, stacks and colour maps; fonts, lines, colours and ticks, kept as a style.
+6be36f30	Labels and legend
+8a533a47	Axis labels, legend and text, with symbols set the way a journal prints them.
+4c05943f	Size for a column or the page, resolution and formats; saved with a caption.
+ee07d90b	⟦1⟧6 Figures
+eb92862f	<small>Previous</small>← Phonon physics
+32e97d0a	<small>Next</small>Reproducible workflow →
+c0501817	The Figures stage of RamanSuite: a figure being styled, with its settings beside the preview.
+91ffa7e9	Reproducible workflow · RamanSuite
+ccdc6b15	Features / Reproducible workflow
+abd59240	An analysis you can retrace
+c6359ea4	One folder per analysis, saved stage by stage with its history, and a report drafted from it: title page, conditions, model, results and figures.
+494adfbc	7 Report and the project
+ddca3c7c	One folder per analysis, a sub-folder per stage, with backups
+90ccd649	History
+d7f9dba2	What was done, when and to which data, on a timeline
+ee45c303	Report
+ee104b79	Sections, equations, figures, tables and references
+56564005	Publish
+844c05df	A PDF typeset by LaTeX, or a page with the equations typeset
+469b439f	The draft
+c4e1a3ff	Title page, conditions, model, results and figures, written from the project.
+8a21daa7	Edit block by block
+4edef1b6	Sections, text, equations, figures, tables and references.
+da032916	LaTeX source
+55eec8d3	The source itself, to edit or take to Overleaf.
+53e890d5	Projects
+d245c556	One folder per analysis, a sub-folder per stage, saved stage by stage, with backups.
+cb0f7075	Session log
+dce017f9	What was done, when, and to which data, on a timeline.
+5d466bcf	⟦1⟧7 Report
+08b96b89	⟦1⟧Projects and files
+b73d1951	<small>Previous</small>← Publication figures
+f9a8eb9d	<small>Next</small>Spectral processing →
+a75608fd	The Report stage of RamanSuite: the draft report, block by block.

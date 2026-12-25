@@ -1,0 +1,52 @@
+<!--
+path: citation/
+title: Cite RamanSuite · RamanSuite
+description: How to cite RamanSuite in a paper or thesis: the recommended citation and a BibTeX entry, ready to copy.
+nav: citation
+-->
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Academic use</p>
+  <h1>Cite RamanSuite</h1>
+  <p class="lede">Make software-based research traceable by citing the version you used in your analysis.</p>
+</div></section>
+
+<div class="wrap">
+  <div class="two">
+    <div class="side-stack">
+      <section class="panel" style="padding:28px">
+        <h2>Recommended citation</h2>
+        <p class="cite-text" id="cite-text">S. Farswan and K. Sen, <i>RamanSuite</i>, version {{version}}, Q² Lab,
+          Department of Physics, IIT Delhi (2026), {{gh}}.</p>
+        <div class="copy-row">
+          <button class="btn btn-sec" type="button" data-copy="cite-text" hidden>{{icon:copy:18}}Copy citation</button>
+          <button class="btn btn-sec" type="button" data-copy="bibtex" data-done="BibTeX copied" hidden>{{icon:copy:18}}Copy BibTeX</button>
+          <span class="copied" role="status" hidden></span>
+        </div>
+      </section>
+      <section class="panel" style="padding:28px">
+        <h2>BibTeX</h2>
+<pre class="code" id="bibtex">@software{ramansuite,
+  author       = {Farswan, Shubham and Sen, Kaushik},
+  title        = {RamanSuite},
+  version      = {{{version}}},
+  year         = {2026},
+  organization = {Q{\textsuperscript{2}} Lab, Department of Physics, IIT Delhi},
+  url          = {{{gh}}}
+}</pre>
+      </section>
+    </div>
+    <div class="side-stack">
+      <section class="panel mini-card">
+        <h2>{{icon:quote:26}}Which version?</h2>
+        <p>Cite the version you analysed with: it is in the window's title, and in Help › About. Change the
+          version and year above to match it.</p>
+        <a class="go" href="{{root}}changelog/">All versions {{icon:arrow:18}}</a>
+      </section>
+      <section class="panel mini-card">
+        <h2>{{icon:layers:26}}Used it in your work?</h2>
+        <p>Tell us about the paper, thesis or poster in GitHub Discussions, under Show and tell.</p>
+        <a class="go" href="{{gh}}/discussions">Discussions {{icon:arrow:18}}</a>
+      </section>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,190 @@
+<!--
+path: changelog/
+title: What's new · RamanSuite
+description: RamanSuite release notes, newest first: what is in version 1.0.0, and the development history before it.
+nav: help
+-->
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Project updates</p>
+  <h1>What's new in RamanSuite</h1>
+  <p class="lede">Release notes, newest first: what was added, changed and fixed. The files of every release are
+    on GitHub Releases.</p>
+</div></section>
+
+<div class="wrap">
+  <div class="two">
+    <div class="panel">
+      <article class="release-entry" id="v1.0.0">
+        <span class="pill">Version 1.0.0 · current</span>
+        <h2>RamanSuite 1.0.0: the same analysis, without MATLAB</h2>
+        <p class="when">November 2026 · Windows 10 and 11 · MIT License</p>
+        <h3>Added</h3>
+        <ul>
+          <li>One Windows installer, with Python and every library inside. No MATLAB needed.</li>
+          <li>Plot tools on every plot: pan, zoom, restore the view, read off a point, export.</li>
+          <li>The background model, the snapshots, the fit tree and the parameters can each have a window of their own.</li>
+          <li>Released as free and open-source software under the MIT License.</li>
+        </ul>
+        <h3>Changed</h3>
+        <ul>
+          <li>The program is written again in Python, with the same stages, tools and formulas as the MATLAB
+            version, ported line for line and checked against its results.</li>
+          <li>The window opens and redraws much faster; stages are built the first time they are opened.</li>
+        </ul>
+        <h3>Known limitations</h3>
+        <ul>
+          <li>The installer is not yet signed, so Windows SmartScreen asks before running it.</li>
+          <li>Data that the MATLAB version kept in .mat files needs MATLAB once, to export them to a portable form.</li>
+        </ul>
+        <p class="hint">Read more in the <a href="{{root}}blog/2026-11-28-ramansuite-without-matlab.html">announcement</a>.</p>
+      </article>
+
+      <h2 class="section-title" style="margin-top:40px" id="history">Development history</h2>
+      <p class="muted">Before 1.0.0, RamanSuite was developed in MATLAB. These notes record that work, newest
+        first. Project folders from the MATLAB version open in RamanSuite as they are.</p>
+
+      <article class="release-entry" id="h-2026-12">
+        <span class="pill">November to December 2026</span>
+        <h2>A redesigned window, and tools rebuilt</h2>
+        <p class="when">MATLAB version, in development</p>
+        <h3>Added</h3>
+        <ul>
+          <li>A start screen for projects, with the recent ones; a new project opens in a window of its own.</li>
+          <li>The window scales continuously to any screen size, from a laptop to a large monitor.</li>
+          <li>On the fit plot: pan when zoomed, right-click to add a peak, fix or free a parameter, or change a colour.</li>
+          <li>Next and previous spectrum buttons, and the Left and Right keys, to step through a series.</li>
+          <li>One undo and redo history across every window (Ctrl+Z, Ctrl+Y); Delete removes the selected peak or term.</li>
+          <li>A sliding-window fit for the open spectrum; the fit tree, showing how each model led to the next.</li>
+          <li>Background tool: a library of shapes, the model's formula, a three-handle slider per parameter, the
+            curve reshaped by mouse, and a warning when the background breaks its condition.</li>
+          <li>A builder for new components: the formula rendered as you type, a live preview and sliders.</li>
+          <li>Figures: rotated text, marker colours, arrows and shapes, side-by-side panels, insets, and styles saved
+            as templates.</li>
+          <li>Report: references from a BibTeX file, cited with \cite and numbered in order.</li>
+        </ul>
+        <h3>Changed</h3>
+        <ul>
+          <li>Every stage built from the same cards, with status at the foot and no explanations on the page.</li>
+          <li>Saving, recovery and undo reworked; a theme and settings window.</li>
+        </ul>
+        <h3>Fixed</h3>
+        <ul>
+          <li>Normalise to max drew an empty plot after a range had been picked.</li>
+          <li>A range picked in a popped-out spectra window was not taken.</li>
+          <li>Dialogs opened in the corner of the screen; they now open centred.</li>
+        </ul>
+      </article>
+
+      <article class="release-entry" id="h-2026-11-20">
+        <span class="pill">20 November 2026</span>
+        <h2>The project first, and peaks by hand</h2>
+        <ul>
+          <li>Opening RamanSuite asks which project to work on.</li>
+          <li>Drag peaks, and backgrounds, by hand on the fit plot.</li>
+          <li>Peaks can be drawn apart from the background; Fit this peak and Each peak fit one peak at a time.</li>
+          <li>Fixed: a temperature after a grating in a file name was read as a decimal (1200_100K gave 1200.1 K).</li>
+        </ul>
+      </article>
+
+      <article class="release-entry" id="h-2026-10-30">
+        <span class="pill">30 October 2026</span>
+        <h2>Background points placed by hand</h2>
+        <ul>
+          <li>The background window can fit through points you place, or under a curve you place.</li>
+          <li>Add background works as in the Fit stage, from the same list.</li>
+          <li>Fixed: Compare models failed on some models; quadratic and cubic backgrounds now start from a
+            least-squares fit; background fits worse than a flat line are avoided.</li>
+        </ul>
+      </article>
+
+      <article class="release-entry" id="h-2026-10-29">
+        <span class="pill">29 October 2026</span>
+        <h2>Faster fitting, bounds from the data</h2>
+        <ul>
+          <li>Fitting is much faster, and can be stopped.</li>
+          <li>Bounds measured from each peak in the data; a rule to keep every background term positive.</li>
+          <li>Background modelling in a window of its own; the instrument resolution in every Voigt.</li>
+          <li>Corrected spectra are named for what was done to them.</li>
+        </ul>
+      </article>
+
+      <article class="release-entry" id="h-2026-10-14">
+        <span class="pill">14 October 2026</span>
+        <h2>Baseline subtraction</h2>
+        <ul><li>A fluorescence baseline step in 2 Correct.</li></ul>
+      </article>
+
+      <article class="release-entry" id="h-2026-10-13">
+        <span class="pill">13 October 2026</span>
+        <h2>Data cleaning</h2>
+        <ul>
+          <li>Cosmic-ray removal and the rest of data cleaning.</li>
+          <li>Any label or legend on a plot can be dragged anywhere.</li>
+          <li>Preferences easier to read.</li>
+        </ul>
+      </article>
+
+      <article class="release-entry" id="h-2026-10-09">
+        <span class="pill">9 October 2026</span>
+        <h2>The report as a paper, and an installer</h2>
+        <ul>
+          <li>Stage 7 writes the analysis up as a paper, in LaTeX.</li>
+          <li>Physics in three tabs: Klemens, spectral weight, and your analysis.</li>
+          <li>A complete help, a help viewer (F1) and a user guide.</li>
+          <li>A program of its own, with an installer; it opens in half the time.</li>
+          <li>Figures saved by name, with a caption; relative intensity for every peak; fit snapshots.</li>
+        </ul>
+      </article>
+
+      <article class="release-entry" id="h-2026-09-12">
+        <span class="pill">12 September 2026</span>
+        <h2>A title card, a user guide, and faster loading</h2>
+        <ul>
+          <li>The Data stage plots what is ticked.</li>
+          <li>A user guide, as a PDF, under Help.</li>
+          <li>Loading is about eight times faster.</li>
+          <li>Windows no longer outlive the application.</li>
+        </ul>
+      </article>
+
+      <article class="release-entry" id="h-2026-09-01">
+        <span class="pill">1 September 2026</span>
+        <h2>The first version, and a window that learns</h2>
+        <ul>
+          <li>Six stages behind a rail: Data, Correct, Fit, Peaks, Physics and Figures.</li>
+          <li>Dark subtraction, wavenumber calibration, instrument response and Bose correction.</li>
+          <li>Models built from a library of 21 components; peaks followed across the series.</li>
+          <li>Klemens and Balkanski anharmonic fits; figures with journal styling.</li>
+          <li>Everything written into a project folder.</li>
+          <li>The values you pick (the laser line, the normalisation, the line shape, the weights) are offered
+            back as the starting state of the next window; Edit › What it has learned shows them all.</li>
+        </ul>
+      </article>
+    </div>
+    <div class="side-stack sticky-side">
+      <nav class="panel mini-card" aria-label="Versions">
+        <h2>{{icon:clock:26}}Versions</h2>
+        <ul class="version-list">
+          <li><a href="#v1.0.0">1.0.0</a><span>November 2026</span></li>
+        </ul>
+        <p class="side-label" style="margin-top:12px">Development history</p>
+        <ul class="version-list">
+          <li><a href="#h-2026-12">Redesign</a><span>Nov to Dec 2026</span></li>
+          <li><a href="#h-2026-11-20">Project first</a><span>20 Nov 2026</span></li>
+          <li><a href="#h-2026-10-30">Background points</a><span>30 Oct 2026</span></li>
+          <li><a href="#h-2026-10-29">Faster fitting</a><span>29 Oct 2026</span></li>
+          <li><a href="#h-2026-10-14">Baseline</a><span>14 Oct 2026</span></li>
+          <li><a href="#h-2026-10-13">Data cleaning</a><span>13 Oct 2026</span></li>
+          <li><a href="#h-2026-10-09">Report and installer</a><span>9 Oct 2026</span></li>
+          <li><a href="#h-2026-09-12">User guide</a><span>12 Sep 2026</span></li>
+          <li><a href="#h-2026-09-01">First version</a><span>1 Sep 2026</span></li>
+        </ul>
+      </nav>
+      <section class="panel mini-card">
+        <h2>{{icon:download:26}}Releases</h2>
+        <p>Each release on GitHub has its notes and the installer to download.</p>
+        <a class="go" href="{{gh}}/releases">GitHub Releases {{icon:arrow:18}}</a>
+      </section>
+    </div>
+  </div>
+</div>
