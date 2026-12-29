@@ -29,7 +29,7 @@
     @keyframes splash-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
     @media (prefers-reduced-motion: reduce) { .splash-in img, .splash-bar i { animation: none; } }
   </style>
-  <link rel="stylesheet" href="../style.css?v=5f90a29b34">
+  <link rel="stylesheet" href="../style.css?v=f6007dedc8">
   <script>
     // the theme before the first paint: ?theme=, the visitor's choice, else the light default
     (function () {
@@ -122,9 +122,9 @@
     <a class="card" href="../docs/"><span class="card-top"><svg class="ic" width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 7.5c-2.6-2-6-2.6-9.5-2v15c3.5-.6 6.9 0 9.5 2 2.6-2 6-2.6 9.5-2v-15c-3.5-.6-6.9 0-9.5 2z"/><path d="M14 7.5v15"/></svg><span class="card-title">Read the documentation</span></span>
       <span class="card-text">Installation, every stage step by step, and the model reference.</span>
       <span class="card-act">Open the docs<svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 6.5 7.5 7.5-7.5 7.5"/></svg></span></a>
-    <a class="card" href="https://github.com/RamanSuite/RamanSuite-Python/issues/new?template=bug.yml"><span class="card-top"><svg class="ic" width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 11a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0z"/><path d="M14 11v10M10 14H5M18 14h5M10 19H5.5M18 19h4.5M11 7.2 9 4.5M17 7.2l2-2.7M10.5 10h7"/></svg><span class="card-title">Report a bug</span></span>
-      <span class="card-text">Say what you did, what you expected and what happened, with the version and a safe sample file.</span>
-      <span class="card-act">GitHub Issues<svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 6.5 7.5 7.5-7.5 7.5"/></svg></span></a>
+    <div class="card"><span class="card-top"><svg class="ic" width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 11a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0z"/><path d="M14 11v10M10 14H5M18 14h5M10 19H5.5M18 19h4.5M11 7.2 9 4.5M17 7.2l2-2.7M10.5 10h7"/></svg><span class="card-title">Report a bug</span></span>
+      <span class="card-text">Say what you did, what you expected and what happened, with the version and a safe sample file. Which one are you using?</span>
+      <span class="card-pick"><a href="https://github.com/RamanSuite/RamanSuite-Python/issues/new?template=bug_report.md">The program <span>Windows, macOS, Linux</span><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 6.5 7.5 7.5-7.5 7.5"/></svg></a><a href="https://github.com/RamanSuite/RamanSuite-Matlab/issues/new?template=bug_report.md">The MATLAB add-on <span>inside MATLAB</span><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 6.5 7.5 7.5-7.5 7.5"/></svg></a></span></div>
     <a class="card" href="../contact/"><span class="card-top"><svg class="ic" width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="6.5" width="20" height="15" rx="2"/><path d="m4.5 7.5 9.5 7.5 9.5-7.5"/></svg><span class="card-title">Contact and feedback</span></span>
       <span class="card-text">Questions, ideas for features, or a collaboration.</span>
       <span class="card-act">Contact page<svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 6.5 7.5 7.5-7.5 7.5"/></svg></span></a>
@@ -223,11 +223,12 @@
     <div class="faq-group">
     <h3>Reporting problems and citing</h3>
     <details id="bug" data-k="report problem bug crash issue"><summary>How do I report a problem?</summary><div>
-      <p>Open a <a href="https://github.com/RamanSuite/RamanSuite-Python/issues/new?template=bug.yml">bug report on GitHub</a>, or use
-      <b>Help › Report a problem…</b> in the program. Give the version, Windows version, the steps, the error text
+      <p>Open a bug report on GitHub for the one you use: <a href="https://github.com/RamanSuite/RamanSuite-Python/issues/new?template=bug_report.md">the
+      program</a> or <a href="https://github.com/RamanSuite/RamanSuite-Matlab/issues/new?template=bug_report.md">the MATLAB add-on</a>. Or use
+      <b>Help › Report a problem…</b> in either: it opens the right one. Give the version, your system, the steps, the error text
       and, if you can, a small sample file. Do not upload confidential data, personal details or passwords.</p></div></details>
     <details id="ideas" data-k="question suggest feature idea discussions"><summary>How do I ask a question or suggest a feature?</summary><div>
-      <p>In the project's <a href="https://github.com/RamanSuite/RamanSuite-Python/discussions">GitHub Discussions</a>: Q&amp;A for questions, Ideas for
+      <p>In the project's <a href="https://github.com/orgs/RamanSuite/discussions">GitHub Discussions</a>: Q&amp;A for questions, Ideas for
       features. See <a href="../contact/">Contact</a>.</p></div></details>
     <details id="cite" data-k="cite citation reference paper bibtex"><summary>How should I cite RamanSuite?</summary><div>
       <p>Until there is a paper to cite, please cite the program itself: S. Farswan and K. Sen, <i>RamanSuite</i>,
@@ -235,7 +236,7 @@
       <a href="../citation/">citation page</a> has it ready to copy, with BibTeX.</p></div></details>
     </div>
     <p class="none" hidden>No question matches. Try the <a href="../docs/">documentation</a>, or
-      <a href="https://github.com/RamanSuite/RamanSuite-Python/discussions">ask on GitHub</a>.</p>
+      <a href="https://github.com/orgs/RamanSuite/discussions">ask on GitHub</a>.</p>
   </section>
 </div>
 

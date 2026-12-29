@@ -18,9 +18,9 @@ nav: help
     <a class="card" href="{{root}}docs/"><span class="card-top">{{icon:book:30}}<span class="card-title">Read the documentation</span></span>
       <span class="card-text">Installation, every stage step by step, and the model reference.</span>
       <span class="card-act">Open the docs{{icon:chevron:18}}</span></a>
-    <a class="card" href="{{gh}}/issues/new?template=bug.yml"><span class="card-top">{{icon:bug:30}}<span class="card-title">Report a bug</span></span>
-      <span class="card-text">Say what you did, what you expected and what happened, with the version and a safe sample file.</span>
-      <span class="card-act">GitHub Issues{{icon:chevron:18}}</span></a>
+    <div class="card"><span class="card-top">{{icon:bug:30}}<span class="card-title">Report a bug</span></span>
+      <span class="card-text">Say what you did, what you expected and what happened, with the version and a safe sample file. Which one are you using?</span>
+      <span class="card-pick"><a href="{{gh}}/issues/new?template=bug_report.md">The program <span>Windows, macOS, Linux</span>{{icon:chevron:18}}</a><a href="{{matlab}}/issues/new?template=bug_report.md">The MATLAB add-on <span>inside MATLAB</span>{{icon:chevron:18}}</a></span></div>
     <a class="card" href="{{root}}contact/"><span class="card-top">{{icon:mail:30}}<span class="card-title">Contact and feedback</span></span>
       <span class="card-text">Questions, ideas for features, or a collaboration.</span>
       <span class="card-act">Contact page{{icon:chevron:18}}</span></a>
@@ -119,11 +119,12 @@ nav: help
     <div class="faq-group">
     <h3>Reporting problems and citing</h3>
     <details id="bug" data-k="report problem bug crash issue"><summary>How do I report a problem?</summary><div>
-      <p>Open a <a href="{{gh}}/issues/new?template=bug.yml">bug report on GitHub</a>, or use
-      <b>Help › Report a problem…</b> in the program. Give the version, Windows version, the steps, the error text
+      <p>Open a bug report on GitHub for the one you use: <a href="{{gh}}/issues/new?template=bug_report.md">the
+      program</a> or <a href="{{matlab}}/issues/new?template=bug_report.md">the MATLAB add-on</a>. Or use
+      <b>Help › Report a problem…</b> in either: it opens the right one. Give the version, your system, the steps, the error text
       and, if you can, a small sample file. Do not upload confidential data, personal details or passwords.</p></div></details>
     <details id="ideas" data-k="question suggest feature idea discussions"><summary>How do I ask a question or suggest a feature?</summary><div>
-      <p>In the project's <a href="{{gh}}/discussions">GitHub Discussions</a>: Q&amp;A for questions, Ideas for
+      <p>In the project's <a href="{{discuss}}">GitHub Discussions</a>: Q&amp;A for questions, Ideas for
       features. See <a href="{{root}}contact/">Contact</a>.</p></div></details>
     <details id="cite" data-k="cite citation reference paper bibtex"><summary>How should I cite RamanSuite?</summary><div>
       <p>Until there is a paper to cite, please cite the program itself: S. Farswan and K. Sen, <i>RamanSuite</i>,
@@ -131,6 +132,6 @@ nav: help
       <a href="{{root}}citation/">citation page</a> has it ready to copy, with BibTeX.</p></div></details>
     </div>
     <p class="none" hidden>No question matches. Try the <a href="{{root}}docs/">documentation</a>, or
-      <a href="{{gh}}/discussions">ask on GitHub</a>.</p>
+      <a href="{{discuss}}">ask on GitHub</a>.</p>
   </section>
 </div>

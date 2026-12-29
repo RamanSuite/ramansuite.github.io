@@ -841,5 +841,10 @@
  "2192cfec": "Le module MATLAB",
  "6104cbb3": "Chaque version sur GitHub a ses notes et les fichiers à télécharger.",
  "fa156078": "Le programme ⟦1⟧",
- "5d067545": "Le module MATLAB ⟦1⟧"
+ "5d067545": "Le module MATLAB ⟦1⟧",
+ "52670a4d": "Dites ce que vous avez fait, ce que vous attendiez et ce qui s'est passé, avec la version et un fichier d'exemple sans risque. Lequel utilisez-vous ?",
+ "12be8f2b": "Quelque chose ne va pas ou un plantage. Dites ce que vous avez fait, ce que vous attendiez et ce qui s'est passé ; le journal de session aide. Lequel utilisez-vous ?",
+ "6a0affa8": "Le programme <span>Windows, macOS, Linux</span>⟦1⟧",
+ "961dfcda": "Le module MATLAB <span>dans MATLAB</span>⟦1⟧",
+ "5203e075": "Ouvrez un rapport de bogue sur GitHub pour celui que vous utilisez : ⟦1⟧le programme</a> ou ⟦2⟧le module MATLAB</a>. Ou utilisez <b>Help › Report a problem…</b> dans l'un ou l'autre : il ouvre le bon. Donnez la version, votre système, les étapes, le texte de l'erreur et, si possible, un petit fichier d'exemple. Ne téléversez pas de données confidentielles, d'informations personnelles ni de mots de passe."
 }

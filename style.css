@@ -208,6 +208,13 @@ a.card:hover { border-color: var(--accent); color: var(--text); transform: trans
 .card-act { display: flex; align-items: center; justify-content: space-between; color: var(--accent); font-weight: 650;
             font-size: 15px; margin-top: 8px; }
 .card-act.plain { justify-content: flex-start; }
+/* a card that asks first: one link per choice (a bug report goes to the program it is about) */
+.card-pick { display: grid; gap: 8px; margin-top: 4px; }
+.card-pick a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px;
+               border: 1px solid var(--border); border-radius: 10px; color: var(--accent); font-weight: 650;
+               font-size: 15px; text-decoration: none; transition: border-color .15s; }
+.card-pick a:hover { border-color: var(--accent); }
+.card-pick a span { color: var(--muted); font-weight: 400; font-size: 14px; margin-right: auto; }
 .card.tint-blue { background: var(--tint-blue); }
 .card.tint-green { background: var(--tint-green); }
 .card.tint-amber { background: var(--tint-amber); }

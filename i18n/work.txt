@@ -217,8 +217,9 @@ d9961547	How can we help?
 f9743247	Read the documentation
 dd6625de	Installation, every stage step by step, and the model reference.
 fbb446a6	Report a bug
-fb0257c9	Say what you did, what you expected and what happened, with the version and a safe sample file.
-2a859ccd	GitHub Issues⟦1⟧
+52670a4d	Say what you did, what you expected and what happened, with the version and a safe sample file. Which one are you using?
+6a0affa8	The program <span>Windows, macOS, Linux</span>⟦1⟧
+961dfcda	The MATLAB add-on <span>inside MATLAB</span>⟦1⟧
 fa626f7a	Contact and feedback
 73e64492	Questions, ideas for features, or a collaboration.
 2212e7c8	Contact page⟦1⟧
@@ -266,7 +267,7 @@ df44d738	In the project folder you chose, one sub-folder per stage, saved as you
 5078b25e	Yes. Project folders open as they are; data that the MATLAB version kept in <code>.mat</code> files needs MATLAB once, to export them to a portable form.
 08e433d9	Reporting problems and citing
 6f12df2b	How do I report a problem?
-b0659dbc	Open a ⟦1⟧bug report on GitHub</a>, or use <b>Help › Report a problem…</b> in the program. Give the version, Windows version, the steps, the error text and, if you can, a small sample file. Do not upload confidential data, personal details or passwords.
+5203e075	Open a bug report on GitHub for the one you use: ⟦1⟧the program</a> or ⟦2⟧the MATLAB add-on</a>. Or use <b>Help › Report a problem…</b> in either: it opens the right one. Give the version, your system, the steps, the error text and, if you can, a small sample file. Do not upload confidential data, personal details or passwords.
 5206ca1c	How do I ask a question or suggest a feature?
 e2902714	In the project's ⟦1⟧GitHub Discussions</a>: Q&amp;A for questions, Ideas for features. See ⟦2⟧Contact</a>.
 faaa9e35	How should I cite RamanSuite?
@@ -391,8 +392,7 @@ b77aa8e1	Suggest a feature
 eccb6049	A line shape, a physics model, an instrument's file format, a figure layout: say what you need and why.
 0a65cc53	Discussions · Ideas⟦1⟧
 24f3f52d	Report a problem
-29c39e79	Something wrong or a crash. Say what you did, what you expected and what happened; the session log helps.
-8bd3e81b	Issues · Bug report⟦1⟧
+12be8f2b	Something wrong or a crash. Say what you did, what you expected and what happened; the session log helps. Which one are you using?
 09e5be92	Collaborate
 f119f2f7	A joint project, or a part of RamanSuite you would like to build with us.
 8e2b0e68	Discussions · start a thread⟦1⟧

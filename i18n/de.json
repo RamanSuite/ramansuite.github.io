@@ -841,5 +841,10 @@
  "2192cfec": "Das MATLAB-Add-on",
  "6104cbb3": "Jede Version auf GitHub hat ihre Hinweise und die Dateien zum Herunterladen.",
  "fa156078": "Das Programm ⟦1⟧",
- "5d067545": "Das MATLAB-Add-on ⟦1⟧"
+ "5d067545": "Das MATLAB-Add-on ⟦1⟧",
+ "52670a4d": "Beschreiben Sie, was Sie getan haben, was Sie erwartet haben und was passiert ist, mit der Version und einer unbedenklichen Beispieldatei. Welches verwenden Sie?",
+ "12be8f2b": "Etwas stimmt nicht oder ein Absturz. Beschreiben Sie, was Sie getan haben, was Sie erwartet haben und was passiert ist; das Sitzungsprotokoll hilft. Welches verwenden Sie?",
+ "6a0affa8": "Das Programm <span>Windows, macOS, Linux</span>⟦1⟧",
+ "961dfcda": "Das MATLAB-Add-on <span>in MATLAB</span>⟦1⟧",
+ "5203e075": "Öffnen Sie auf GitHub einen Fehlerbericht für das, was Sie verwenden: ⟦1⟧das Programm</a> oder ⟦2⟧das MATLAB-Add-on</a>. Oder nutzen Sie in beiden <b>Help › Report a problem…</b>: Es öffnet das richtige. Geben Sie die Version, Ihr System, die Schritte, den Fehlertext und wenn möglich eine kleine Beispieldatei an. Laden Sie keine vertraulichen Daten, persönlichen Angaben oder Passwörter hoch."
 }

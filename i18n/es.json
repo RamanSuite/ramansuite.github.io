@@ -841,5 +841,10 @@
  "2192cfec": "El complemento de MATLAB",
  "6104cbb3": "Cada versión en GitHub tiene sus notas y los archivos para descargar.",
  "fa156078": "El programa ⟦1⟧",
- "5d067545": "El complemento de MATLAB ⟦1⟧"
+ "5d067545": "El complemento de MATLAB ⟦1⟧",
+ "52670a4d": "Diga qué hizo, qué esperaba y qué ocurrió, con la versión y un archivo de ejemplo seguro. ¿Cuál está usando?",
+ "12be8f2b": "Algo va mal o se cierra. Diga qué hizo, qué esperaba y qué ocurrió; el registro de la sesión ayuda. ¿Cuál está usando?",
+ "6a0affa8": "El programa <span>Windows, macOS, Linux</span>⟦1⟧",
+ "961dfcda": "El complemento de MATLAB <span>dentro de MATLAB</span>⟦1⟧",
+ "5203e075": "Abra un informe de error en GitHub para el que use: ⟦1⟧el programa</a> o ⟦2⟧el complemento de MATLAB</a>. O use <b>Help › Report a problem…</b> en cualquiera de los dos: abre el correcto. Indique la versión, su sistema, los pasos, el texto del error y, si puede, un archivo de ejemplo pequeño. No suba datos confidenciales, datos personales ni contraseñas."
 }
