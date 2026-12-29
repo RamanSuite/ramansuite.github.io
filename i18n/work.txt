@@ -290,7 +290,7 @@ da953c67	Start RamanSuite from the Start menu.
 031f7e3c	<b>Updating:</b> RamanSuite offers new versions itself; the installer replaces the old one and keeps your projects and settings. <b>Removing:</b> Help › Uninstall RamanSuite.
 09a428f9	Requirements
 bc0792d8	System
-f3f3a171	Windows 10 or 11 (64-bit), macOS, or a recent 64-bit Linux
+c2e9f84b	Windows 10 or 11 (64-bit), macOS 14 or later, or Ubuntu 24.04 LTS (64-bit)
 89c8a285	Memory
 d3e54fe3	4 GB; 8 GB or more for long series
 ef995260	Disk
@@ -302,8 +302,8 @@ cf88106b	LaTeX (MiKTeX, TeX Live or MacTeX), only to publish the report as a typ
 c55489de	Open it and drag RamanSuite into Applications. The first time, right-click it and choose <b>Open</b> (it is not yet signed by Apple).
 78d04100	Download for macOS ⟦1⟧
 f622e8e8	⟦1⟧Linux
-05ede66e	RamanSuite-0.1.0-x86_64.AppImage
-f964525f	One file that runs on recent distributions: make it executable (<code>chmod +x</code>) and run it.
+02c242d8	ramansuite-app_0.1.0_amd64.deb
+0916d573	For Ubuntu 24.04 LTS: double-click it, or run <code>sudo apt install ./ramansuite-app_0.1.0_amd64.deb</code>.
 73b1ee65	Download for Linux ⟦1⟧
 76d2d27d	⟦1⟧MATLAB add-on
 6e7bc367	Already work in MATLAB? RamanSuite also comes as a MATLAB add-on, with the same stages, inside MATLAB's Apps tab.
@@ -321,7 +321,7 @@ d868144d	RamanSuite 0.1.0
 5609af8c	29 December 2026
 32e313b8	In this release
 2695cf44	First release: all seven stages of RamanSuite in one program.
-b3bb0112	Installers for Windows (.msi), macOS (.dmg) and Linux (AppImage), and a MATLAB add-on.
+046ee7eb	Installers for Windows (.msi), macOS 14 and later (.dmg) and Ubuntu 24.04 LTS (.deb), and a MATLAB add-on.
 faa8a45a	Theme changes without a restart.
 8a75bb6c	Update check, crash reports and an uninstaller that keeps your projects.
 5fcd2b33	Corrected marginal Fermi liquid background, <code>A tanh(hbar w / 2 kB T)</code>.

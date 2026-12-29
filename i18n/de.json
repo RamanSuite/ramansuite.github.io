@@ -831,5 +831,8 @@
  "c9313430": "Die Rohspektren und der vollständige Projektordner",
  "cc9e775f": "Experimentell · Daten auf Zenodo ⟦1⟧",
  "5609af8c": "29. Dezember 2026",
- "c90412e0": "Versionshinweise zu RamanSuite, die neuesten zuerst: was jede Version hinzugefügt, geändert und behoben hat."
+ "c90412e0": "Versionshinweise zu RamanSuite, die neuesten zuerst: was jede Version hinzugefügt, geändert und behoben hat.",
+ "02c242d8": "ramansuite-app_0.1.0_amd64.deb",
+ "c2e9f84b": "Windows 10 oder 11 (64 Bit), macOS 14 oder neuer, oder Ubuntu 24.04 LTS (64 Bit)",
+ "0916d573": "Für Ubuntu 24.04 LTS: doppelklicken oder <code>sudo apt install ./ramansuite-app_0.1.0_amd64.deb</code> ausführen."
 }

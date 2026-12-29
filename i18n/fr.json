@@ -831,5 +831,8 @@
  "c9313430": "Les spectres bruts et le dossier de projet complet",
  "cc9e775f": "Expérimental · données sur Zenodo ⟦1⟧",
  "5609af8c": "29 décembre 2026",
- "c90412e0": "Notes de version de RamanSuite, les plus récentes d'abord : ce que chaque version a ajouté, modifié et corrigé."
+ "c90412e0": "Notes de version de RamanSuite, les plus récentes d'abord : ce que chaque version a ajouté, modifié et corrigé.",
+ "02c242d8": "ramansuite-app_0.1.0_amd64.deb",
+ "c2e9f84b": "Windows 10 ou 11 (64 bits), macOS 14 ou plus récent, ou Ubuntu 24.04 LTS (64 bits)",
+ "0916d573": "Pour Ubuntu 24.04 LTS : double-cliquez dessus, ou lancez <code>sudo apt install ./ramansuite-app_0.1.0_amd64.deb</code>."
 }
