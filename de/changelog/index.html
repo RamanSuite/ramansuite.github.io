@@ -30,7 +30,7 @@
     @keyframes splash-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
     @media (prefers-reduced-motion: reduce) { .splash-in img, .splash-bar i { animation: none; } }
   </style>
-<link href="../../style.css?v=487dc43ed9" rel="stylesheet"/>
+<link href="../../style.css?v=5f90a29b34" rel="stylesheet"/>
 <script>
     // the theme before the first paint: ?theme=, the visitor's choice, else the light default
     (function () {
@@ -113,7 +113,7 @@
 <div class="wrap">
 <div class="two">
 <div class="panel">
-<article class="release-entry" id="v0.1.0"><span class="pill">Version 0.1.0 · aktuell</span><h2>RamanSuite 0.1.0</h2><p class="when">29. Dezember 2026</p><h3>In dieser Version</h3>
+<section class="release-group" id="program-notes"><h2 class="release-group-h">Das Programm<span>Windows, macOS und Linux</span></h2><article class="release-entry" id="v0.1.0"><span class="pill">Version 0.1.0 · aktuell</span><h2>RamanSuite 0.1.0</h2><p class="when">29. Dezember 2026</p><h3>In dieser Version</h3>
 <ul>
 <li>First release: all seven stages of RamanSuite in one program.</li>
 <li>Installers for Windows (.msi), macOS 14 and later (.dmg) and Ubuntu 24.04 LTS (.deb), and a MATLAB add-on.</li>
@@ -127,17 +127,31 @@
 <ul>
 <li>The installers are not yet signed: Windows and macOS ask before the first start.</li>
 <li>Data the MATLAB version kept in .mat files needs MATLAB once, to export them.</li>
-</ul></article>
+</ul></article></section>
+<section class="release-group" id="matlab-notes"><h2 class="release-group-h">Das MATLAB-Add-on<span>RamanSuite in MATLAB</span></h2><article class="release-entry" id="matlab-v0.1.0"><span class="pill">Version 0.1.0 · aktuell</span><h2>MATLAB-Add-on 0.1.0</h2><p class="when">29. Dezember 2026</p><h3>In dieser Version</h3>
+<ul>
+<li>RamanSuite as a MATLAB add-on (<code>RamanSuite.mlappinstall</code>): all seven stages, from raw files to a draft paper.</li>
+<li>Corrected marginal Fermi liquid background, <code>A tanh(hbar w / 2 kB T)</code>.</li>
+<li>New background: generalized memory function (Fermi liquid to marginal Fermi liquid).</li>
+<li>Help and user guide with new pictures.</li>
+<li>Help &gt; Report a problem and Check for updates use this repository.</li>
+</ul>
+<h3>Bekannte Einschränkungen</h3>
+<ul>
+<li>Developed and tested on MATLAB R2024b only.</li>
+<li>The main RamanSuite program is now the Python one (<a href="https://github.com/RamanSuite/RamanSuite-Python">RamanSuite-Python</a>); this add-on is for MATLAB users.</li>
+</ul></article></section>
 </div>
 <div class="side-stack sticky-side">
 <nav aria-label="Versionen" class="panel mini-card">
 <h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="26"><circle cx="14" cy="14" r="10.5"></circle><path d="M14 8v6l4.2 2.6"></path></svg>Versionen</h2>
-<ul class="version-list"><li><a href="#v0.1.0">0.1.0</a><span>29. Dez. 2026</span></li></ul>
+<ul class="version-list"><li class="version-group">Das Programm</li><li><a href="#v0.1.0">0.1.0</a><span>29. Dez. 2026</span></li><li class="version-group">Das MATLAB-Add-on</li><li><a href="#matlab-v0.1.0">0.1.0</a><span>29. Dez. 2026</span></li></ul>
 </nav>
 <section class="panel mini-card">
 <h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="26"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>Versionen</h2>
-<p>Jede Version auf GitHub hat ihre Hinweise und die Installationsprogramme zum Herunterladen.</p>
-<a class="go" href="https://github.com/RamanSuite/RamanSuite-Python/releases">GitHub Releases <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"></path></svg></a>
+<p>Jede Version auf GitHub hat ihre Hinweise und die Dateien zum Herunterladen.</p>
+<a class="go" href="https://github.com/RamanSuite/RamanSuite-Python/releases">Das Programm <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"></path></svg></a>
+<a class="go" href="https://github.com/RamanSuite/RamanSuite-Matlab/releases">Das MATLAB-Add-on <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"></path></svg></a>
 </section>
 </div>
 </div>

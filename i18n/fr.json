@@ -834,5 +834,12 @@
  "c90412e0": "Notes de version de RamanSuite, les plus récentes d'abord : ce que chaque version a ajouté, modifié et corrigé.",
  "c2e9f84b": "Windows 10 ou 11 (64 bits), macOS 14 ou plus récent, ou Ubuntu 24.04 LTS (64 bits)",
  "9c0e093a": "ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb",
- "bb29956f": "Pour Ubuntu 24.04 LTS : double-cliquez dessus, ou lancez <code>sudo apt install ./ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</code>."
+ "bb29956f": "Pour Ubuntu 24.04 LTS : double-cliquez dessus, ou lancez <code>sudo apt install ./ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</code>.",
+ "0d4d658b": "Le programme<span>Windows, macOS et Linux</span>",
+ "434a21b0": "Le module MATLAB<span>RamanSuite dans MATLAB</span>",
+ "1029d499": "Module MATLAB 0.1.0",
+ "2192cfec": "Le module MATLAB",
+ "6104cbb3": "Chaque version sur GitHub a ses notes et les fichiers à télécharger.",
+ "fa156078": "Le programme ⟦1⟧",
+ "5d067545": "Le module MATLAB ⟦1⟧"
 }

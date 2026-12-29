@@ -316,6 +316,7 @@ baf6abc5	What's new · RamanSuite
 e0ed9591	Project updates
 31bf871e	What's new in RamanSuite
 e30d572e	Release notes, newest first: what was added, changed and fixed. The files of every release are on GitHub Releases.
+0d4d658b	The program<span>Windows, macOS and Linux</span>
 ce236858	Version 0.1.0 · current
 d868144d	RamanSuite 0.1.0
 5609af8c	29 December 2026
@@ -330,11 +331,21 @@ e0af832d	New background: generalized memory function (Fermi liquid to marginal F
 b36c6077	Known limitations
 45f200ff	The installers are not yet signed: Windows and macOS ask before the first start.
 db5c275a	Data the MATLAB version kept in .mat files needs MATLAB once, to export them.
+434a21b0	The MATLAB add-on<span>RamanSuite inside MATLAB</span>
+1029d499	MATLAB add-on 0.1.0
+4678b801	RamanSuite as a MATLAB add-on (<code>RamanSuite.mlappinstall</code>): all seven stages, from raw files to a draft paper.
+7f531bde	Help and user guide with new pictures.
+714ead16	Help &gt; Report a problem and Check for updates use this repository.
+9faa8908	Developed and tested on MATLAB R2024b only.
+7deed4a3	The main RamanSuite program is now the Python one (⟦1⟧RamanSuite-Python</a>); this add-on is for MATLAB users.
 ff2e1b85	⟦1⟧Versions
+b2146890	The program
 e0fc4606	29 Dec 2026
+2192cfec	The MATLAB add-on
 faa3f884	⟦1⟧Releases
-7764277c	Each release on GitHub has its notes and the installers to download.
-0cc17dcf	GitHub Releases ⟦1⟧
+6104cbb3	Each release on GitHub has its notes and the files to download.
+fa156078	The program ⟦1⟧
+5d067545	The MATLAB add-on ⟦1⟧
 a239107e	Versions
 c90412e0	RamanSuite release notes, newest first: what each version added, changed and fixed.
 91916248	Cite RamanSuite · RamanSuite
@@ -396,7 +407,6 @@ b3b96537	Ask a question, suggest a feature, report a problem or start a collabor
 268ba5c1	Privacy · RamanSuite
 c73c4e90	Your data stays yours
 2cf89389	Your spectra and results stay on your computer.
-b2146890	The program
 16b6fb10	RamanSuite has no account, no sign-in and no usage statistics. It reads and writes only the folders you choose, and its settings in your user profile.
 406bdb97	It goes on the internet only when you ask it to:
 1036cda3	<b>Help › Check for updates…</b> asks GitHub for the number of the latest release.

@@ -834,5 +834,12 @@
  "c90412e0": "RamanSuite रिलीज़ नोट्स, नए पहले: हर संस्करण में क्या जोड़ा, बदला और ठीक किया गया।",
  "c2e9f84b": "Windows 10 या 11 (64-बिट), macOS 14 या नया, या Ubuntu 24.04 LTS (64-बिट)",
  "9c0e093a": "ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb",
- "bb29956f": "Ubuntu 24.04 LTS के लिए: इस पर डबल-क्लिक करें, या चलाएँ <code>sudo apt install ./ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</code>।"
+ "bb29956f": "Ubuntu 24.04 LTS के लिए: इस पर डबल-क्लिक करें, या चलाएँ <code>sudo apt install ./ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</code>।",
+ "0d4d658b": "प्रोग्राम<span>Windows, macOS और Linux</span>",
+ "434a21b0": "MATLAB ऐड-ऑन<span>MATLAB के भीतर RamanSuite</span>",
+ "1029d499": "MATLAB ऐड-ऑन 0.1.0",
+ "2192cfec": "MATLAB ऐड-ऑन",
+ "6104cbb3": "GitHub पर हर रिलीज़ में उसके नोट्स और डाउनलोड के लिए फ़ाइलें हैं।",
+ "fa156078": "प्रोग्राम ⟦1⟧",
+ "5d067545": "MATLAB ऐड-ऑन ⟦1⟧"
 }

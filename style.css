@@ -528,6 +528,14 @@ html:not(.js) .chips { display: none; }
 .two .panel { padding: 28px; }
 .side-stack { display: grid; gap: 24px; }
 .release-entry + .release-entry { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--border); }
+.release-group + .release-group { margin-top: 40px; padding-top: 32px; border-top: 2px solid var(--border); }
+.release-group-h { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0 0 10px;
+                   display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.release-group-h span { text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 400; font-size: 14px; }
+.version-list li.version-group { display: block; border-top: 0; padding: 12px 0 2px; font-size: 13px; font-weight: 650;
+                                 text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.version-list li.version-group:first-child { padding-top: 0; }
+.mini-card .go + .go { margin-top: 6px; }
 .release-entry h2 { font-size: 26px; margin: 12px 0 4px; }
 .release-entry .when { color: var(--muted); margin-bottom: 18px; }
 .release-entry h3 { font-size: 17px; margin: 18px 0 6px; }
@@ -619,6 +627,9 @@ html:lang(zh-Hans) .kicker, html:lang(ja) .kicker, html:lang(hi) .kicker { lette
   .nav { position: fixed; inset: 68px 0 0 0; background: var(--canvas); overflow-y: auto; padding: 16px 24px 32px;
          display: none; margin: 0; }
   .site-head.open .nav { display: block; }
+  /* the blur makes the header the box a fixed child is placed in, which squeezed the
+     open menu into the header's 68 px; while it is open the header is solid instead */
+  .site-head.open { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface); }
   .site-head.open .m-open { display: none; }
   .site-head.open .m-close { display: inline; }
   .nav-list { flex-direction: column; align-items: stretch; gap: 0; }

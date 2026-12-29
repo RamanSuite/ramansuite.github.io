@@ -60,7 +60,19 @@ def _python_app() -> Path:
     raise SystemExit("The Python program was not found: set RAMANSUITE_PYTHON to its folder.")
 
 
+def _matlab_addon():
+    """The MATLAB add-on's folder (its repository), for its release notes: RAMANSUITE_MATLAB
+    names it; otherwise the first of these, relative to the website. None if not found."""
+    import os
+    cands = [os.environ.get("RAMANSUITE_MATLAB", ""), "../MATLAB", "../RamanSuite-Matlab"]
+    for c in cands:
+        if c and (SITE / c / "RamanApp.m").is_file():
+            return (SITE / c).resolve()
+    return None
+
+
 APP = _python_app()
+ADDON = _matlab_addon()
 APP_RES = APP / "src" / "ramansuite_app" / "resources"
 HELP_SRC = APP_RES / "help"
 VERSION = json.loads((APP_RES / "release.json").read_text(encoding="utf-8"))["Version"]
@@ -604,23 +616,22 @@ def page_blocks(root: str, posts: list[dict]) -> dict:
             "changelog_entries": entries, "changelog_versions": versions}
 
 
-def changelog_blocks() -> tuple[str, str]:
-    """The release notes, from the program's own docs/CHANGELOG.md: one entry per
+def _release_notes(folder, title: str, prefix: str) -> tuple[list[str], list[str]]:
+    """One repository's release notes, from its docs/CHANGELOG.md: one entry per
     "## <version> · <date>" section (its bullets and ### headings as they are), newest
-    first, and the list of versions beside. So the notes are written once, in the
-    program's repository, and the site follows them at every build."""
+    first, and the list of its versions."""
     import markdown
-    f = APP / "docs" / "CHANGELOG.md"
-    text = f.read_text(encoding="utf-8") if f.is_file() else ""
+    f = folder / "docs" / "CHANGELOG.md" if folder else None
+    text = f.read_text(encoding="utf-8") if f and f.is_file() else ""
     parts = re.split(r"(?m)^##[ \t]+(.+?)[ \t]*$", text)
     entries, versions = [], []
     for k in range(1, len(parts) - 1, 2):
         head, body = parts[k].strip(), parts[k + 1].strip()
         version, _, when = (x.strip() for x in head.partition("·"))
-        vid = "v" + re.sub(r"[^\w.]", "", version)
+        vid = prefix + "v" + re.sub(r"[^\w.]", "", version)
         pill = f"Version {html.escape(version)}" + (" · current" if not entries else "")
         entries.append(f'<article class="release-entry" id="{vid}"><span class="pill">{pill}</span>'
-                       f'<h2>RamanSuite {html.escape(version)}</h2>'
+                       f'<h2>{html.escape(title)} {html.escape(version)}</h2>'
                        + (f'<p class="when">{html.escape(when)}</p>' if when else "")
                        + markdown.markdown(body, extensions=["extra", "sane_lists"]) + "</article>")
         short = when
@@ -629,8 +640,24 @@ def changelog_blocks() -> tuple[str, str]:
         except ValueError:
             pass
         versions.append(f'<li><a href="#{vid}">{html.escape(version)}</a><span>{html.escape(short)}</span></li>')
-    if not entries:
-        entries = ['<p class="muted">No release yet.</p>']
+    return entries, versions
+
+
+def changelog_blocks() -> tuple[str, str]:
+    """The release notes of the program and of the MATLAB add-on, each from its own
+    repository's docs/CHANGELOG.md, so the notes are written once and the site follows them
+    at every build: the entries (one group each) and the versions beside them."""
+    groups = [("RamanSuite", APP, "", "The program", "Windows, macOS and Linux"),
+              ("MATLAB add-on", ADDON, "matlab-", "The MATLAB add-on", "RamanSuite inside MATLAB")]
+    entries, versions = [], []
+    for title, folder, prefix, label, sub in groups:
+        e, v = _release_notes(folder, title, prefix)
+        gid = prefix + "notes" if prefix else "program-notes"
+        entries.append(f'<section class="release-group" id="{gid}"><h2 class="release-group-h">{label}'
+                       f'<span>{sub}</span></h2>'
+                       + ("\n".join(e) if e else '<p class="muted">No release yet.</p>') + "</section>")
+        if v:
+            versions.append(f'<li class="version-group">{label}</li>' + "".join(v))
     return "\n".join(entries), "".join(versions)
 
 

@@ -834,5 +834,12 @@
  "c90412e0": "Versionshinweise zu RamanSuite, die neuesten zuerst: was jede Version hinzugefügt, geändert und behoben hat.",
  "c2e9f84b": "Windows 10 oder 11 (64 Bit), macOS 14 oder neuer, oder Ubuntu 24.04 LTS (64 Bit)",
  "9c0e093a": "ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb",
- "bb29956f": "Für Ubuntu 24.04 LTS: doppelklicken oder <code>sudo apt install ./ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</code> ausführen."
+ "bb29956f": "Für Ubuntu 24.04 LTS: doppelklicken oder <code>sudo apt install ./ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</code> ausführen.",
+ "0d4d658b": "Das Programm<span>Windows, macOS und Linux</span>",
+ "434a21b0": "Das MATLAB-Add-on<span>RamanSuite in MATLAB</span>",
+ "1029d499": "MATLAB-Add-on 0.1.0",
+ "2192cfec": "Das MATLAB-Add-on",
+ "6104cbb3": "Jede Version auf GitHub hat ihre Hinweise und die Dateien zum Herunterladen.",
+ "fa156078": "Das Programm ⟦1⟧",
+ "5d067545": "Das MATLAB-Add-on ⟦1⟧"
 }

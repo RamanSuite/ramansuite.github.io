@@ -834,5 +834,12 @@
  "c90412e0": "RamanSuite 版本说明，最新在前：每个版本新增、更改和修复了什么。",
  "c2e9f84b": "Windows 10 或 11（64 位）、macOS 14 或更高版本，或 Ubuntu 24.04 LTS（64 位）",
  "9c0e093a": "ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb",
- "bb29956f": "适用于 Ubuntu 24.04 LTS：双击它，或运行 <code>sudo apt install ./ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</code>。"
+ "bb29956f": "适用于 Ubuntu 24.04 LTS：双击它，或运行 <code>sudo apt install ./ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</code>。",
+ "0d4d658b": "程序<span>Windows、macOS 和 Linux</span>",
+ "434a21b0": "MATLAB 附加组件<span>在 MATLAB 中使用 RamanSuite</span>",
+ "1029d499": "MATLAB 附加组件 0.1.0",
+ "2192cfec": "MATLAB 附加组件",
+ "6104cbb3": "GitHub 上的每个版本都附有说明和可下载的文件。",
+ "fa156078": "程序 ⟦1⟧",
+ "5d067545": "MATLAB 附加组件 ⟦1⟧"
 }
