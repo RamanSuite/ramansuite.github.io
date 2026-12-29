@@ -508,8 +508,17 @@ html:not(.js) .chips { display: none; }
 .prose .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 14px 16px; margin: 14px 0; box-shadow: none; }
 .prose .flow span { background: var(--accent); color: var(--on-accent); border-radius: 6px; padding: 3px 10px; font-weight: 600; font-size: 14px; }
 .prose .flow i { color: var(--muted); font-style: normal; }
-.prose dl.ctl dt { font-weight: 650; margin-top: 10px; }
-.prose dl.ctl dd { margin: 2px 0 6px 20px; color: var(--muted); }
+/* a control and what it does: a reference table, one row each, easy to scan down */
+.prose dl.ctl { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); margin: 10px 0 22px;
+                border-bottom: 1px solid var(--border); }
+.prose dl.ctl dt { font-weight: 650; padding: 12px 18px 12px 0; border-top: 1px solid var(--border); color: var(--text); }
+.prose dl.ctl dd { margin: 0; padding: 12px 0; border-top: 1px solid var(--border); color: var(--muted); }
+@media (max-width: 767px) {
+  .prose dl.ctl { display: block; }
+  .prose dl.ctl dt { padding: 14px 0 2px; }
+  .prose dl.ctl dd { border-top: 0; padding: 0 0 14px; }
+}
+.nowrap { white-space: nowrap; }
 .prose .see { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 28px; color: var(--muted); font-size: 15px; }
 .prose .tagline { font: 700 20px/1.4 var(--serif); font-style: italic; }
 .prose img { max-width: 100%; }
@@ -695,6 +704,20 @@ html:lang(zh-Hans) .kicker, html:lang(ja) .kicker, html:lang(hi) .kicker { lette
   .steps { grid-template-columns: 1fr; }
   .steps li::after { display: none; }
   .cards.c2, .cards.c3, .cards.c4, .feature-list, .pcards { grid-template-columns: 1fr; }
+  /* the home page's cards, compact on a phone: the icon beside the words, two lines of text */
+  .aids-grid { gap: 12px; }
+  .aid { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; padding: 16px 16px 14px; }
+  .aid-ic { width: 40px; height: 40px; grid-row: 1 / span 3; }
+  .aid b { font-size: 17px; }
+  .aid > span:not(.aid-ic) { font-size: 14.5px; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2;
+                             -webkit-box-orient: vertical; overflow: hidden; }
+  .aid em { font-size: 14px; }
+  .explore .cards.c4 { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .explore .card { padding: 16px 14px; gap: 6px; }
+  .explore .card-title { font-size: 16.5px; }
+  .explore .card-text { font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3;
+                        -webkit-box-orient: vertical; overflow: hidden; }
+  .explore .card-act { font-size: 14px; margin-top: 2px; }
   .help-index { columns: 1; }
   .doc-layout, .doc-layout.has-toc { grid-template-columns: 1fr; gap: 20px; padding-top: 20px; }
   .doc-side { position: static; max-height: none; }

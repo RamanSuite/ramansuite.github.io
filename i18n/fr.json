@@ -58,7 +58,6 @@
  "53d3733b": "Décroissance anharmonique",
  "477d1c98": "Figures pour revues",
  "14d2a3da": "Le brouillon, en LaTeX",
- "09133e3f": "Conçu pour les ajustements difficiles",
  "c913281e": "L'optimisation, en toute simplicité",
  "a12910d7": "Des pics qui se chevauchent, un fond courbé, un modèle dont vous n'êtes pas sûr : les outils pour réussir un ajustement font partie du programme, à un clic.",
  "bbfd02bc": "Ajustez d'abord chaque pic seul, puis le spectre entier. Des valeurs de départ, des bornes et des redémarrages qui mènent rapidement un ajustement chargé à une bonne réponse.",
@@ -834,7 +833,6 @@
  "c90412e0": "Notes de version de RamanSuite, les plus récentes d'abord : ce que chaque version a ajouté, modifié et corrigé.",
  "c2e9f84b": "Windows 10 ou 11 (64 bits), macOS 14 ou plus récent, ou Ubuntu 24.04 LTS (64 bits)",
  "9c0e093a": "ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb",
- "bb29956f": "Pour Ubuntu 24.04 LTS : double-cliquez dessus, ou lancez <code>sudo apt install ./ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</code>.",
  "0d4d658b": "Le programme<span>Windows, macOS et Linux</span>",
  "434a21b0": "Le module MATLAB<span>RamanSuite dans MATLAB</span>",
  "1029d499": "Module MATLAB 0.1.0",
@@ -846,5 +844,9 @@
  "12be8f2b": "Quelque chose ne va pas ou un plantage. Dites ce que vous avez fait, ce que vous attendiez et ce qui s'est passé ; le journal de session aide. Lequel utilisez-vous ?",
  "6a0affa8": "Le programme <span>Windows, macOS, Linux</span>⟦1⟧",
  "961dfcda": "Le module MATLAB <span>dans MATLAB</span>⟦1⟧",
- "5203e075": "Ouvrez un rapport de bogue sur GitHub pour celui que vous utilisez : ⟦1⟧le programme</a> ou ⟦2⟧le module MATLAB</a>. Ou utilisez <b>Help › Report a problem…</b> dans l'un ou l'autre : il ouvre le bon. Donnez la version, votre système, les étapes, le texte de l'erreur et, si possible, un petit fichier d'exemple. Ne téléversez pas de données confidentielles, d'informations personnelles ni de mots de passe."
+ "5203e075": "Ouvrez un rapport de bogue sur GitHub pour celui que vous utilisez : ⟦1⟧le programme</a> ou ⟦2⟧le module MATLAB</a>. Ou utilisez <b>Help › Report a problem…</b> dans l'un ou l'autre : il ouvre le bon. Donnez la version, votre système, les étapes, le texte de l'erreur et, si possible, un petit fichier d'exemple. Ne téléversez pas de données confidentielles, d'informations personnelles ni de mots de passe.",
+ "b64927e4": "Conçu pour les ajustements exigeants",
+ "83012bc2": "Pour Ubuntu 24.04 LTS : double-cliquez dessus, ou lancez <code class=\"nowrap\">sudo apt install ./ramansuite-app_*.deb</code>.",
+ "4f59fbd4": "Windows, macOS et Linux · module MATLAB · libre et open source, licence MIT",
+ "2537faab": "Module MATLAB 0.1.0 publié"
 }

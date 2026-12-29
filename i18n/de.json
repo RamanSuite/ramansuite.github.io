@@ -58,7 +58,6 @@
  "53d3733b": "Anharmonischer Zerfall",
  "477d1c98": "Grafiken für Zeitschriften",
  "14d2a3da": "Der Entwurf, in LaTeX",
- "09133e3f": "Für schwierige Anpassungen gemacht",
  "c913281e": "Optimierung, ganz einfach",
  "a12910d7": "Überlappende Peaks, ein gekrümmter Untergrund, ein Modell, bei dem Sie unsicher sind: Die Werkzeuge für eine gelungene Anpassung sind Teil des Programms, nur einen Klick entfernt.",
  "bbfd02bc": "Erst jeden Peak einzeln anpassen, dann das ganze Spektrum. Startwerte, Grenzen und Neustarts, die eine dichte Anpassung schnell zu einem guten Ergebnis führen.",
@@ -834,7 +833,6 @@
  "c90412e0": "Versionshinweise zu RamanSuite, die neuesten zuerst: was jede Version hinzugefügt, geändert und behoben hat.",
  "c2e9f84b": "Windows 10 oder 11 (64 Bit), macOS 14 oder neuer, oder Ubuntu 24.04 LTS (64 Bit)",
  "9c0e093a": "ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb",
- "bb29956f": "Für Ubuntu 24.04 LTS: doppelklicken oder <code>sudo apt install ./ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</code> ausführen.",
  "0d4d658b": "Das Programm<span>Windows, macOS und Linux</span>",
  "434a21b0": "Das MATLAB-Add-on<span>RamanSuite in MATLAB</span>",
  "1029d499": "MATLAB-Add-on 0.1.0",
@@ -846,5 +844,9 @@
  "12be8f2b": "Etwas stimmt nicht oder ein Absturz. Beschreiben Sie, was Sie getan haben, was Sie erwartet haben und was passiert ist; das Sitzungsprotokoll hilft. Welches verwenden Sie?",
  "6a0affa8": "Das Programm <span>Windows, macOS, Linux</span>⟦1⟧",
  "961dfcda": "Das MATLAB-Add-on <span>in MATLAB</span>⟦1⟧",
- "5203e075": "Öffnen Sie auf GitHub einen Fehlerbericht für das, was Sie verwenden: ⟦1⟧das Programm</a> oder ⟦2⟧das MATLAB-Add-on</a>. Oder nutzen Sie in beiden <b>Help › Report a problem…</b>: Es öffnet das richtige. Geben Sie die Version, Ihr System, die Schritte, den Fehlertext und wenn möglich eine kleine Beispieldatei an. Laden Sie keine vertraulichen Daten, persönlichen Angaben oder Passwörter hoch."
+ "5203e075": "Öffnen Sie auf GitHub einen Fehlerbericht für das, was Sie verwenden: ⟦1⟧das Programm</a> oder ⟦2⟧das MATLAB-Add-on</a>. Oder nutzen Sie in beiden <b>Help › Report a problem…</b>: Es öffnet das richtige. Geben Sie die Version, Ihr System, die Schritte, den Fehlertext und wenn möglich eine kleine Beispieldatei an. Laden Sie keine vertraulichen Daten, persönlichen Angaben oder Passwörter hoch.",
+ "b64927e4": "Für anspruchsvolle Anpassungen gemacht",
+ "83012bc2": "Für Ubuntu 24.04 LTS: doppelklicken oder <code class=\"nowrap\">sudo apt install ./ramansuite-app_*.deb</code> ausführen.",
+ "4f59fbd4": "Windows, macOS und Linux · MATLAB-Add-on · frei und quelloffen, MIT-Lizenz",
+ "2537faab": "MATLAB-Add-on 0.1.0 erschienen"
 }

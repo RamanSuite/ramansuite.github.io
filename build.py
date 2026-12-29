@@ -604,9 +604,18 @@ def page_blocks(root: str, posts: list[dict]) -> dict:
              "expect.", "See the examples", "tint-amber"),
         card(f"{root}help/", "help", "Help and FAQ", "Common questions, problems, and how to reach us.",
              "Get help", "tint-violet")])
+    # the news: the blog posts, and each repository's newest release (from its changelog) unless a
+    # post already announces that version
+    items = [(p["date"], p["title"], f'{root}blog/{p["slug"]}.html') for p in posts]
+    for label, folder, anchor in (("RamanSuite", APP, "program-notes"), ("MATLAB add-on", ADDON, "matlab-notes")):
+        v, when = _newest_release(folder)
+        announced = label == "RamanSuite" and any(v in p["title"] for p in posts)
+        if v and when and not announced:
+            items.append((when, f"{label} {v} released", f"{root}changelog/#{anchor}"))
+    items.sort(key=lambda it: it[0], reverse=True)
     news = "".join(
-        f'<li><span class="pill">{html.escape(p["date"].strftime("%b %Y"))}</span>'
-        f'<a href="{root}blog/{p["slug"]}.html">{html.escape(p["title"])}</a></li>' for p in posts[:3]
+        f'<li><span class="pill">{html.escape(d.strftime("%b %Y"))}</span>'
+        f'<a href="{href}">{html.escape(title)}</a></li>' for d, title, href in items[:3]
     ) or '<li class="muted">No news yet.</li>'
     aids = "".join(
         f'<a class="aid" href="{root}features/{f["slug"]}/"><span class="aid-ic">{icon(f["icon"], 26)}</span>'
@@ -618,6 +627,20 @@ def page_blocks(root: str, posts: list[dict]) -> dict:
     return {"capabilities": strip, "workflow": flow, "resources": resources, "news": news,
             "feature_cards": feature_cards, "products_cards": products_cards(root), "hero_art": hero_art(root), "fitting_aids": aids,
             "changelog_entries": entries, "changelog_versions": versions}
+
+
+def _newest_release(folder):
+    """The version and date of the first "## <version> · <date>" section of a repository's
+    docs/CHANGELOG.md, or ("", None)."""
+    f = folder / "docs" / "CHANGELOG.md" if folder else None
+    m = re.search(r"(?m)^##[ \t]+(.+?)[ \t]*$", f.read_text(encoding="utf-8")) if f and f.is_file() else None
+    if not m:
+        return "", None
+    version, _, when = (x.strip() for x in m.group(1).partition("·"))
+    try:
+        return version, dt.datetime.strptime(when, "%d %B %Y").date()
+    except ValueError:
+        return version, None
 
 
 def _release_notes(folder, title: str, prefix: str) -> tuple[list[str], list[str]]:

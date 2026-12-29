@@ -58,7 +58,6 @@
  "53d3733b": "Decaimiento anarmónico",
  "477d1c98": "Figuras para revistas",
  "14d2a3da": "El borrador, en LaTeX",
- "09133e3f": "Hecho para ajustes difíciles",
  "c913281e": "Optimización, sin complicaciones",
  "a12910d7": "Picos superpuestos, un fondo curvo, un modelo del que no está seguro: las herramientas para acertar con un ajuste forman parte del programa, a un clic.",
  "bbfd02bc": "Ajuste primero cada pico por separado y luego el espectro completo. Valores iniciales, límites y reinicios que llevan rápido un ajuste denso a una buena respuesta.",
@@ -834,7 +833,6 @@
  "c90412e0": "Notas de versión de RamanSuite, las más recientes primero: qué añadió, cambió y corrigió cada versión.",
  "c2e9f84b": "Windows 10 u 11 (64 bits), macOS 14 o posterior, o Ubuntu 24.04 LTS (64 bits)",
  "9c0e093a": "ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb",
- "bb29956f": "Para Ubuntu 24.04 LTS: haga doble clic, o ejecute <code>sudo apt install ./ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</code>.",
  "0d4d658b": "El programa<span>Windows, macOS y Linux</span>",
  "434a21b0": "El complemento de MATLAB<span>RamanSuite dentro de MATLAB</span>",
  "1029d499": "Complemento de MATLAB 0.1.0",
@@ -846,5 +844,9 @@
  "12be8f2b": "Algo va mal o se cierra. Diga qué hizo, qué esperaba y qué ocurrió; el registro de la sesión ayuda. ¿Cuál está usando?",
  "6a0affa8": "El programa <span>Windows, macOS, Linux</span>⟦1⟧",
  "961dfcda": "El complemento de MATLAB <span>dentro de MATLAB</span>⟦1⟧",
- "5203e075": "Abra un informe de error en GitHub para el que use: ⟦1⟧el programa</a> o ⟦2⟧el complemento de MATLAB</a>. O use <b>Help › Report a problem…</b> en cualquiera de los dos: abre el correcto. Indique la versión, su sistema, los pasos, el texto del error y, si puede, un archivo de ejemplo pequeño. No suba datos confidenciales, datos personales ni contraseñas."
+ "5203e075": "Abra un informe de error en GitHub para el que use: ⟦1⟧el programa</a> o ⟦2⟧el complemento de MATLAB</a>. O use <b>Help › Report a problem…</b> en cualquiera de los dos: abre el correcto. Indique la versión, su sistema, los pasos, el texto del error y, si puede, un archivo de ejemplo pequeño. No suba datos confidenciales, datos personales ni contraseñas.",
+ "b64927e4": "Hecho para ajustes exigentes",
+ "83012bc2": "Para Ubuntu 24.04 LTS: haga doble clic, o ejecute <code class=\"nowrap\">sudo apt install ./ramansuite-app_*.deb</code>.",
+ "4f59fbd4": "Windows, macOS y Linux · complemento de MATLAB · libre y de código abierto, licencia MIT",
+ "2537faab": "Complemento de MATLAB 0.1.0 publicado"
 }

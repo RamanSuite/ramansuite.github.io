@@ -58,7 +58,6 @@
  "53d3733b": "非谐衰变",
  "477d1c98": "期刊图表",
  "14d2a3da": "草稿，以 LaTeX 撰写",
- "09133e3f": "专为困难拟合而设计",
  "c913281e": "优化，变得简单",
  "a12910d7": "重叠的峰、弯曲的背景、没有把握的模型：让拟合成功的工具都内置在程序中，一键即可使用。",
  "bbfd02bc": "先单独拟合每个峰，再拟合整条光谱。合适的初值、边界和重启，让拥挤的拟合快速得到好结果。",
@@ -834,7 +833,6 @@
  "c90412e0": "RamanSuite 版本说明，最新在前：每个版本新增、更改和修复了什么。",
  "c2e9f84b": "Windows 10 或 11（64 位）、macOS 14 或更高版本，或 Ubuntu 24.04 LTS（64 位）",
  "9c0e093a": "ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb",
- "bb29956f": "适用于 Ubuntu 24.04 LTS：双击它，或运行 <code>sudo apt install ./ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</code>。",
  "0d4d658b": "程序<span>Windows、macOS 和 Linux</span>",
  "434a21b0": "MATLAB 附加组件<span>在 MATLAB 中使用 RamanSuite</span>",
  "1029d499": "MATLAB 附加组件 0.1.0",
@@ -846,5 +844,9 @@
  "12be8f2b": "出了问题或崩溃。请说明您做了什么、期望什么、实际发生了什么；会话日志会有帮助。您使用的是哪一个？",
  "6a0affa8": "程序 <span>Windows、macOS、Linux</span>⟦1⟧",
  "961dfcda": "MATLAB 附加组件 <span>在 MATLAB 中</span>⟦1⟧",
- "5203e075": "在 GitHub 上为您使用的那个提交错误报告：⟦1⟧程序</a>或⟦2⟧MATLAB 附加组件</a>。也可以在两者中使用 <b>Help › Report a problem…</b>：它会打开正确的那个。请提供版本、您的系统、操作步骤、错误文本，如果可以，再附一个小的示例文件。请勿上传机密数据、个人信息或密码。"
+ "5203e075": "在 GitHub 上为您使用的那个提交错误报告：⟦1⟧程序</a>或⟦2⟧MATLAB 附加组件</a>。也可以在两者中使用 <b>Help › Report a problem…</b>：它会打开正确的那个。请提供版本、您的系统、操作步骤、错误文本，如果可以，再附一个小的示例文件。请勿上传机密数据、个人信息或密码。",
+ "b64927e4": "专为有挑战性的拟合而设计",
+ "83012bc2": "适用于 Ubuntu 24.04 LTS：双击它，或运行 <code class=\"nowrap\">sudo apt install ./ramansuite-app_*.deb</code>。",
+ "4f59fbd4": "Windows、macOS 和 Linux · MATLAB 附加组件 · 免费开源，MIT 许可证",
+ "2537faab": "MATLAB 附加组件 0.1.0 已发布"
 }
