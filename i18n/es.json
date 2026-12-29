@@ -832,7 +832,7 @@
  "cc9e775f": "Experimental · datos en Zenodo ⟦1⟧",
  "5609af8c": "29 de diciembre de 2026",
  "c90412e0": "Notas de versión de RamanSuite, las más recientes primero: qué añadió, cambió y corrigió cada versión.",
- "02c242d8": "ramansuite-app_0.1.0_amd64.deb",
  "c2e9f84b": "Windows 10 u 11 (64 bits), macOS 14 o posterior, o Ubuntu 24.04 LTS (64 bits)",
- "0916d573": "Para Ubuntu 24.04 LTS: haga doble clic, o ejecute <code>sudo apt install ./ramansuite-app_0.1.0_amd64.deb</code>."
+ "9c0e093a": "ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb",
+ "bb29956f": "Para Ubuntu 24.04 LTS: haga doble clic, o ejecute <code>sudo apt install ./ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</code>."
 }

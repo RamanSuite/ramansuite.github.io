@@ -832,7 +832,7 @@
  "cc9e775f": "实验数据 · 存于 Zenodo ⟦1⟧",
  "5609af8c": "2026 年 12 月 29 日",
  "c90412e0": "RamanSuite 版本说明，最新在前：每个版本新增、更改和修复了什么。",
- "02c242d8": "ramansuite-app_0.1.0_amd64.deb",
  "c2e9f84b": "Windows 10 或 11（64 位）、macOS 14 或更高版本，或 Ubuntu 24.04 LTS（64 位）",
- "0916d573": "适用于 Ubuntu 24.04 LTS：双击它，或运行 <code>sudo apt install ./ramansuite-app_0.1.0_amd64.deb</code>。"
+ "9c0e093a": "ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb",
+ "bb29956f": "适用于 Ubuntu 24.04 LTS：双击它，或运行 <code>sudo apt install ./ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</code>。"
 }

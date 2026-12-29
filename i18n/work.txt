@@ -302,8 +302,8 @@ cf88106b	LaTeX (MiKTeX, TeX Live or MacTeX), only to publish the report as a typ
 c55489de	Open it and drag RamanSuite into Applications. The first time, right-click it and choose <b>Open</b> (it is not yet signed by Apple).
 78d04100	Download for macOS ⟦1⟧
 f622e8e8	⟦1⟧Linux
-02c242d8	ramansuite-app_0.1.0_amd64.deb
-0916d573	For Ubuntu 24.04 LTS: double-click it, or run <code>sudo apt install ./ramansuite-app_0.1.0_amd64.deb</code>.
+9c0e093a	ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb
+bb29956f	For Ubuntu 24.04 LTS: double-click it, or run <code>sudo apt install ./ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</code>.
 73b1ee65	Download for Linux ⟦1⟧
 76d2d27d	⟦1⟧MATLAB add-on
 6e7bc367	Already work in MATLAB? RamanSuite also comes as a MATLAB add-on, with the same stages, inside MATLAB's Apps tab.
