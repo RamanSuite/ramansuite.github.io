@@ -861,7 +861,7 @@ def with_anchors(body: str) -> tuple[str, list[tuple[str, str]], str]:
 def docs_sidebar(groups, current: str) -> str:
     out = ['<details class="doc-side" open><summary>Contents</summary>',
            '<label class="find small"><span class="sr">Search the documentation</span>'
-           f'{icon("search", 18)}<input type="search" placeholder="Search the docs" data-find=""></label>',
+           f'{icon("search", 18)}<input type="search" placeholder="Search the docs" data-find="" data-index="search.json"></label>',
            '<nav class="doc-nav" aria-label="Documentation">']
     for g in groups:
         out.append(f'<h2>{html.escape(g["title"])}</h2><ul>')
@@ -933,7 +933,7 @@ def build_docs() -> None:
         index.append(f'<section class="hgroup"><h2>{html.escape(g["title"])}</h2><ul>{items}</ul></section>')
     search = ('<label class="find big" id="find"><span class="sr">Search the documentation</span>'
               f'{icon("search", 22)}<input type="search" placeholder="Search the documentation: Bose, Voigt, '
-              'export, temperature…" data-find="" data-autofocus=""><kbd>Ctrl K</kbd></label>')
+              'export, temperature…" data-find="" data-index="search.json" data-autofocus=""><kbd>Ctrl K</kbd></label>')
     content = (head("Documentation", "Find the right answer", "Installation, the workflow, line shapes and "
                     "models, files and practical guidance: the same help that comes with the program.",
                     extra=search)
@@ -946,6 +946,45 @@ def build_docs() -> None:
                                     description="RamanSuite documentation: every stage, line shapes, physics "
                                                 "models, projects and troubleshooting.", nav="docs",
                                     rel="docs/index.html"))
+
+
+def build_search_index() -> None:
+    """docs/search.json, what the documentation's search box looks through: every page split at
+    its headings, one entry per section (page title, section heading, its text), so a result can
+    open the page at the right place. Read by site.js only when someone types."""
+    entries = []
+    # each page's own keywords (contents.json): a word there ranks the page first
+    keys = {p["page"]: " ".join(p.get("keywords", [])).lower() for g in help_tree() for p in g["pages"]}
+    for f in sorted((SITE / "docs").glob("*.html")):
+        if f.name == "index.html":
+            continue
+        page = f.read_text(encoding="utf-8")
+        m = re.search(r'<article class="doc">(.*?)</article>', page, re.S)
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
+        if not m:
+            continue
+        art = re.sub(r'<nav class="(?:crumbs|pager)".*?</nav>', " ", m.group(1), flags=re.S)
+        art = re.sub(r"<h1[^>]*>.*?</h1>", " ", art, flags=re.S)
+        title = _plain(h1.group(1)) if h1 else f.stem
+        # split at the headings that have an anchor: the text before the first one is the page's start
+        parts = re.split(r'<h[23][^>]*\bid="([^"]+)"[^>]*>(.*?)</h[23]>', art, flags=re.S)
+        sections = [("", "", parts[0])] + [(parts[k], _plain(parts[k + 1]), parts[k + 2])
+                                          for k in range(1, len(parts) - 2, 3)]
+        for anchor, heading, body in sections:
+            text = _plain(body)
+            if text or heading:
+                entries.append({"u": f.name + (f"#{anchor}" if anchor else ""), "t": title, "s": heading,
+                                "k": keys.get(f.name, ""), "x": text})
+    (SITE / "docs" / "search.json").write_bytes(
+        json.dumps(entries, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+    print(f"   docs/search.json: {len(entries)} sections")
+
+
+def _plain(fragment: str) -> str:
+    """Text of an HTML fragment: no tags, entities read, spaces collapsed."""
+    t = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", fragment, flags=re.S)
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t))
+    return re.sub(r"\s+", " ", t).strip()
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1101,6 +1140,7 @@ if __name__ == "__main__":
     build_pages(posts)
     build_features()
     build_docs()
+    build_search_index()
     build_tutorials()
     build_examples()
     build_blog(posts)

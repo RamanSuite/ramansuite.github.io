@@ -71,6 +71,85 @@
   });
   setTheme(current());
 
+  // ---- the documentation's search: the words anywhere in the pages, the results under the box ----
+  // The index (docs/search.json, one entry per section of a page) is fetched on the first key.
+  function fullText(input) {
+    var label = input.closest("label") || input, index = null, loading = false;
+    var box = doc.createElement("div");
+    box.className = "find-results";
+    box.hidden = true;
+    label.insertAdjacentElement("afterend", box);
+    function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function mark(s, words) {
+      var out = esc(s);
+      words.forEach(function (w) {
+        if (w.length < 2) return;
+        out = out.replace(new RegExp("(" + esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>");
+      });
+      return out;
+    }
+    function snippet(x, words) {
+      var low = x.toLowerCase(), at = -1;
+      words.forEach(function (w) { var i = low.indexOf(w); if (i >= 0 && (at < 0 || i < at)) at = i; });
+      if (at < 0) return x.slice(0, 140) + (x.length > 140 ? "…" : "");
+      var a = Math.max(0, at - 60), b = Math.min(x.length, at + 100);
+      return (a > 0 ? "…" : "") + x.slice(a, b) + (b < x.length ? "…" : "");
+    }
+    function show() {
+      var q = input.value.trim().toLowerCase();
+      if (q.length < 2) { box.hidden = true; box.innerHTML = ""; return; }
+      if (!index) { load(); return; }
+      var words = q.split(/\s+/), hits = [];
+      index.forEach(function (e) {
+        var t = e.t.toLowerCase(), s = e.s.toLowerCase(), k = e.k || "", x = e.x.toLowerCase(), score = 0;
+        for (var i = 0; i < words.length; i++) {
+          var w = words[i], inT = t.indexOf(w) >= 0, inS = s.indexOf(w) >= 0, n = x.split(w).length - 1;
+          if (!inT && !inS && !n) return;
+          // the page's title, then a section heading, then the page's keywords, then how often
+          score += (inT ? 12 : 0) + (inS ? 8 : 0) + (k.indexOf(w) >= 0 && n ? 7 : 0) + Math.min(n, 6);
+        }
+        hits.push({ e: e, score: score });
+      });
+      hits.sort(function (a, b) { return b.score - a.score; });
+      var perPage = {}, shown = [];
+      hits.forEach(function (h) {
+        var p = h.e.u.split("#")[0];
+        perPage[p] = (perPage[p] || 0) + 1;
+        if (perPage[p] <= 2 && shown.length < 8) shown.push(h.e);
+      });
+      box.innerHTML = shown.length
+        ? shown.map(function (e) {
+            return '<a href="' + e.u + '"><b>' + mark(e.t, words) + "</b>" +
+              (e.s ? '<span class="where">' + mark(e.s, words) + "</span>" : "") +
+              '<span class="snip">' + mark(snippet(e.x, words), words) + "</span></a>";
+          }).join("")
+        : '<p class="find-none">No page mentions “' + esc(input.value.trim()) + '”.</p>';
+      box.hidden = false;
+    }
+    function load() {
+      if (loading) return;
+      loading = true;
+      fetch(input.getAttribute("data-index"))
+        .then(function (r) { return r.json(); })
+        .then(function (d) { index = d; show(); })
+        .catch(function () { loading = false; });
+    }
+    input.addEventListener("input", show);
+    input.addEventListener("focus", function () { if (!index) load(); });
+    // Enter opens the first result; the arrow keys move through them; Escape clears
+    input.addEventListener("keydown", function (e) {
+      var links = box.querySelectorAll("a");
+      if (e.key === "Enter" && links.length) { location.href = links[0].href; e.preventDefault(); }
+      else if (e.key === "ArrowDown" && links.length) { links[0].focus(); e.preventDefault(); }
+      else if (e.key === "Escape") { input.value = ""; input.dispatchEvent(new Event("input")); }
+    });
+    box.addEventListener("keydown", function (e) {
+      var links = Array.prototype.slice.call(box.querySelectorAll("a")), i = links.indexOf(doc.activeElement);
+      if (e.key === "ArrowDown" && i < links.length - 1) { links[i + 1].focus(); e.preventDefault(); }
+      else if (e.key === "ArrowUp") { (i > 0 ? links[i - 1] : input).focus(); e.preventDefault(); }
+    });
+  }
+
   // ---- search: find a page (or a question) by its words ----
   each("[data-find]", function (input) {
     var scope = input.closest(".doc-side") || input.closest("main") || doc;
@@ -94,8 +173,9 @@
       if (q) each("details[data-k]:not([hidden])", function (d) { if (shown <= 3) d.open = true; }, scope);
     }
     input.addEventListener("input", run);
+    if (input.hasAttribute("data-index")) fullText(input);
     var m = /[?&]q=([^&]+)/.exec(location.search);
-    if (m && input.hasAttribute("data-autofocus")) { input.value = decodeURIComponent(m[1].replace(/\+/g, " ")); run(); }
+    if (m && input.hasAttribute("data-autofocus")) { input.value = decodeURIComponent(m[1].replace(/\+/g, " ")); input.dispatchEvent(new Event("input")); }
     if (location.hash === "#find" && input.hasAttribute("data-autofocus")) input.focus();
   });
   // Ctrl+K (or /): the page's search, or the documentation's
