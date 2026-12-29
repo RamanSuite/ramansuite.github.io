@@ -5,7 +5,7 @@
     "icon": "assets/logo.png",
     "tagline": "Raman spectroscopy analysis",
     "text": "A folder of Raman spectra taken through correction, fitting, peak tracking, phonon physics, figures and the report.",
-    "tags": ["Windows", "Python"],
+    "tags": ["Windows", "macOS", "Linux", "Python", "MATLAB add-on"],
     "link": "index.html"
   },
   {

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 
-<html data-repo="shubham-farswan/RamanSuite" lang="zh-Hans">
+<html data-repo="RamanSuite/RamanSuite-Python" lang="zh-Hans">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>新功能 · RamanSuite</title>
-<meta content="RamanSuite 发布说明，最新在前：1.0.0 版包含什么，以及此前的开发历程。" name="description"/>
+<meta content="RamanSuite 版本说明，最新在前：每个版本新增、更改和修复了什么。" name="description"/>
 
 <meta content="#F7F8FB" name="theme-color"/>
 <link href="../../assets/favicon.png" rel="icon" type="image/png"/>
@@ -30,14 +30,14 @@
     @keyframes splash-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
     @media (prefers-reduced-motion: reduce) { .splash-in img, .splash-bar i { animation: none; } }
   </style>
-<link href="../../style.css?v=56dec0e9cc" rel="stylesheet"/>
+<link href="../../style.css?v=487dc43ed9" rel="stylesheet"/>
 <script>
     // the theme before the first paint: ?theme=, the visitor's choice, else the light default
     (function () {
       var d = document.documentElement, t = null;
       d.className = "js";
       var q = /[?&]theme=(light|dark|sepia)/.exec(location.search);
-      try { t = q ? q[1] : localStorage.getItem("rs-theme"); } catch (e) { t = q && q[1]; }
+      try { t = q ? q[1] : localStorage.getItem("rs-theme-v2"); } catch (e) { t = q && q[1]; }
       if (t === "dark" || t === "sepia") d.setAttribute("data-theme", t);
       // the loading screen: only if the page takes more than a moment (a fast load never shows it),
       // gone as soon as everything has arrived, and never longer than ten seconds
@@ -48,7 +48,7 @@
       setTimeout(done, 10000);
     })();
   </script>
-<script defer="" src="../../site.js?v=7180e3c351"></script>
+<script defer="" src="../../site.js?v=0051eb6ad3"></script>
 </head>
 <body class="page-help">
 <div aria-hidden="true" class="splash"><div class="splash-in"><img alt="" src="data:image/png;base64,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"/><span class="splash-name">RamanSuite</span><span class="splash-bar"><i></i></span></div></div>
@@ -79,7 +79,7 @@
 </li>
 </ul>
 <div class="nav-extra">
-<a class="nav-a" href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
+<a class="nav-a" href="https://github.com/RamanSuite">GitHub</a>
 <a class="nav-a" data-nav="citation" href="../../zh/citation/">引用与致谢</a>
 <a class="btn btn-pri wide" href="../../zh/download/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>下载</a>
 <div aria-label="外观" class="appearance" role="group">
@@ -91,7 +91,7 @@
 </div>
 </nav>
 <div class="head-act">
-<a class="btn btn-sec gh" href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
+<a class="btn btn-sec gh" href="https://github.com/RamanSuite">GitHub</a>
 <a class="btn btn-pri dl" href="../../zh/download/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>下载</a>
 <a aria-label="搜索文档" class="icon-btn" href="../../docs/#find"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><circle cx="12.5" cy="12.5" r="7.5"></circle><path d="m18 18 6 6"></path></svg></a>
 <div class="lang dd" translate="no"><button aria-controls="dd-lang" aria-expanded="false" aria-label="Language: 简体中文" class="lang-btn dd-btn" type="button"><svg aria-hidden="true" class="ic" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewbox="0 0 28 28" width="20"><circle cx="14" cy="14" r="10.5"></circle><path d="M3.5 14h21M14 3.5c3 3 4.4 6.6 4.4 10.5S17 21.5 14 24.5M14 3.5C11 6.5 9.6 10.1 9.6 14s1.4 7.5 4.4 10.5"></path></svg><span class="lang-code">ZH</span></button><div class="dd-menu lang-menu" id="dd-lang"><a href="../../changelog/" hreflang="en" lang="en"><span>English</span><small>English</small></a><a href="../../hi/changelog/" hreflang="hi" lang="hi"><span>हिन्दी</span><small>Hindi</small></a><a aria-current="true" href="../../zh/changelog/" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span><small>Chinese (Simplified)</small></a><a href="../../ja/changelog/" hreflang="ja" lang="ja"><span>日本語</span><small>Japanese</small></a><a href="../../de/changelog/" hreflang="de" lang="de"><span>Deutsch</span><small>German</small></a><a href="../../fr/changelog/" hreflang="fr" lang="fr"><span>Français</span><small>French</small></a><a href="../../es/changelog/" hreflang="es" lang="es"><span>Español</span><small>Spanish</small></a></div></div>
@@ -113,160 +113,31 @@
 <div class="wrap">
 <div class="two">
 <div class="panel">
-<article class="release-entry" id="v1.0.0">
-<span class="pill">1.0.0 版 · 当前版本</span>
-<h2>RamanSuite 1.0.0：同样的分析，无需 MATLAB</h2>
-<p class="when">2026年11月 · Windows 10 和 11 · MIT 许可证</p>
-<h3>新增</h3>
+<article class="release-entry" id="v0.1.0"><span class="pill">版本 0.1.0 · 当前</span><h2>RamanSuite 0.1.0</h2><p class="when">2026 年 12 月 29 日</p><h3>本版本内容</h3>
 <ul>
-<li>一个 Windows 安装程序，内含 Python 和全部库。无需 MATLAB。</li>
-<li>每个图都有工具：平移、缩放、恢复视图、读取数据点、导出。</li>
-<li>背景模型、快照、拟合树和参数都可以各自放在独立窗口中。</li>
-<li>以 MIT 许可证作为免费开源软件发布。</li>
-</ul>
-<h3>更改</h3>
-<ul>
-<li>程序用 Python 重写，阶段、工具和公式与 MATLAB 版本相同，逐行移植并与其结果核对。</li>
-<li>窗口打开和重绘都快得多；各阶段在首次打开时才构建。</li>
+<li>First release: all seven stages of RamanSuite in one program.</li>
+<li>Installers for Windows (.msi), macOS (.dmg) and Linux (AppImage), and a MATLAB add-on.</li>
+<li>Theme changes without a restart.</li>
+<li>Update check, crash reports and an uninstaller that keeps your projects.</li>
+<li>Corrected marginal Fermi liquid background, <code>A tanh(hbar w / 2 kB T)</code>.</li>
+<li>New background: generalized memory function (Fermi liquid to marginal Fermi liquid).</li>
+<li>Help and user guide with new pictures; quicker install and start.</li>
 </ul>
 <h3>已知限制</h3>
 <ul>
-<li>安装程序尚未签名，因此 Windows SmartScreen 会在运行前询问。</li>
-<li>MATLAB 版本保存在 .mat 文件中的数据需要用 MATLAB 导出一次，转为可移植格式。</li>
-</ul>
-<p class="hint">详见<a href="../../blog/2026-11-28-ramansuite-without-matlab.html">发布公告</a>。</p>
-</article>
-<h2 class="section-title" id="history" style="margin-top:40px">开发历程</h2>
-<p class="muted">在 1.0.0 之前，RamanSuite 在 MATLAB 中开发。以下记录了这段工作，最新在前。MATLAB 版本的项目文件夹可在 RamanSuite 中直接打开。</p>
-<article class="release-entry" id="h-2026-12">
-<span class="pill">2026年11月至12月</span>
-<h2>重新设计的窗口，重建的工具</h2>
-<p class="when">MATLAB 版本，开发中</p>
-<h3>新增</h3>
-<ul>
-<li>项目启动界面，列出最近的项目；新项目在独立窗口中打开。</li>
-<li>窗口可在任何屏幕尺寸上连续缩放，从笔记本电脑到大显示器。</li>
-<li>在拟合图上：缩放时平移，右键添加峰，固定或释放参数，或更改颜色。</li>
-<li>上一条、下一条光谱按钮，以及左右方向键，用于浏览系列。</li>
-<li>所有窗口共用一个撤销与重做历史（Ctrl+Z、Ctrl+Y）；Delete 删除所选的峰或项。</li>
-<li>对打开的光谱进行滑动窗口拟合；拟合树显示每个模型如何演变为下一个。</li>
-<li>背景工具：形状库、模型公式、每个参数一个三柄滑块、可用鼠标调整的曲线，以及背景违反约束条件时的警告。</li>
-<li>新分量构建器：输入时即时排版公式，带实时预览和滑块。</li>
-<li>图表：旋转文字、标记颜色、箭头和形状、并排面板、插图，以及保存为模板的样式。</li>
-<li>报告：参考文献来自 BibTeX 文件，用 \cite 引用并按顺序编号。</li>
-</ul>
-<h3>更改</h3>
-<ul>
-<li>每个阶段都由相同的卡片构成，状态显示在底部，页面上不再有说明文字。</li>
-<li>重做了保存、恢复和撤销；新增主题与设置窗口。</li>
-</ul>
-<h3>修复</h3>
-<ul>
-<li>选定范围后按最大值归一化会画出空白图。</li>
-<li>在弹出的光谱窗口中选定的范围不会生效。</li>
-<li>对话框曾在屏幕角落打开；现在居中打开。</li>
-</ul>
-</article>
-<article class="release-entry" id="h-2026-11-20">
-<span class="pill">2026年11月20日</span>
-<h2>项目优先，手动调峰</h2>
-<ul>
-<li>打开 RamanSuite 时会询问要处理哪个项目。</li>
-<li>在拟合图上手动拖动峰和背景。</li>
-<li>峰可以与背景分开绘制；Fit this peak 和 Each peak 一次拟合一个峰。</li>
-<li>修复：文件名中位于光栅之后的温度被当作小数读取（1200_100K 被读成 1200.1 K）。</li>
-</ul>
-</article>
-<article class="release-entry" id="h-2026-10-30">
-<span class="pill">2026年10月30日</span>
-<h2>手动放置背景点</h2>
-<ul>
-<li>背景窗口可以通过您放置的点拟合，或在您放置的曲线之下拟合。</li>
-<li>Add background 与 Fit 阶段一样，从同一列表中选择。</li>
-<li>修复：Compare models 对某些模型会失败；二次和三次背景现在从最小二乘拟合开始；避免了比水平直线更差的背景拟合。</li>
-</ul>
-</article>
-<article class="release-entry" id="h-2026-10-29">
-<span class="pill">2026年10月29日</span>
-<h2>更快的拟合，由数据确定边界</h2>
-<ul>
-<li>拟合快得多，并且可以中止。</li>
-<li>从数据中每个峰测得边界；一条规则保证背景的每一项都为正。</li>
-<li>背景建模有了独立窗口；每个 Voigt 都计入仪器分辨率。</li>
-<li>校正后的光谱按其处理过程命名。</li>
-</ul>
-</article>
-<article class="release-entry" id="h-2026-10-14">
-<span class="pill">2026年10月14日</span>
-<h2>基线扣除</h2>
-<ul><li>在 2 Correct 中加入荧光基线步骤。</li></ul>
-</article>
-<article class="release-entry" id="h-2026-10-13">
-<span class="pill">2026年10月13日</span>
-<h2>数据清理</h2>
-<ul>
-<li>宇宙射线去除及其他数据清理功能。</li>
-<li>图上的任何标签或图例都可以拖到任意位置。</li>
-<li>首选项更易阅读。</li>
-</ul>
-</article>
-<article class="release-entry" id="h-2026-10-09">
-<span class="pill">2026年10月9日</span>
-<h2>报告成为论文，并有了安装程序</h2>
-<ul>
-<li>第 7 阶段将分析写成一篇 LaTeX 论文。</li>
-<li>物理分为三个标签页：Klemens、谱权重和您的分析。</li>
-<li>完整的帮助、帮助查看器（F1）和用户指南。</li>
-<li>独立程序，附安装程序；启动时间减半。</li>
-<li>图表按名称和图注保存；每个峰都有相对强度；拟合快照。</li>
-</ul>
-</article>
-<article class="release-entry" id="h-2026-09-12">
-<span class="pill">2026年9月12日</span>
-<h2>启动画面、用户指南和更快的加载</h2>
-<ul>
-<li>Data 阶段只绘制已勾选的内容。</li>
-<li>PDF 用户指南，位于“帮助”菜单下。</li>
-<li>加载速度提高约八倍。</li>
-<li>应用关闭后窗口不再残留。</li>
-</ul>
-</article>
-<article class="release-entry" id="h-2026-09-01">
-<span class="pill">2026年9月1日</span>
-<h2>第一个版本，以及会学习的窗口</h2>
-<ul>
-<li>侧栏中的六个阶段：Data、Correct、Fit、Peaks、Physics 和 Figures。</li>
-<li>暗电流扣除、波数校准、仪器响应和玻色校正。</li>
-<li>模型由 21 个分量的库构建；峰在整个系列中跟踪。</li>
-<li>Klemens 与 Balkanski 非谐拟合；期刊风格的图表。</li>
-<li>所有内容都写入一个项目文件夹。</li>
-<li>您选择的数值（激光线、归一化方式、线型、权重）会作为下一个窗口的初始状态再次提供；Edit › What it has learned 可查看全部。</li>
-</ul>
-</article>
+<li>The installers are not yet signed: Windows and macOS ask before the first start.</li>
+<li>Data the MATLAB version kept in .mat files needs MATLAB once, to export them.</li>
+</ul></article>
 </div>
 <div class="side-stack sticky-side">
 <nav aria-label="版本" class="panel mini-card">
 <h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="26"><circle cx="14" cy="14" r="10.5"></circle><path d="M14 8v6l4.2 2.6"></path></svg>版本</h2>
-<ul class="version-list">
-<li><a href="#v1.0.0">1.0.0</a><span>2026年11月</span></li>
-</ul>
-<p class="side-label" style="margin-top:12px">开发历程</p>
-<ul class="version-list">
-<li><a href="#h-2026-12">重新设计</a><span>2026年11月至12月</span></li>
-<li><a href="#h-2026-11-20">项目优先</a><span>2026年11月20日</span></li>
-<li><a href="#h-2026-10-30">背景点</a><span>2026年10月30日</span></li>
-<li><a href="#h-2026-10-29">更快的拟合</a><span>2026年10月29日</span></li>
-<li><a href="#h-2026-10-14">基线</a><span>2026年10月14日</span></li>
-<li><a href="#h-2026-10-13">数据清理</a><span>2026年10月13日</span></li>
-<li><a href="#h-2026-10-09">报告与安装程序</a><span>2026年10月9日</span></li>
-<li><a href="#h-2026-09-12">用户指南</a><span>2026年9月12日</span></li>
-<li><a href="#h-2026-09-01">第一个版本</a><span>2026年9月1日</span></li>
-</ul>
+<ul class="version-list"><li><a href="#v0.1.0">0.1.0</a><span>2026 年 12 月 29 日</span></li></ul>
 </nav>
 <section class="panel mini-card">
 <h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="26"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>发布版本</h2>
-<p>GitHub 上的每个版本都有说明和可下载的安装程序。</p>
-<a class="go" href="https://github.com/shubham-farswan/RamanSuite/releases">GitHub Releases <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"></path></svg></a>
+<p>GitHub 上的每个版本都附有说明和可下载的安装包。</p>
+<a class="go" href="https://github.com/RamanSuite/RamanSuite-Python/releases">GitHub Releases <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"></path></svg></a>
 </section>
 </div>
 </div>
@@ -279,15 +150,15 @@
 <p>面向凝聚态、材料与器件研究的拉曼光谱分析。</p>
 </div>
 <nav aria-label="项目" class="foot-links">
-<a href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
-<a href="https://github.com/shubham-farswan/RamanSuite/releases">发布版本</a>
+<a href="https://github.com/RamanSuite">GitHub</a>
+<a href="https://github.com/RamanSuite/RamanSuite-Python/releases">发布版本</a>
 <a href="../../license/">许可证</a>
 <a href="../../zh/citation/">引用</a>
 <a href="../../zh/contact/">联系</a>
 </nav>
 </div>
 <div class="foot-in foot-small">
-<p>© 2026 Shubham Farswan, Q² Lab, Department of Physics, IIT Delhi。依据 <a href="../../license/">MIT 许可证</a>发布。</p>
+<p>© 2026 The RamanSuite authors, Q² Lab, Department of Physics, IIT Delhi。以<a href="../../license/">MIT 许可证</a>发布。</p>
 <nav aria-label="更多">
 <a href="../../zh/about/">关于</a>
 <a href="../../blog/">博客</a>

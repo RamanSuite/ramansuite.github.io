@@ -45,12 +45,31 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent
 REPO_ROOT = SITE.parent
-APP_RES = REPO_ROOT / "python" / "src" / "ramansuite_app" / "resources"
+
+
+def _python_app() -> Path:
+    """The Python program's folder (its repository): the help, the version, the user guide
+    and the license are read from it. RAMANSUITE_PYTHON names it; otherwise the first of
+    these, relative to the website, that holds the program."""
+    import os
+    cands = [os.environ.get("RAMANSUITE_PYTHON", ""), "../../RamanSuite/python", "../RamanSuite-Python",
+             "../python"]
+    for c in cands:
+        if c and (SITE / c / "src" / "ramansuite_app" / "resources" / "release.json").is_file():
+            return (SITE / c).resolve()
+    raise SystemExit("The Python program was not found: set RAMANSUITE_PYTHON to its folder.")
+
+
+APP = _python_app()
+APP_RES = APP / "src" / "ramansuite_app" / "resources"
 HELP_SRC = APP_RES / "help"
 VERSION = json.loads((APP_RES / "release.json").read_text(encoding="utf-8"))["Version"]
-# The GitHub repository: every GitHub link on the site (Download, Issues, Discussions...) comes from this.
-REPO = "shubham-farswan/RamanSuite"
+# The GitHub repositories: every GitHub link on the site comes from these. The program is the
+# Python one ({{gh}}: downloads, issues, releases); the MATLAB add-on has its own ({{matlab}}).
+REPO = "RamanSuite/RamanSuite-Python"
 GH = f"https://github.com/{REPO}"
+MATLAB_GH = "https://github.com/RamanSuite/RamanSuite-Matlab"
+ORG_GH = "https://github.com/RamanSuite"       # the GitHub button: the organization ({{org}})
 LAYOUT = (SITE / "partials" / "layout.html").read_text(encoding="utf-8")
 PRODUCTS = json.loads((SITE / "products.json").read_text(encoding="utf-8"))
 
@@ -107,6 +126,12 @@ ICONS: dict[str, str] = {
     "external": '<path d="M16 4.5h7.5V12M23 5l-10 10M20 16v6a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 5 22V10a1.5 1.5 0 0 1 1.5-1.5H12"/>',
     "background": '<path d="M3 19c4.5 0 5.5-9 8.5-9s4 6 6.5 6 3-3.5 7-3.5"/><path d="M3 23h22" stroke-dasharray="2.2 2.6"/>',
     "windows": '<rect x="4.5" y="4.5" width="19" height="19" rx="2"/><path d="M14 4.5v19M4.5 14h19"/>',
+    "apple": '<path d="M14 9.5c-1.6-1.2-3.6-1.6-5.2-.8-2.6 1.3-3.4 4.8-2.4 8.2 1 3.4 3.4 6.6 5.6 6.6 1 0 1.4-.6 '
+             '2-.6s1 .6 2 .6c2.2 0 4.6-3.2 5.6-6.6 1-3.4.2-6.9-2.4-8.2-1.6-.8-3.6-.4-5.2.8z"/>'
+             '<path d="M14 9.5c0-2.6 1.4-4.6 3.6-5"/>',
+    "linux": '<rect x="4" y="5.5" width="20" height="17" rx="2"/><path d="M8.5 11l3.5 3-3.5 3M14 18h5.5"/>',
+    "plugin": '<path d="M5.5 9.5h4.5a2.5 2.5 0 1 1 5 0h4.5v4.5a2.5 2.5 0 1 1 0 5v4.5h-14v-4.5a2.5 2.5 0 1 0 '
+              '0-5z"/>',
 }
 
 
@@ -396,10 +421,11 @@ EXAMPLES = [
     dict(kind="experimental", icon="temperature", title="Measured TbFeO₃ series",
          text="A measured TbFeO₃ series taken from raw counts to ω(T), Γ(T) and the spectral weight, shown "
               "beside the magnetic susceptibility.",
-         rows=[("Data", "Deposited separately; not yet public"),
+         rows=[("Data", "https://doi.org/10.5281/zenodo.25659827"),
+               ("Holds", "The raw spectra and the complete project folder"),
                ("Expected output", "ω(T), Γ(T) and the spectral weight of the tracked phonons"),
                ("Where", "MATLAB/examples/TbFeO3 in the source")],
-         status="Experimental · data not yet public"),
+         status="Experimental · data on Zenodo", href="https://doi.org/10.5281/zenodo.25659827"),
 ]
 
 
@@ -435,11 +461,12 @@ def nav_menus(root: str) -> dict:
 
 
 def expand(text: str, root: str) -> str:
-    """The placeholders a page may use: {{root}}, {{version}}, {{gh}}, {{icon:name}}, {{icon:name:32}}."""
+    """The placeholders a page may use: {{root}}, {{version}}, {{gh}}, {{matlab}}, {{icon:name}},
+    {{icon:name:32}}."""
     text = re.sub(r"\{\{icon:([\w-]+)(?::(\d+))?\}\}",
                   lambda m: icon(m.group(1), int(m.group(2) or 24)), text)
     return (text.replace("{{root}}", root).replace("{{version}}", VERSION)
-                .replace("{{gh}}", GH).replace("{{repo}}", REPO))
+                .replace("{{gh}}", GH).replace("{{repo}}", REPO).replace("{{matlab}}", MATLAB_GH).replace("{{org}}", ORG_GH))
 
 
 def fingerprint(name: str) -> str:
@@ -571,12 +598,44 @@ def page_blocks(root: str, posts: list[dict]) -> dict:
         f'<em>See how {icon("arrow", 16)}</em></a>' for f in FEATURES if f.get("extra"))
     feature_cards = "".join(card(f"{root}features/{f['slug']}/", f["icon"], f["title"], f["card"],
                                  f"Explore {f['title'].lower()}") for f in FEATURES)
+    entries, versions = changelog_blocks()
     return {"capabilities": strip, "workflow": flow, "resources": resources, "news": news,
-            "feature_cards": feature_cards, "products_cards": products_cards(root), "hero_art": hero_art(root), "fitting_aids": aids}
+            "feature_cards": feature_cards, "products_cards": products_cards(root), "hero_art": hero_art(root), "fitting_aids": aids,
+            "changelog_entries": entries, "changelog_versions": versions}
+
+
+def changelog_blocks() -> tuple[str, str]:
+    """The release notes, from the program's own docs/CHANGELOG.md: one entry per
+    "## <version> · <date>" section (its bullets and ### headings as they are), newest
+    first, and the list of versions beside. So the notes are written once, in the
+    program's repository, and the site follows them at every build."""
+    import markdown
+    f = APP / "docs" / "CHANGELOG.md"
+    text = f.read_text(encoding="utf-8") if f.is_file() else ""
+    parts = re.split(r"(?m)^##[ \t]+(.+?)[ \t]*$", text)
+    entries, versions = [], []
+    for k in range(1, len(parts) - 1, 2):
+        head, body = parts[k].strip(), parts[k + 1].strip()
+        version, _, when = (x.strip() for x in head.partition("·"))
+        vid = "v" + re.sub(r"[^\w.]", "", version)
+        pill = f"Version {html.escape(version)}" + (" · current" if not entries else "")
+        entries.append(f'<article class="release-entry" id="{vid}"><span class="pill">{pill}</span>'
+                       f'<h2>RamanSuite {html.escape(version)}</h2>'
+                       + (f'<p class="when">{html.escape(when)}</p>' if when else "")
+                       + markdown.markdown(body, extensions=["extra", "sane_lists"]) + "</article>")
+        short = when
+        try:
+            short = dt.datetime.strptime(when, "%d %B %Y").strftime("%d %b %Y").lstrip("0")
+        except ValueError:
+            pass
+        versions.append(f'<li><a href="#{vid}">{html.escape(version)}</a><span>{html.escape(short)}</span></li>')
+    if not entries:
+        entries = ['<p class="muted">No release yet.</p>']
+    return "\n".join(entries), "".join(versions)
 
 
 # =============================================================================================
-# The home page's show piece: real windows of the program, in its sepia theme, stacked in
+# The home page's show piece: real windows of the program, in its light theme, stacked in
 # perspective. Behind: 6 Figures and 1 Data (the measured series, coloured by temperature);
 # in front: 3 Fit; and a card cropped from 5 Physics (the Klemens fit of a peak's shift).
 # =============================================================================================
@@ -585,7 +644,7 @@ def _window(cls: str, shot: str, title: str, root: str, href: str, label: str, c
     (x, y, w, h in pixels of the 1360 x 852 screenshot)."""
     bar = (f'<span class="aw-bar"><img src="{root}assets/icon-32.png" width="16" height="16" alt="">'
            f'<span>{title}</span><i><b></b></i></span>')
-    src = f'{root}assets/screens/{shot}'
+    src = f'{root}assets/screens/{shot}?v={fingerprint("assets/screens/" + shot)}'   # fetched again once it changes
     if crop:
         x, y, w, h = crop
         style = f"width:{1360 / w * 100:.2f}%;left:{-x / w * 100:.2f}%;top:{-y / h * 100:.2f}%"
@@ -677,7 +736,7 @@ def build_features() -> None:
 <div class="split">
   <figure class="panel shot-panel">
     <figcaption><b>{html.escape(f['stage'])}</b><span>Screenshot of RamanSuite {VERSION}</span></figcaption>
-    <img src="{root}assets/screens/{f['shot']}" width="1360" height="852" alt="{html.escape(f['alt'])}" loading="lazy">
+    <img src="{root}assets/screens/{f['shot']}?v={fingerprint('assets/screens/' + f['shot'])}" width="1360" height="852" alt="{html.escape(f['alt'])}" loading="lazy">
   </figure>
   <aside class="panel facts">
     <h2>At a glance</h2>
@@ -881,6 +940,13 @@ def build_tutorials() -> None:
                       nav="tutorials", rel=rel))
 
 
+def _value(v: str) -> str:
+    """A row's value: an address is a link (a DOI, a repository), the rest plain text."""
+    if v.startswith("https://"):
+        return f'<a href="{html.escape(v)}">{html.escape(v.removeprefix("https://"))}</a>'
+    return html.escape(v)
+
+
 def build_examples() -> None:
     rel = "examples/index.html"
     kinds = {"synthetic": "Synthetic", "experimental": "Experimental"}
@@ -888,8 +954,11 @@ def build_examples() -> None:
         f'<article class="card static" data-level="{e["kind"]}"><span class="card-top">{icon(e["icon"], 30)}'
         f'<span class="card-title">{html.escape(e["title"])}</span></span>'
         f'<span class="card-text">{html.escape(e["text"])}</span><dl class="mini">'
-        + "".join(f'<div><dt>{html.escape(k)}</dt><dd>{html.escape(v)}</dd></div>' for k, v in e["rows"])
-        + f'</dl><span class="card-act plain">{html.escape(e["status"])}</span></article>' for e in EXAMPLES)
+        + "".join(f'<div><dt>{html.escape(k)}</dt><dd>{_value(v)}</dd></div>' for k, v in e["rows"])
+        + "</dl>"
+        + (f'<a class="card-act plain" href="{e["href"]}">{html.escape(e["status"])} {icon("external", 16)}</a>'
+           if e.get("href") else f'<span class="card-act plain">{html.escape(e["status"])}</span>')
+        + "</article>" for e in EXAMPLES)
     chips = ('<div class="chips" role="group" aria-label="Show examples by kind">'
              '<button type="button" class="chip" data-filter="all" aria-pressed="true">All examples</button>'
              + "".join(f'<button type="button" class="chip" data-filter="{k}" aria-pressed="false">{v}</button>'
@@ -929,7 +998,7 @@ def build_blog(posts: list[dict]) -> None:
 
 
 def build_license() -> None:
-    lic = (REPO_ROOT / "python" / "LICENSE").read_text(encoding="utf-8")
+    lic = (APP / "LICENSE").read_text(encoding="utf-8")
     rel = "license/index.html"
     content = (head("The project", "MIT License", "RamanSuite is free and open-source software: use, copy, modify "
                     "and share it, as long as the copyright and licence notice stay with it.")
@@ -972,8 +1041,7 @@ def build_lattice() -> None:
 def build_redirects() -> None:
     """The earlier site's pages, forwarding to their new address."""
     moves = {"features.html": "features/", "download.html": "download/", "faq.html": "help/#faq",
-             "contact.html": "contact/", "privacy.html": "privacy/", "software.html": "software/",
-             "blog/2026-11-28-ramansuite-2.html": "blog/2026-11-28-ramansuite-without-matlab.html"}
+             "contact.html": "contact/", "privacy.html": "privacy/", "software.html": "software/"}
     for name in help_titles():
         moves[f"help/{name}.html"] = f"docs/{name}.html"
     for old, new in moves.items():
@@ -994,7 +1062,9 @@ def build_redirects() -> None:
 
 
 if __name__ == "__main__":
-    print("RamanSuite website ->", SITE)
+    print("RamanSuite website ->", SITE, " from", APP)
+    # the user guide as the program ships it
+    shutil.copy2(APP_RES / "RamanSuite_User_Guide.pdf", SITE / "assets" / "RamanSuite_User_Guide.pdf")
     posts = blog_posts()
     build_lattice()
     build_pages(posts)

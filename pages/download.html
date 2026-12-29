@@ -1,56 +1,70 @@
 <!--
 path: download/
 title: Download · RamanSuite
-description: Download RamanSuite {{version}} for 64-bit Windows 10 and 11: one installer, Python included, no MATLAB needed.
+description: Download RamanSuite {{version}} for Windows, macOS and Linux, with everything inside; MATLAB users can add it to MATLAB instead.
 nav: download
 -->
 <section class="page-head"><div class="wrap">
   <p class="eyebrow">Get RamanSuite</p>
   <h1>Download and install</h1>
-  <p class="lede">One installer for Windows with everything inside. No MATLAB or Python needed. Free and
-    open source under the MIT License.</p>
+  <p class="lede">One program for Windows, macOS and Linux, with everything inside: no Python or MATLAB needed.
+    Free and open source under the MIT License.</p>
 </div></section>
 
 <div class="wrap">
   <div class="callout release">{{icon:info:24}}<div><b>RamanSuite {{version}}</b>
-    For 64-bit Windows 10 and 11. Every release, with its notes and files, is on
-    <a href="{{gh}}/releases">GitHub Releases</a>; see <a href="{{root}}changelog/">what's new</a>.</div></div>
+    Every release, with its notes and files, is on <a href="{{gh}}/releases">GitHub Releases</a>; see
+    <a href="{{root}}changelog/">what's new</a>. RamanSuite tells you when a newer version is out.</div></div>
 
   <div class="platform">
+    <div class="side-stack">
     <section class="panel">
       <h2>{{icon:windows:28}}Windows</h2>
       <p><span class="file-name">RamanSuite-{{version}}.msi</span></p>
-      <p class="muted">Installs RamanSuite for you or for everyone on the computer, with a Start menu entry.
-        It is removed from Settings › Apps.</p>
-      <p><a class="btn btn-pri lg" href="{{gh}}/releases/latest">{{icon:download:20}}Download the installer</a></p>
-      <p class="hint">It is a desktop program: open this page on the computer you will analyse on.</p>
+      <p class="muted">Windows 10 and 11, 64-bit. Installs to Program Files, with a Start menu entry.</p>
+      <p><a class="btn btn-pri lg" href="{{gh}}/releases/latest">{{icon:download:20}}Download for Windows</a></p>
       <h3>Installing</h3>
       <ol class="steps-list">
-        <li>Run the installer. Choose whether RamanSuite is for you only or for everyone on the computer.</li>
-        <li>If Windows says it protected your PC, click <b>More info</b>, then <b>Run anyway</b>. The installer
-          is not yet signed, so Windows does not know it.</li>
-        <li>Start RamanSuite from the Start menu. The first start takes a little longer than the next ones.</li>
-        <li>Make a project with <b>File › New project…</b> (Ctrl+N) and go to 1 Data.
-          <a href="{{root}}docs/tour.html">Your first analysis</a> walks through the rest.</li>
+        <li>Run the installer.</li>
+        <li>If Windows says it protected your PC: <b>More info</b>, then <b>Run anyway</b> (the installer is
+          not yet signed).</li>
+        <li>Start RamanSuite from the Start menu.</li>
+        <li><b>File › New project…</b> (Ctrl+N), then 1 Data. <a href="{{root}}docs/tour.html">Your first
+          analysis</a> walks through the rest.</li>
       </ol>
-      <p class="hint"><b>Updating:</b> if an earlier copy of RamanSuite is installed, uninstall it first from
-        Settings › Apps, then install the new one. Your projects and settings are kept.</p>
+      <p class="hint"><b>Updating:</b> RamanSuite offers new versions itself; the installer replaces the old one
+        and keeps your projects and settings. <b>Removing:</b> Help › Uninstall RamanSuite.</p>
     </section>
-    <div class="side-stack">
-      <section class="panel" id="requirements">
+    <section class="panel" id="requirements">
         <h2>Requirements</h2>
         <table class="req">
-          <tr><th>System</th><td>Windows 10 or 11, 64-bit</td></tr>
+          <tr><th>System</th><td>Windows 10 or 11 (64-bit), macOS, or a recent 64-bit Linux</td></tr>
           <tr><th>Memory</th><td>4 GB; 8 GB or more for long series</td></tr>
-          <tr><th>Disk</th><td>About 700 MB</td></tr>
-          <tr><th>Optional</th><td>LaTeX (MiKTeX or TeX Live), only to publish the report as a typeset PDF</td></tr>
+          <tr><th>Disk</th><td>About 600 MB</td></tr>
+          <tr><th>Optional</th><td>LaTeX (MiKTeX, TeX Live or MacTeX), only to publish the report as a typeset PDF</td></tr>
         </table>
       </section>
+    </div>
+    <div class="side-stack">
       <section class="panel mini-card">
-        <h2>{{icon:shield:26}}Get it from here</h2>
-        <p>Download RamanSuite only from this site or the project's GitHub releases. The release notes list
-          what changed in each version.</p>
-        <a class="go" href="{{gh}}/releases">View release notes {{icon:arrow:18}}</a>
+        <h2>{{icon:apple:26}}macOS</h2>
+        <p><span class="file-name">RamanSuite-{{version}}.dmg</span></p>
+        <p>Open it and drag RamanSuite into Applications. The first time, right-click it and choose
+          <b>Open</b> (it is not yet signed by Apple).</p>
+        <a class="go" href="{{gh}}/releases/latest">Download for macOS {{icon:arrow:18}}</a>
+      </section>
+      <section class="panel mini-card">
+        <h2>{{icon:linux:26}}Linux</h2>
+        <p><span class="file-name">RamanSuite-{{version}}-x86_64.AppImage</span></p>
+        <p>One file that runs on recent distributions: make it executable
+          (<code>chmod +x</code>) and run it.</p>
+        <a class="go" href="{{gh}}/releases/latest">Download for Linux {{icon:arrow:18}}</a>
+      </section>
+      <section class="panel mini-card">
+        <h2>{{icon:plugin:26}}MATLAB add-on</h2>
+        <p>Already work in MATLAB? RamanSuite also comes as a MATLAB add-on, with the same stages, inside
+          MATLAB's Apps tab.</p>
+        <a class="go" href="{{matlab}}/releases/latest">Get the MATLAB add-on {{icon:arrow:18}}</a>
       </section>
       <section class="panel mini-card">
         <h2>{{icon:book:26}}User guide</h2>

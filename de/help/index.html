@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html data-repo="shubham-farswan/RamanSuite" lang="de">
+<html data-repo="RamanSuite/RamanSuite-Python" lang="de">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -30,14 +30,14 @@
     @keyframes splash-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
     @media (prefers-reduced-motion: reduce) { .splash-in img, .splash-bar i { animation: none; } }
   </style>
-<link href="../../style.css?v=56dec0e9cc" rel="stylesheet"/>
+<link href="../../style.css?v=487dc43ed9" rel="stylesheet"/>
 <script>
     // the theme before the first paint: ?theme=, the visitor's choice, else the light default
     (function () {
       var d = document.documentElement, t = null;
       d.className = "js";
       var q = /[?&]theme=(light|dark|sepia)/.exec(location.search);
-      try { t = q ? q[1] : localStorage.getItem("rs-theme"); } catch (e) { t = q && q[1]; }
+      try { t = q ? q[1] : localStorage.getItem("rs-theme-v2"); } catch (e) { t = q && q[1]; }
       if (t === "dark" || t === "sepia") d.setAttribute("data-theme", t);
       // the loading screen: only if the page takes more than a moment (a fast load never shows it),
       // gone as soon as everything has arrived, and never longer than ten seconds
@@ -48,7 +48,7 @@
       setTimeout(done, 10000);
     })();
   </script>
-<script defer="" src="../../site.js?v=7180e3c351"></script>
+<script defer="" src="../../site.js?v=0051eb6ad3"></script>
 </head>
 <body class="page-help">
 <div aria-hidden="true" class="splash"><div class="splash-in"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAB3RJTUUH6goKDTMaX9dlmAAADnNJREFUeJzdm2msXddVx39r733GO7zBL3Zix3EdxwGcpk5SMqEOQcrQJCUdIiJAovAJCIiWL5AgRWKW0i98KIIPgIIQUotQQ/kABcUtTShNTVqRQJPUTZN4iJPafk78xnvvmfbmwz7n3fvsZ/sl7xG/eElHd9p3n7X+e621115nLdlzyy+ySlL1ZetrI9Lb5tEg6nxjNOBOmzQFxoHgHbG5/lQAM0CPIY8KEKA61x+NH7MiCV74sv58HXA/8FFgFx4Asxau15FKPACvAE8BjwPP1b8ZPAhupT/K1Tf/0krfN2oEcBPwx8Ad68fvu0L7gEeAZ+rPozItkSnLM74bHfgo8FD93uGRlHrMRiSL51PjF+wO4PPAw/VvZ4BgimqZZowO+CpwN0PbN2wclT8b6ZH3JV6eh4APAPewAgimHAIgnCl8jnd0G13wlcjgtSHHy/JVhiBI/dsyE2gc3qMMhQ/fVZbXnwQvQwPCo3hzWHLuMvUTv0D9RYV3eP/FEKWzbhHvMXL1pYCb8Y5RA5VB6WYAeG8PQ5u/WKiJBxRexjtpTACRxilch/eajotL+IYan3AHXtbnAGVEVAPA/fXAig0BwKj1rRjDvBNqZLufBgBENV7woyvc+QLQuW6/ZiCayRtZbQNAig9v4YIGOeI5FEGUIAgOB87hnMM5WCMIjWy78DL3msPQeH1dUBIRRBTaaLQxiFY467BlSVVWWFuBw4OyNmrk7RnvAzdCsONX3QQBYRIRpSlRHFIWJYNen6w3oMxzrLWIWzMAhvoku5rj8LtCIoLSGhNFpN0unakJKh2QOEswO4djBmsdrihx65iO2DAAIArRBhOGxJ027YkJPnnbHva/cJQfHDhC2BtQDHJsZXF2KZJdM20IAAQQpVBKY4IAtGHTZIffuHcvzjqe/8HrBGGIaIOoCnF2PfwAAI0PuPAkyoOgDU40k50EgIlOgjYGZwyiNIgCAbmYNADwAanSKK1BaTqtCICxVoTSGqU0ojxI3gVcZAA0GiDagFJ0Uw9AOwnRxlBpXWuARhS4te8EwAYBQACUQmREAxoA4gBjNIXyAIgokOZwt3a64AA0sanIUMVFKTqJT0XEoSEIAvqN+isF1jUx4pppgznBxtY13VZELysJjSIKvQNsNEDE4XDrcmi54BoA9TYofnVFe03opiHHZ/oERhGFAYjfJlH64jIBoM4zq9oMNEobOknAsZk+2za1iKOgdn6ND1BcNAAsnf5qExClMEbTSUJ++MYs26fapFGAUwrRtY+oAbhofICIQC08ShMEhlZkODE7QARaSTg0AdGgbO0I104XXAOAJQ1Q2qt4GBiSyDA9N8BaRycJcTL0DyIKJ+tmAuuVADp9nvMxODJepN7+vJOLo4Ao0EzPZZTW0W0NNaDxAX4nWO29zk7/jxqwOmAF8SYgfgt0omjFIUYLb83nZEXFWCvC1WGyjwatvwAv/DtfxHXyASsxsNpVkaEGaA1K0UlDBOHUYk4vq5hoR/VBqd4JVIVzzYFobRq8DhrgGfCW1DDT5O/8+/P+X8mSgE404+2Iylrm+wVz/YJNndjbvzbeUdYnwnOv/uoWYI0ACCLUDqxWZfCZG2txtrHTszPTmIAojdYapxRT3Zh+XtHLKk4t5FyxuY1pDkSNI7S1+MLSfZtHfs65VecO3zEA4g/lKKUwgcGEBmM0DijzkjIvKMsK7GjUNqIhozPVAChjQGk2jyfM9QqywnJiLuO6KycJw4CsORaLBlWXgCifRFXKa4Wzlqq0WOu3yvOBsAYfICglmDAgTiNa3RQdBoAj62X05nu4fk5VVDjnhiYiQL1CS1Rng1S9wpdNpEzPZdjKcexUn7E0pJ2GZLM+ShRVIBaU9vcP45AoDlAi5HlJ1s8psoKqOn0BVgDgHWuACMpogjikNdYiHe8wMdEiLyrmZxZwFqrK4aw/uyutlnL9tjYPa70nbxygNgYdBmybTHj+tVkUwhunBkSBYlM34c3jGmVqR6jBBAFxK6Yz3kJFEZWD1FXMzyz6BRjkWOw5cwdm2XOQVTpUqVPY2hiiOCJIEy65pMtf/dqNPHtohj/40v+StEuyQUFVWkQUQRQQhD7sKIuKIisoihJbWW//xiDG0GlFbB6LOfjdNwgUHDs1oKwcV2xuc+AVnzMUnaMQD34nJWi3uHHPpWyfSvmXZ47iHJSl9QvgynOawnINWO2OIoJohQ4CoiSiVIb7brycJFDctGuCa6/cxHefHxDGEUVREYQB7W5KkET+OXVRsjDXg8UBRV6itMIEAU4btm5q0Y4NLx9bIFTCm3MZx2YGXLN9jCe+YwiiAK39A60o8eBv3TLG7/3sNYwlhrx0/NM3D5K2Coq8xFYO26TR3WkwuFEfsOrt1Ht+pTUmDAiiiKSdcNfeLfz5voP81O5J7r3hMp45cII4icizkrSTkIy3uXRzl1YScPD1GRChqhzWgjaKMA5x2rD3fRMsDEoOn+ihHAwGJc8emuWmqyaJk4iqLDFRhnPQ6qQUOuAzt+3kyHSPbx44ya/evpOv/89xelVF2C+wlaMqvRlY65b7BAFFfQ5HhldzLF12ae+AlPHe2tSrb4OAD1w5yVQ34j9enOYbL0zzkT1TXDLRJkgi4jQmaSfE7ZQ/+vlr+ZsHP8jOyycwSUySRoRJRNxKSNsJOgq5c+8WvvPKKWYXMsqiQuP4+vdOsGtLi/fvnKTUAeOTHSY2daiCiN1XTHDv9Vv44rde4x+ePkoUaD51y+UMlGFsvE3aaZG0U8IkwgTGp9xGZFXLBffBiDIGHQSYIMCEASYMCcKQIAoJ44gojYnTmHYnxZqAB269nP8+OMOJUwP+8/snKSvHAx/azrwztMfbLDjNp2/dzmQ74NlDs3zu7qvIVUDSbTE+NUZ3U5d5Am6/fit7tnX48v43MNYxGJSoyvLikVmefPFN/vCBPWzdOoFrtXHtNtu2jvOnn7mW/S/P8PT3T1IMCv5i30EevGMnN/zYZvpBRDrZZWyqS3usTZjEqGXpdYXu/vinQGRcRH5TtNY6MARRKFEcEMQhYRQQJSFxEhGnEUkrptVOSLsJi2K464Pb+OWPbOdPvvJDTkzPM8gtJ/sVn/vYlVSiOLZY8aFrtvA7P3MVX/i3V/ni06/zW3dfSRIHvHh8QJTGTEy0+fSt2/ndT+zmr588wteePYbLcnrzGc45kjjg2dcWuXn3JL9+506u2zXJPTdcxmfv3sWh6T6//+UD9Of6SGV56cSAybGY3/74VbTSiEw0lTY4J5RFRVlYsZYK+DNEZmX7fX8LsENEXtJGhWEcurQdS5iEIPXjBxEcghMftppAM9GJ+Nj1l/LZu97HY08d5bF9r1It9FBK0O2U+27ZxoO378BaSELFl779Ix772qtURcWH917KI5/cTVZYFgYl4y1fcfvYk6/x+LePYnsDZt9aoL8wQBtNZywl6aaErYjb3r+ZvTu6OAfPHZ7lqeenKfoZvZlFytLSnWyh4oh7fnIrP3frVq7YFPOFJw7x9984RDG74GZPLUo+KHJr7dXAYdn+ib8D2KGUvBSEQZh2Yze2qSPtsZROYkhCTSs2jKUBU92QbRMxu7ak7L60RaAVf/nvR/jK/tdx/QEzby6CwNhEig1CpiYSdlySMj2Xc3R6EQYZtrKoJOKSyZTrdo7ViY+MF16b462ZProsmZ/t0V/IKLICUUKUhCStiKQVUYjC1qGvco7AWfqLGb2FAc46knZMuxNTGkMch+zY0mJxUHL8+Bxzby64xbm+FHmRW+uuBg4bRA3z8loThiGVMnz8xq38yk9fzmJWoUQoraOfV7y1WHDk5IAnvneY/S+d4uSpProomJ8bkA0KfwhyfdJWxXRecOzYPEqAqqK3MMBWjlZpOZ6X/POP5uvSLYfGUeUlC4s52SCnKCqs9VtXNiipKkeelYShQWm/cxWVZTErKfKSso443UJGWVjiNCTLSw7M9xGgGORkWUllHY7m2cKyOMBXxZWVIxX41oG3eOmNBeb6Jf2sYjGr6GUlg6wiLyrEWoyz2LxkYTEjGxQUhQXn6DsvgDYarQTr/FZUFCXUQUoQFGijEIHCOsrSUhYVVekvXwsh4OqI0lVUpWPQLxHlNcBHkz6idHXBZ5FXHqy8QhuF0QrnoCgqyrwGtT6CL48DkCWU+/MDDhaWl+u8m9RBRFOqIpVntldPWi5jGlzhozCRCqn9iKtPiHhloMhtnQihLn9x9Rjnt+qGyfrWlfWnTBlJhTUVM24kkKksHvCqQhWWTGSJb2sdzg3n9RqAAqFwUFpLmGcV1mUE/dIzP8KcbV6tW46+dfX5xsNl3UjCZin2qm8OiPUBUKOGo+GZH9McmkaUs/64clgvywK5eq3OOAOMCF+Ko0AaExBmgBnnSMvSYW1JkTeF4SPJjZFCpeYmZzB9mtgrMXn2XMnIHCvlOlab+zj9PqNz+y9napmbQknpIbziYCsOW1m01I+gzzhENOrJiOqNMr2CTOdi8qyCrJj1PQsCy8aeNmZ5MYlF0OBewXeXqDrHhMV3Wny4MTK3bIYz51/K9Jzj3qvh/exj3k6u7zxjhz83h4Cn6s/KyLBQ8nF8h8Vozf155pS3x+eFp0a2x+vXpUJJhS8d3YevpS254GVz606NTPuoy2SpAYDhOj6CB6B5+vjeWt+zU1MqD15GqGVrAGiKiJ/B99g8xMXRMNFQgZfl83gZDXXDxGhStOmvexjfYzPaMvNe1QTHUPh/xcsGI72EoymxRk0svrdmtGlqg5TQvy1qmqYa4e+pv1/eNHVaVni0q+oehm1zjU94L7XNNQvWtM3BSm1zK6TFR0F4GPhHho2TG10LRrfw1TVOnuXBSNM0pesJ7uS93zq7YoX1uR6MuHripnn6uZFJN3LzdENN83S54j9qWs2TocZjjram90672Uaht90+/3+WLxRcvGk34AAAAABJRU5ErkJggg=="/><span class="splash-name">RamanSuite</span><span class="splash-bar"><i></i></span></div></div>
@@ -79,7 +79,7 @@
 </li>
 </ul>
 <div class="nav-extra">
-<a class="nav-a" href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
+<a class="nav-a" href="https://github.com/RamanSuite">GitHub</a>
 <a class="nav-a" data-nav="citation" href="../../de/citation/">Zitation und Danksagung</a>
 <a class="btn btn-pri wide" href="../../de/download/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>Herunterladen</a>
 <div aria-label="Darstellung" class="appearance" role="group">
@@ -91,7 +91,7 @@
 </div>
 </nav>
 <div class="head-act">
-<a class="btn btn-sec gh" href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
+<a class="btn btn-sec gh" href="https://github.com/RamanSuite">GitHub</a>
 <a class="btn btn-pri dl" href="../../de/download/"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>Herunterladen</a>
 <a aria-label="Dokumentation durchsuchen" class="icon-btn" href="../../docs/#find"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="22"><circle cx="12.5" cy="12.5" r="7.5"></circle><path d="m18 18 6 6"></path></svg></a>
 <div class="lang dd" translate="no"><button aria-controls="dd-lang" aria-expanded="false" aria-label="Language: Deutsch" class="lang-btn dd-btn" type="button"><svg aria-hidden="true" class="ic" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewbox="0 0 28 28" width="20"><circle cx="14" cy="14" r="10.5"></circle><path d="M3.5 14h21M14 3.5c3 3 4.4 6.6 4.4 10.5S17 21.5 14 24.5M14 3.5C11 6.5 9.6 10.1 9.6 14s1.4 7.5 4.4 10.5"></path></svg><span class="lang-code">DE</span></button><div class="dd-menu lang-menu" id="dd-lang"><a href="../../help/" hreflang="en" lang="en"><span>English</span><small>English</small></a><a href="../../hi/help/" hreflang="hi" lang="hi"><span>हिन्दी</span><small>Hindi</small></a><a href="../../zh/help/" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span><small>Chinese (Simplified)</small></a><a href="../../ja/help/" hreflang="ja" lang="ja"><span>日本語</span><small>Japanese</small></a><a aria-current="true" href="../../de/help/" hreflang="de" lang="de"><span>Deutsch</span><small>German</small></a><a href="../../fr/help/" hreflang="fr" lang="fr"><span>Français</span><small>French</small></a><a href="../../es/help/" hreflang="es" lang="es"><span>Español</span><small>Spanish</small></a></div></div>
@@ -116,7 +116,7 @@
 <a class="card" href="../../docs/"><span class="card-top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="30"><path d="M14 7.5c-2.6-2-6-2.6-9.5-2v15c3.5-.6 6.9 0 9.5 2 2.6-2 6-2.6 9.5-2v-15c-3.5-.6-6.9 0-9.5 2z"></path><path d="M14 7.5v15"></path></svg><span class="card-title">Die Dokumentation lesen</span></span>
 <span class="card-text">Installation, jede Stufe Schritt für Schritt und die Modellreferenz.</span>
 <span class="card-act">Zur Dokumentation<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="m11 6.5 7.5 7.5-7.5 7.5"></path></svg></span></a>
-<a class="card" href="https://github.com/shubham-farswan/RamanSuite/issues/new?template=bug.yml"><span class="card-top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="30"><path d="M10 11a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0z"></path><path d="M14 11v10M10 14H5M18 14h5M10 19H5.5M18 19h4.5M11 7.2 9 4.5M17 7.2l2-2.7M10.5 10h7"></path></svg><span class="card-title">Einen Fehler melden</span></span>
+<a class="card" href="https://github.com/RamanSuite/RamanSuite-Python/issues/new?template=bug.yml"><span class="card-top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="30"><path d="M10 11a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0z"></path><path d="M14 11v10M10 14H5M18 14h5M10 19H5.5M18 19h4.5M11 7.2 9 4.5M17 7.2l2-2.7M10.5 10h7"></path></svg><span class="card-title">Einen Fehler melden</span></span>
 <span class="card-text">Sagen Sie, was Sie getan haben, was Sie erwartet haben und was passiert ist, mit der Version und einer unbedenklichen Beispieldatei.</span>
 <span class="card-act">GitHub Issues<svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="m11 6.5 7.5 7.5-7.5 7.5"></path></svg></span></a>
 <a class="card" href="../../de/contact/"><span class="card-top"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="30"><rect height="15" rx="2" width="20" x="4" y="6.5"></rect><path d="m4.5 7.5 9.5 7.5 9.5-7.5"></path></svg><span class="card-title">Kontakt und Rückmeldung</span></span>
@@ -131,15 +131,15 @@
 <p>Ein Desktop-Programm zur Analyse einer Serie von Raman-Spektren, aufgenommen über Temperatur, Druck, Feld, Dotierung oder einer eigenen Variable. Es liest die Serie ein, korrigiert sie, passt die Linienformen an, verfolgt jeden Peak, passt die Physik an, zeichnet die Grafiken und schreibt den Bericht, alles in einem Projekt. Siehe <a href="../../de/features/">Funktionen</a>.</p></div></details>
 <details data-k="who makes it author lab iit delhi team wer entwickelt es? shubham farswan und dr. kaushik sen, am q² lab, department of physics, iit delhi. mehr auf der seite über ." id="who"><summary>Wer entwickelt es?</summary><div>
 <p>Shubham Farswan und Dr. Kaushik Sen, am Q² Lab, Department of Physics, IIT Delhi. Mehr auf der Seite <a href="../../de/about/">Über</a>.</p></div></details>
-<details data-k="matlab version difference python old wie unterscheidet es sich von der matlab-version? ramansuite begann als matlab-programm. version 1.0.0 ist dasselbe programm, neu in python geschrieben: dieselben stufen, werkzeuge und formeln, zeile für zeile übertragen und mit den ergebnissen der matlab-version geprüft. es braucht kein matlab, und sein fenster ist viel schneller. siehe neuigkeiten ." id="matlab"><summary>Wie unterscheidet es sich von der MATLAB-Version?</summary><div>
-<p>RamanSuite begann als MATLAB-Programm. Version 1.0.0 ist dasselbe Programm, neu in Python geschrieben: dieselben Stufen, Werkzeuge und Formeln, Zeile für Zeile übertragen und mit den Ergebnissen der MATLAB-Version geprüft. Es braucht kein MATLAB, und sein Fenster ist viel schneller. Siehe <a href="../../de/changelog/">Neuigkeiten</a>.</p></div></details>
+<details data-k="matlab add-on plugin version difference python gibt es eine matlab-version? ja: ramansuite gibt es auch als matlab-add-on, mit denselben stufen, werkzeugen und formeln, für alle, die in matlab arbeiten. das hauptprogramm ist das python-programm, das kein matlab braucht und schneller ist. beide finden sie auf der seite herunterladen ." id="matlab"><summary>Gibt es eine MATLAB-Version?</summary><div>
+<p>Ja: RamanSuite gibt es auch als MATLAB-Add-on, mit denselben Stufen, Werkzeugen und Formeln, für alle, die in MATLAB arbeiten. Das Hauptprogramm ist das Python-Programm, das kein MATLAB braucht und schneller ist. Beide finden Sie auf der Seite <a href="../../de/download/">Herunterladen</a>.</p></div></details>
 <details data-k="license use work terms commercial mit open source free darf ich es für meine arbeit nutzen? ist es kostenlos? ja. ramansuite ist freie, quelloffene software unter der mit-lizenz: sie dürfen es nutzen, kopieren, verändern und weitergeben, auch kommerziell, solange der urheberrechts- und lizenzhinweis dabei bleibt. der volle text steht auf der seite lizenz ." id="use"><summary>Darf ich es für meine Arbeit nutzen? Ist es kostenlos?</summary><div>
 <p>Ja. RamanSuite ist freie, quelloffene Software unter der MIT-Lizenz: Sie dürfen es nutzen, kopieren, verändern und weitergeben, auch kommerziell, solange der Urheberrechts- und Lizenzhinweis dabei bleibt. Der volle Text steht auf der Seite <a href="../../license/">Lizenz</a>.</p></div></details>
 </div>
 <div class="faq-group">
 <h3>Installation</h3>
-<details data-k="platforms systems windows mac linux matlab requirements supported welche plattformen werden unterstützt? brauche ich matlab? windows 10 und 11, 64 bit. weder matlab noch python sind nötig: das installationsprogramm bringt alles mit, was ramansuite braucht. siehe die systemanforderungen ." id="platforms"><summary>Welche Plattformen werden unterstützt? Brauche ich MATLAB?</summary><div>
-<p>Windows 10 und 11, 64 Bit. Weder MATLAB noch Python sind nötig: Das Installationsprogramm bringt alles mit, was RamanSuite braucht. Siehe die <a href="../../de/download/#requirements">Systemanforderungen</a>.</p></div></details>
+<details data-k="platforms systems windows mac linux matlab requirements supported welche plattformen werden unterstützt? brauche ich matlab? windows 10 und 11 (64 bit), macos und linux. weder matlab noch python sind nötig: jeder download bringt alles mit, was ramansuite braucht. matlab-nutzer können stattdessen das matlab-add-on nehmen. siehe die voraussetzungen ." id="platforms"><summary>Welche Plattformen werden unterstützt? Brauche ich MATLAB?</summary><div>
+<p>Windows 10 und 11 (64 Bit), macOS und Linux. Weder MATLAB noch Python sind nötig: Jeder Download bringt alles mit, was RamanSuite braucht. MATLAB-Nutzer können stattdessen das MATLAB-Add-on nehmen. Siehe die <a href="../../de/download/#requirements">Voraussetzungen</a>.</p></div></details>
 <details data-k="windows protected smartscreen safe installer signed run anyway windows sagt, es habe meinen pc geschützt. ist das installationsprogramm sicher? das installationsprogramm ist noch nicht mit einem zertifikat signiert, daher erkennt windows smartscreen es nicht. klicken sie auf weitere informationen und dann auf trotzdem ausführen . laden sie es nur von dieser seite oder von den github-releases des projekts herunter." id="smartscreen"><summary>Windows sagt, es habe meinen PC geschützt. Ist das Installationsprogramm sicher?</summary><div>
 <p>Das Installationsprogramm ist noch nicht mit einem Zertifikat signiert, daher erkennt Windows SmartScreen es nicht. Klicken Sie auf <b>Weitere Informationen</b> und dann auf <b>Trotzdem ausführen</b>. Laden Sie es nur von dieser Seite oder von den GitHub-Releases des Projekts herunter.</p></div></details>
 <details data-k="first start slow normal launch der erste start ist langsam. ist das normal? ja: der erste start nach der installation dauert länger, während windows die neuen dateien prüft. die folgenden starts sind schneller. siehe häufige probleme ." id="slow-start"><summary>Der erste Start ist langsam. Ist das normal?</summary><div>
@@ -181,13 +181,13 @@
 <div class="faq-group">
 <h3>Probleme melden und zitieren</h3>
 <details data-k="report problem bug crash issue wie melde ich ein problem? öffnen sie einen fehlerbericht auf github oder nutzen sie help › report a problem… im programm. nennen sie die version, die windows-version, die schritte, den fehlertext und, wenn möglich, eine kleine beispieldatei. laden sie keine vertraulichen daten, persönlichen angaben oder passwörter hoch." id="bug"><summary>Wie melde ich ein Problem?</summary><div>
-<p>Öffnen Sie einen <a href="https://github.com/shubham-farswan/RamanSuite/issues/new?template=bug.yml">Fehlerbericht auf GitHub</a> oder nutzen Sie <b>Help › Report a problem…</b> im Programm. Nennen Sie die Version, die Windows-Version, die Schritte, den Fehlertext und, wenn möglich, eine kleine Beispieldatei. Laden Sie keine vertraulichen Daten, persönlichen Angaben oder Passwörter hoch.</p></div></details>
+<p>Öffnen Sie einen <a href="https://github.com/RamanSuite/RamanSuite-Python/issues/new?template=bug.yml">Fehlerbericht auf GitHub</a> oder nutzen Sie <b>Help › Report a problem…</b> im Programm. Nennen Sie die Version, die Windows-Version, die Schritte, den Fehlertext und, wenn möglich, eine kleine Beispieldatei. Laden Sie keine vertraulichen Daten, persönlichen Angaben oder Passwörter hoch.</p></div></details>
 <details data-k="question suggest feature idea discussions wie stelle ich eine frage oder schlage eine funktion vor? in den github discussions des projekts: q&amp;a für fragen, ideas für funktionen. siehe kontakt ." id="ideas"><summary>Wie stelle ich eine Frage oder schlage eine Funktion vor?</summary><div>
-<p>In den <a href="https://github.com/shubham-farswan/RamanSuite/discussions">GitHub Discussions</a> des Projekts: Q&amp;A für Fragen, Ideas für Funktionen. Siehe <a href="../../de/contact/">Kontakt</a>.</p></div></details>
-<details data-k="cite citation reference paper bibtex wie zitiere ich ramansuite? solange es keinen artikel zum zitieren gibt, zitieren sie bitte das programm selbst: s. farswan and k. sen, ramansuite , version 1.0.0, q² lab, department of physics, iit delhi (2026). die zitationsseite hält es zum kopieren bereit, mit bibtex." id="cite"><summary>Wie zitiere ich RamanSuite?</summary><div>
-<p>Solange es keinen Artikel zum Zitieren gibt, zitieren Sie bitte das Programm selbst: S. Farswan and K. Sen, <i>RamanSuite</i>, version 1.0.0, Q² Lab, Department of Physics, IIT Delhi (2026). Die <a href="../../de/citation/">Zitationsseite</a> hält es zum Kopieren bereit, mit BibTeX.</p></div></details>
+<p>In den <a href="https://github.com/RamanSuite/RamanSuite-Python/discussions">GitHub Discussions</a> des Projekts: Q&amp;A für Fragen, Ideas für Funktionen. Siehe <a href="../../de/contact/">Kontakt</a>.</p></div></details>
+<details data-k="cite citation reference paper bibtex wie zitiere ich ramansuite? solange es keine veröffentlichung zum zitieren gibt, zitieren sie bitte das programm selbst: s. farswan and k. sen, ramansuite , version 0.1.0, q² lab, department of physics, iit delhi (2026). die zitierseite hält es zum kopieren bereit, mit bibtex." id="cite"><summary>Wie zitiere ich RamanSuite?</summary><div>
+<p>Solange es keine Veröffentlichung zum Zitieren gibt, zitieren Sie bitte das Programm selbst: S. Farswan and K. Sen, <i>RamanSuite</i>, version 0.1.0, Q² Lab, Department of Physics, IIT Delhi (2026). Die <a href="../../de/citation/">Zitierseite</a> hält es zum Kopieren bereit, mit BibTeX.</p></div></details>
 </div>
-<p class="none" hidden="">Keine Frage passt. Versuchen Sie die <a href="../../docs/">Dokumentation</a> oder <a href="https://github.com/shubham-farswan/RamanSuite/discussions">fragen Sie auf GitHub</a>.</p>
+<p class="none" hidden="">Keine Frage passt. Versuchen Sie die <a href="../../docs/">Dokumentation</a> oder <a href="https://github.com/RamanSuite/RamanSuite-Python/discussions">fragen Sie auf GitHub</a>.</p>
 </section>
 </div>
 </main>
@@ -198,15 +198,15 @@
 <p>Raman-Analyse für Festkörper-, Material- und Bauelementforschung.</p>
 </div>
 <nav aria-label="Projekt" class="foot-links">
-<a href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
-<a href="https://github.com/shubham-farswan/RamanSuite/releases">Versionen</a>
+<a href="https://github.com/RamanSuite">GitHub</a>
+<a href="https://github.com/RamanSuite/RamanSuite-Python/releases">Versionen</a>
 <a href="../../license/">Lizenz</a>
 <a href="../../de/citation/">Zitation</a>
 <a href="../../de/contact/">Kontakt</a>
 </nav>
 </div>
 <div class="foot-in foot-small">
-<p>© 2026 Shubham Farswan, Q² Lab, Department of Physics, IIT Delhi. Veröffentlicht unter der <a href="../../license/">MIT-Lizenz</a>.</p>
+<p>© 2026 The RamanSuite authors, Q² Lab, Department of Physics, IIT Delhi. Veröffentlicht unter der <a href="../../license/">MIT-Lizenz</a>.</p>
 <nav aria-label="Mehr">
 <a href="../../de/about/">Über</a>
 <a href="../../blog/">Blog</a>

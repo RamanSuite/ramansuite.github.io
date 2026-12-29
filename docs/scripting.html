@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-repo="shubham-farswan/RamanSuite">
+<html lang="en" data-repo="RamanSuite/RamanSuite-Python">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Using RamanSuite from MATLAB · RamanSuite docs</title>
-  <meta name="description" content="RamanSuite documentation: Using RamanSuite from MATLAB.">
+  <title>Using RamanSuite from Python · RamanSuite docs</title>
+  <meta name="description" content="RamanSuite documentation: Using RamanSuite from Python.">
   
   <meta name="theme-color" content="#F7F8FB">
   <link rel="icon" href="../assets/favicon.png" type="image/png">
@@ -29,14 +29,14 @@
     @keyframes splash-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
     @media (prefers-reduced-motion: reduce) { .splash-in img, .splash-bar i { animation: none; } }
   </style>
-  <link rel="stylesheet" href="../style.css?v=56dec0e9cc">
+  <link rel="stylesheet" href="../style.css?v=487dc43ed9">
   <script>
     // the theme before the first paint: ?theme=, the visitor's choice, else the light default
     (function () {
       var d = document.documentElement, t = null;
       d.className = "js";
       var q = /[?&]theme=(light|dark|sepia)/.exec(location.search);
-      try { t = q ? q[1] : localStorage.getItem("rs-theme"); } catch (e) { t = q && q[1]; }
+      try { t = q ? q[1] : localStorage.getItem("rs-theme-v2"); } catch (e) { t = q && q[1]; }
       if (t === "dark" || t === "sepia") d.setAttribute("data-theme", t);
       // the loading screen: only if the page takes more than a moment (a fast load never shows it),
       // gone as soon as everything has arrived, and never longer than ten seconds
@@ -47,7 +47,7 @@
       setTimeout(done, 10000);
     })();
   </script>
-  <script src="../site.js?v=7180e3c351" defer></script>
+  <script src="../site.js?v=0051eb6ad3" defer></script>
 </head>
 <body class="page-docs">
   <div class="splash" aria-hidden="true"><div class="splash-in"><img src="data:image/png;base64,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" alt=""><span class="splash-name">RamanSuite</span><span class="splash-bar"><i></i></span></div></div>
@@ -80,7 +80,7 @@
           </li>
         </ul>
         <div class="nav-extra">
-          <a class="nav-a" href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
+          <a class="nav-a" href="https://github.com/RamanSuite">GitHub</a>
           <a class="nav-a" data-nav="citation" href="../citation/">Citation and credits</a>
           <a class="btn btn-pri wide" href="../download/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"/></svg>Download</a>
           <div class="appearance" role="group" aria-label="Appearance">
@@ -93,7 +93,7 @@
       </nav>
 
       <div class="head-act">
-        <a class="btn btn-sec gh" href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
+        <a class="btn btn-sec gh" href="https://github.com/RamanSuite">GitHub</a>
         <a class="btn btn-pri dl" href="../download/"><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"/></svg>Download</a>
         <a class="icon-btn" href="../docs/#find" aria-label="Search the documentation"><svg class="ic" width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12.5" cy="12.5" r="7.5"/><path d="m18 18 6 6"/></svg></a>
         <div class="lang dd" translate="no"><button class="lang-btn dd-btn" type="button" aria-expanded="false" aria-controls="dd-lang" aria-label="Language: English"><svg class="ic" width="20" height="20" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="14" r="10.5"/><path d="M3.5 14h21M14 3.5c3 3 4.4 6.6 4.4 10.5S17 21.5 14 24.5M14 3.5C11 6.5 9.6 10.1 9.6 14s1.4 7.5 4.4 10.5"/></svg><span class="lang-code">EN</span></button><div class="dd-menu lang-menu" id="dd-lang"><a href="../" hreflang="en" lang="en" aria-current="true"><span>English</span><small>English</small></a><a href="../hi/" hreflang="hi" lang="hi"><span>हिन्दी</span><small>Hindi</small></a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans"><span>简体中文</span><small>Chinese (Simplified)</small></a><a href="../ja/" hreflang="ja" lang="ja"><span>日本語</span><small>Japanese</small></a><a href="../de/" hreflang="de" lang="de"><span>Deutsch</span><small>German</small></a><a href="../fr/" hreflang="fr" lang="fr"><span>Français</span><small>French</small></a><a href="../es/" hreflang="es" lang="es"><span>Español</span><small>Spanish</small></a></div></div>
@@ -132,7 +132,7 @@
 <li data-k="physics models anharmonic order parameter landau phonon decay spin-phonon"><a href="models.html">Physics models</a></li>
 <li data-k="file names and variables temperature pressure magnetic field electric field doping metadata rules variable"><a href="variables.html">File names and variables</a></li>
 <li data-k="extending ramansuite custom component plugin reader userlib new model"><a href="extending.html">Extending RamanSuite</a></li>
-<li data-k="using ramansuite from matlab script command line api workspace batch"><a href="scripting.html" aria-current="page">Using RamanSuite from MATLAB</a></li>
+<li data-k="using ramansuite from python script command line api workspace batch"><a href="scripting.html" aria-current="page">Using RamanSuite from Python</a></li>
 </ul>
 <h2>Settings</h2><ul>
 <li data-k="hardware and speed speed gpu parallel threads slow low-spec"><a href="hardware.html">Hardware and speed</a></li>
@@ -145,49 +145,59 @@
 <li data-k="glossary terms definitions"><a href="glossary.html">Glossary</a></li>
 <li data-k="references papers citation books"><a href="bibliography.html">References</a></li>
 </ul>
-<p class="none" hidden>No page matches. <a href="../help/">Ask for help</a>.</p></nav></details><article class="doc"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Docs</a></li><li aria-current="page">In depth</li><li aria-current="page">Using RamanSuite from MATLAB</li></ol></nav><h1>Using RamanSuite from MATLAB</h1><div class="prose">
-<p>With the add-on or the source folder, everything the window does can also be done from the
-command line or a script: for a hundred samples processed the same way, or for an analysis
-the window does not offer. (The standalone program has no MATLAB command line; use
-<i>Your own script</i> in 6 Figures and <i>Your analysis</i> in 5 Physics there.)</p>
+<p class="none" hidden>No page matches. <a href="../help/">Ask for help</a>.</p></nav></details><article class="doc"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Docs</a></li><li aria-current="page">In depth</li><li aria-current="page">Using RamanSuite from Python</li></ol></nav><h1>Using RamanSuite from Python</h1><div class="prose">
+<p>Everything the window does is built on a Python library, <code>ramansuite</code>, which you can
+use in your own scripts: for a hundred samples processed the same way, or for an analysis the
+window does not offer. It needs RamanSuite run from its source (see <a href="start.html">Installing
+and starting</a>); the installed program has no Python command line, so use <i>Your own script</i>
+in 6 Figures and <i>Your analysis</i> in 5 Physics there.</p>
+
+<h2 id="the-library">The library</h2>
+<pre class="tree">import ramansuite.io as rio
+from ramansuite.correct import bose_correct
+from ramansuite.clean import delete_points
+from ramansuite.fit import Model, fit_spectrum, fit_set
+from ramansuite.model import from_expression
+
+S, report = rio.scan_folder("data/TFO", pattern="*.txt")   # a SpectrumSet, and what was read
+S = S.sort_by("Temperature")
+S = bose_correct(S)                                        # chi''(omega)
+S = delete_points(S, [518, 522], how="bridge")
+
+M = Model().add("linear").add("lorentzian", label="Ag1")   # a model
+R = fit_spectrum(S.get(0), M, range=(150, 500))            # one fit
+R.param_table()                                            # values, errors, confidence intervals
+F = fit_set(S, M, range=(150, 500))                        # the whole series
+F.write("results")                                         # its tables, as CSV
+
+c = from_expression("background", "myTail", "A*exp(-x/tau) + c0")   # a component of your own</pre>
+<p>Every function has its own help: <code>help(fit_spectrum)</code>,
+<code>help(rio.scan_folder)</code>.</p>
 
 <h2 id="driving-the-window">Driving the window</h2>
-<pre class="tree">app = RamanApp;                          % the window
-app.Ctrl.folder.Value = "D:\data\TFO";   % any control, by name
-app.doScan();                            % 1 Data: Scan folder
-app.addTerm("lorentzian");               % 3 Fit: Add peak
-app.doFitAll();                          % Fit all
-app.Stages.fit.doFinalFit(Confirm=false);
-app.doTrack();                           % 4 Peaks
-app.Stages.report.writeDraft(Confirm=false);
-app.Stages.report.publish(["pdf" "tex"]);</pre>
+<pre class="tree">from PySide6.QtWidgets import QApplication
+from ramansuite_app.main_window import MainWindow
 
-<h2 id="the-library-underneath">The library underneath</h2>
-<pre class="tree">S = raman.io.scanFolder("D:\data\TFO", Pattern="*.txt");   % a SpectrumSet
-S = S.sortBy("Temperature");
-S = raman.correct.boseCorrect(S);                          % chi''(omega)
-S = raman.clean.deletePoints(S, [518 522], How="bridge");
-
-M = raman.fit.Model();                                     % a model
-M = M.add("linear");  M = M.add("lorentzian", Label="Ag1");
-R = raman.fit.fitSpectrum(S.get(1), M, Range=[150 500]);   % one fit
-R.paramTable()                                             % values, errors, CI
-F = raman.fit.fitSet(S, M, Range=[150 500]);              % the whole series
-
-c = raman.model.fromExpression("background", "myTail", "A*exp(-x/tau) + c0");
-raman.figures.studio(spec, figure);                        % any figure
-d = raman.report.draft(app, folder);                       % a report document</pre>
-<p>Every function has its own help: <code>help raman.fit.fitSpectrum</code>,
-<code>doc raman.SpectrumSet</code>.</p>
+app = QApplication([])
+w = MainWindow()
+w.ctrl["folder"].setText("data/TFO")        # any control, by name
+w.stages["data"].do_scan()                  # 1 Data: Scan folder
+fit = w.stages["fit"]
+fit.add_term("lorentzian")                  # 3 Fit: Add peak
+fit.do_fit_all()                            # Fit all
+fit.do_final_fit(confirm=False)
+w.stages["peaks"].do_track()                # 4 Peaks
+report = w.stages["report"]
+report.write_draft(confirm=False)
+report.publish(["pdf", "tex"])</pre>
 
 <h2 id="getting-results-out">Getting results out</h2>
 <ul>
-<li><span class="ui">Send to MATLAB</span> (4 Peaks, 5 Physics) and <span class="ui">Send tables to
-workspace</span> (3 Fit) put the tables in the base workspace.</li>
-<li>Every result is also a CSV in the project folder.</li>
+<li>Every result is a CSV file in the project folder, ready for Python, Origin or Excel.</li>
+<li><span class="ui">Copy</span> on any table puts it on the clipboard, tab separated.</li>
 </ul>
 <p class="see">See also: <a href="extending.html">Extending RamanSuite</a></p>
-</div><nav class="pager" aria-label="Previous and next"><a class="prev" href="extending.html"><small>Previous</small>← Extending RamanSuite</a><a class="next" href="hardware.html"><small>Next</small>Hardware and speed →</a></nav></article><aside class="on-page" aria-label="On this page"><p class="side-label">On this page</p><ul><li><a href="#driving-the-window">Driving the window</a></li><li><a href="#the-library-underneath">The library underneath</a></li><li><a href="#getting-results-out">Getting results out</a></li></ul><p class="ver">For RamanSuite 1.0.0</p></aside></div>
+</div><nav class="pager" aria-label="Previous and next"><a class="prev" href="extending.html"><small>Previous</small>← Extending RamanSuite</a><a class="next" href="hardware.html"><small>Next</small>Hardware and speed →</a></nav></article><aside class="on-page" aria-label="On this page"><p class="side-label">On this page</p><ul><li><a href="#the-library">The library</a></li><li><a href="#driving-the-window">Driving the window</a></li><li><a href="#getting-results-out">Getting results out</a></li></ul><p class="ver">For RamanSuite 0.1.0</p></aside></div>
   </main>
 
   <footer class="site-foot">
@@ -197,15 +207,15 @@ workspace</span> (3 Fit) put the tables in the base workspace.</li>
         <p>Raman spectroscopy analysis for condensed matter, materials and device research.</p>
       </div>
       <nav class="foot-links" aria-label="Project">
-        <a href="https://github.com/shubham-farswan/RamanSuite">GitHub</a>
-        <a href="https://github.com/shubham-farswan/RamanSuite/releases">Releases</a>
+        <a href="https://github.com/RamanSuite">GitHub</a>
+        <a href="https://github.com/RamanSuite/RamanSuite-Python/releases">Releases</a>
         <a href="../license/">License</a>
         <a href="../citation/">Citation</a>
         <a href="../contact/">Contact</a>
       </nav>
     </div>
     <div class="foot-in foot-small">
-      <p>© 2026 Shubham Farswan, Q² Lab, Department of Physics, IIT Delhi. Released under the <a href="../license/">MIT License</a>.</p>
+      <p>© 2026 The RamanSuite authors, Q² Lab, Department of Physics, IIT Delhi. Released under the <a href="../license/">MIT License</a>.</p>
       <nav aria-label="More">
         <a href="../about/">About</a>
         <a href="../blog/index.html">Blog</a>

@@ -39,9 +39,9 @@ f0fa3d08	A whole temperature series, taken from raw counts to physical insight: 
 6cb56e5f	Bose correction
 33731c57	Klemens fits
 c9154ebb	LaTeX report
-ce8a4315	⟦1⟧Download 1.0.0
+52c514d4	⟦1⟧Download 0.1.0
 ef0f523b	Get started ⟦1⟧
-a8a4e1ca	⟦1⟧Windows 10 and 11, 64-bit · free and open source, MIT License
+bc1ab1f0	⟦1⟧⟦2⟧⟦3⟧Windows, macOS and Linux · MATLAB add-on · free and open source, MIT License
 a1b03fbc	RamanSuite · Figures
 3ecc0f27	RamanSuite · Data
 bf901607	RamanSuite · Fit
@@ -85,15 +85,15 @@ bef643fa	The help that comes with the program: every stage, line shape and model
 99177691	Common questions, problems, and how to reach us.
 2839b43a	Get help⟦1⟧
 cfd6067b	View changelog ⟦1⟧
-54d4a673	Nov 2026
-1780b625	RamanSuite 1.0.0: the same analysis, without MATLAB
+3307e152	Dec 2026
+739da8c1	RamanSuite 0.1.0, the first release
 aaac0ede	News and notes on the ⟦1⟧blog</a>.
 2e7fa537	Raman spectroscopy analysis for condensed matter, materials and device research.
 8fa41d59	Releases
 3229609e	License
 6eb49155	Citation
 b37456c4	Contact
-fa6e1e76	© 2026 Shubham Farswan, Q² Lab, Department of Physics, IIT Delhi. Released under the ⟦1⟧MIT License</a>.
+11fd54ee	© 2026 The RamanSuite authors, Q² Lab, Department of Physics, IIT Delhi. Released under the ⟦1⟧MIT License</a>.
 6b21fb79	About
 0b9d2b23	Blog
 164b3d48	Changelog
@@ -199,10 +199,12 @@ f1f85986	MATLAB/examples/synthetic in the source
 baa26c04	Synthetic · included in the source
 1e9856a4	Measured TbFeO₃ series
 0f67674d	A measured TbFeO₃ series taken from raw counts to ω(T), Γ(T) and the spectral weight, shown beside the magnetic susceptibility.
-3b55ffbd	Deposited separately; not yet public
+a7b5d3d6	doi.org/10.5281/zenodo.25659827
+b1c8168d	Holds
+c9313430	The raw spectra and the complete project folder
 ddff910a	ω(T), Γ(T) and the spectral weight of the tracked phonons
 2856746b	MATLAB/examples/TbFeO3 in the source
-1f3872e7	Experimental · data not yet public
+cc9e775f	Experimental · data on Zenodo ⟦1⟧
 88164fa4	No example of this kind yet.
 998b91a6	Synthetic series are generated with known constants, so what the fit recovers can be compared with what was planted. Measured data are published only with permission.
 d20dc569	Show examples by kind
@@ -226,13 +228,13 @@ c8bc7838	What is RamanSuite?
 7e55b0e7	A desktop program for analysing a series of Raman spectra taken against temperature, pressure, field, doping or a variable of your own. It reads the series, corrects it, fits the line shapes, follows each peak, fits the physics, draws the figures and writes the report, all in one project. See ⟦1⟧Features</a>.
 f0392b51	Who makes it?
 e39c8b1a	Shubham Farswan and Dr. Kaushik Sen, at Q² Lab, Department of Physics, IIT Delhi. More on the ⟦1⟧About</a> page.
-3e481b0b	How is it different from the MATLAB version?
-551f41b8	RamanSuite began as a MATLAB program. Version 1.0.0 is the same program written again in Python: the same stages, tools and formulas, ported line for line and checked against the MATLAB version's results. It needs no MATLAB, and its window is much faster. See ⟦1⟧What's new</a>.
+f0d6d7bd	Is there a MATLAB version?
+fad12f9d	Yes: RamanSuite also comes as a MATLAB add-on, with the same stages, tools and formulas, for those who work in MATLAB. The main program is the Python one, which needs no MATLAB and is faster. Both are on the ⟦1⟧Download</a> page.
 88e862a9	Can I use it in my work? Is it free?
 3ff31003	Yes. RamanSuite is free and open-source software under the MIT License: you may use, copy, modify and share it, in commercial work too, as long as the copyright and licence notice stay with it. The full text is on the ⟦1⟧License</a> page.
 e3843261	Installing
 27f4ce64	Which platforms are supported? Do I need MATLAB?
-5d6c4a9e	64-bit Windows 10 and 11. No MATLAB or Python is needed: the installer brings everything RamanSuite needs. See the ⟦1⟧requirements</a>.
+c54b2b05	Windows 10 and 11 (64-bit), macOS and Linux. No MATLAB or Python is needed: each download brings everything RamanSuite needs. MATLAB users can take the MATLAB add-on instead. See the ⟦1⟧requirements</a>.
 22a5075d	Windows says it protected my PC. Is the installer safe?
 e8be3afd	The installer is not yet signed with a certificate, so Windows SmartScreen does not recognise it. Click <b>More info</b>, then <b>Run anyway</b>. Download it only from this site or the project's GitHub releases.
 69d538c0	The first start is slow. Is that normal?
@@ -268,155 +270,78 @@ b0659dbc	Open a ⟦1⟧bug report on GitHub</a>, or use <b>Help › Report a pro
 5206ca1c	How do I ask a question or suggest a feature?
 e2902714	In the project's ⟦1⟧GitHub Discussions</a>: Q&amp;A for questions, Ideas for features. See ⟦2⟧Contact</a>.
 faaa9e35	How should I cite RamanSuite?
-7b1db53a	Until there is a paper to cite, please cite the program itself: S. Farswan and K. Sen, <i>RamanSuite</i>, version 1.0.0, Q² Lab, Department of Physics, IIT Delhi (2026). The ⟦1⟧citation page</a> has it ready to copy, with BibTeX.
+8417c1f9	Until there is a paper to cite, please cite the program itself: S. Farswan and K. Sen, <i>RamanSuite</i>, version 0.1.0, Q² Lab, Department of Physics, IIT Delhi (2026). The ⟦1⟧citation page</a> has it ready to copy, with BibTeX.
 811744de	No question matches. Try the ⟦1⟧documentation</a>, or ⟦2⟧ask on GitHub</a>.
 c9eec51e	Search installation, file formats, fitting…
 fe11c084	Answers to common questions about RamanSuite (installing, data formats, fitting, physics, projects, citing it) and how to report a problem.
 2ba92828	Download · RamanSuite
 e621ab03	Get RamanSuite
 0388ee8f	Download and install
-95a966b1	One installer for Windows with everything inside. No MATLAB or Python needed. Free and open source under the MIT License.
-703cf95d	<b>RamanSuite 1.0.0</b> For 64-bit Windows 10 and 11. Every release, with its notes and files, is on ⟦1⟧GitHub Releases</a>; see ⟦2⟧what's new</a>.
+1c0d0c0b	One program for Windows, macOS and Linux, with everything inside: no Python or MATLAB needed. Free and open source under the MIT License.
+440d4a5d	<b>RamanSuite 0.1.0</b> Every release, with its notes and files, is on ⟦1⟧GitHub Releases</a>; see ⟦2⟧what's new</a>. RamanSuite tells you when a newer version is out.
 b5688a5a	⟦1⟧Windows
-01a2223d	RamanSuite-1.0.0.msi
-20755d33	Installs RamanSuite for you or for everyone on the computer, with a Start menu entry. It is removed from Settings › Apps.
-df2bc84c	⟦1⟧Download the installer
-bff8621a	It is a desktop program: open this page on the computer you will analyse on.
-9ea65023	Run the installer. Choose whether RamanSuite is for you only or for everyone on the computer.
-27c8de74	If Windows says it protected your PC, click <b>More info</b>, then <b>Run anyway</b>. The installer is not yet signed, so Windows does not know it.
-199cd7eb	Start RamanSuite from the Start menu. The first start takes a little longer than the next ones.
-a8bc9728	Make a project with <b>File › New project…</b> (Ctrl+N) and go to 1 Data. ⟦1⟧Your first analysis</a> walks through the rest.
-a624b7f0	<b>Updating:</b> if an earlier copy of RamanSuite is installed, uninstall it first from Settings › Apps, then install the new one. Your projects and settings are kept.
+cc376de1	RamanSuite-0.1.0.msi
+f7479117	Windows 10 and 11, 64-bit. Installs to Program Files, with a Start menu entry.
+a7538820	⟦1⟧Download for Windows
+833500f1	Run the installer.
+d6c2d3bd	If Windows says it protected your PC: <b>More info</b>, then <b>Run anyway</b> (the installer is not yet signed).
+da953c67	Start RamanSuite from the Start menu.
+595eb627	<b>File › New project…</b> (Ctrl+N), then 1 Data. ⟦1⟧Your first analysis</a> walks through the rest.
+031f7e3c	<b>Updating:</b> RamanSuite offers new versions itself; the installer replaces the old one and keeps your projects and settings. <b>Removing:</b> Help › Uninstall RamanSuite.
 09a428f9	Requirements
 bc0792d8	System
-d80009ee	Windows 10 or 11, 64-bit
+f3f3a171	Windows 10 or 11 (64-bit), macOS, or a recent 64-bit Linux
 89c8a285	Memory
 d3e54fe3	4 GB; 8 GB or more for long series
 ef995260	Disk
-83258ee3	About 700 MB
+47fe0254	About 600 MB
 0c6c4102	Optional
-94ea2ff5	LaTeX (MiKTeX or TeX Live), only to publish the report as a typeset PDF
-93f87c6c	⟦1⟧Get it from here
-0758faf3	Download RamanSuite only from this site or the project's GitHub releases. The release notes list what changed in each version.
-54fad068	View release notes ⟦1⟧
+cf88106b	LaTeX (MiKTeX, TeX Live or MacTeX), only to publish the report as a typeset PDF
+067ff60a	⟦1⟧macOS
+5a7ad247	RamanSuite-0.1.0.dmg
+c55489de	Open it and drag RamanSuite into Applications. The first time, right-click it and choose <b>Open</b> (it is not yet signed by Apple).
+78d04100	Download for macOS ⟦1⟧
+f622e8e8	⟦1⟧Linux
+05ede66e	RamanSuite-0.1.0-x86_64.AppImage
+f964525f	One file that runs on recent distributions: make it executable (<code>chmod +x</code>) and run it.
+73b1ee65	Download for Linux ⟦1⟧
+76d2d27d	⟦1⟧MATLAB add-on
+6e7bc367	Already work in MATLAB? RamanSuite also comes as a MATLAB add-on, with the same stages, inside MATLAB's Apps tab.
+31f8040d	Get the MATLAB add-on ⟦1⟧
 9ee57d5c	⟦1⟧User guide
 4332e696	The whole program as one PDF, alongside the ⟦1⟧documentation</a>.
 c2407e04	Open the PDF ⟦1⟧
-ca0c11e0	Download RamanSuite 1.0.0 for 64-bit Windows 10 and 11: one installer, Python included, no MATLAB needed.
+bb3d418d	Download RamanSuite 0.1.0 for Windows, macOS and Linux, with everything inside; MATLAB users can add it to MATLAB instead.
 baf6abc5	What's new · RamanSuite
 e0ed9591	Project updates
 31bf871e	What's new in RamanSuite
 e30d572e	Release notes, newest first: what was added, changed and fixed. The files of every release are on GitHub Releases.
-db83b75a	Version 1.0.0 · current
-907ba41a	November 2026 · Windows 10 and 11 · MIT License
-b68734c2	Added
-6fef9386	One Windows installer, with Python and every library inside. No MATLAB needed.
-b4762bb5	Plot tools on every plot: pan, zoom, restore the view, read off a point, export.
-055369ba	The background model, the snapshots, the fit tree and the parameters can each have a window of their own.
-1cd8a141	Released as free and open-source software under the MIT License.
-cb5424f6	Changed
-a3e92247	The program is written again in Python, with the same stages, tools and formulas as the MATLAB version, ported line for line and checked against its results.
-8802767a	The window opens and redraws much faster; stages are built the first time they are opened.
+ce236858	Version 0.1.0 · current
+d868144d	RamanSuite 0.1.0
+5609af8c	29 December 2026
+32e313b8	In this release
+2695cf44	First release: all seven stages of RamanSuite in one program.
+b3bb0112	Installers for Windows (.msi), macOS (.dmg) and Linux (AppImage), and a MATLAB add-on.
+faa8a45a	Theme changes without a restart.
+8a75bb6c	Update check, crash reports and an uninstaller that keeps your projects.
+5fcd2b33	Corrected marginal Fermi liquid background, <code>A tanh(hbar w / 2 kB T)</code>.
+e0af832d	New background: generalized memory function (Fermi liquid to marginal Fermi liquid).
+107b097d	Help and user guide with new pictures; quicker install and start.
 b36c6077	Known limitations
-946f2483	The installer is not yet signed, so Windows SmartScreen asks before running it.
-19498ae2	Data that the MATLAB version kept in .mat files needs MATLAB once, to export them to a portable form.
-e10b1bcb	Read more in the ⟦1⟧announcement</a>.
-dbad94f1	Development history
-1223bc9b	Before 1.0.0, RamanSuite was developed in MATLAB. These notes record that work, newest first. Project folders from the MATLAB version open in RamanSuite as they are.
-e9c431a4	November to December 2026
-e1cdecca	A redesigned window, and tools rebuilt
-a6926e1c	MATLAB version, in development
-b2fc7c5a	A start screen for projects, with the recent ones; a new project opens in a window of its own.
-8bbb96cc	The window scales continuously to any screen size, from a laptop to a large monitor.
-e5c30a9b	On the fit plot: pan when zoomed, right-click to add a peak, fix or free a parameter, or change a colour.
-cbab4016	Next and previous spectrum buttons, and the Left and Right keys, to step through a series.
-a02708c7	One undo and redo history across every window (Ctrl+Z, Ctrl+Y); Delete removes the selected peak or term.
-c2f2162a	A sliding-window fit for the open spectrum; the fit tree, showing how each model led to the next.
-093b6774	Background tool: a library of shapes, the model's formula, a three-handle slider per parameter, the curve reshaped by mouse, and a warning when the background breaks its condition.
-e0ee5b59	A builder for new components: the formula rendered as you type, a live preview and sliders.
-c4b5063b	Figures: rotated text, marker colours, arrows and shapes, side-by-side panels, insets, and styles saved as templates.
-b51e43ca	Report: references from a BibTeX file, cited with \cite and numbered in order.
-114e8dcd	Every stage built from the same cards, with status at the foot and no explanations on the page.
-6d396781	Saving, recovery and undo reworked; a theme and settings window.
-ab98f5b8	Fixed
-7c64eed9	Normalise to max drew an empty plot after a range had been picked.
-1963f076	A range picked in a popped-out spectra window was not taken.
-c1dca329	Dialogs opened in the corner of the screen; they now open centred.
-6d7916e4	20 November 2026
-5bdbcbae	The project first, and peaks by hand
-0813aaf0	Opening RamanSuite asks which project to work on.
-00e7337c	Drag peaks, and backgrounds, by hand on the fit plot.
-2e34ea79	Peaks can be drawn apart from the background; Fit this peak and Each peak fit one peak at a time.
-ce130ee8	Fixed: a temperature after a grating in a file name was read as a decimal (1200_100K gave 1200.1 K).
-d0dabb8d	30 October 2026
-ed2fbd34	Background points placed by hand
-07550013	The background window can fit through points you place, or under a curve you place.
-e5c4aecf	Add background works as in the Fit stage, from the same list.
-ffaa14cf	Fixed: Compare models failed on some models; quadratic and cubic backgrounds now start from a least-squares fit; background fits worse than a flat line are avoided.
-7c4b2990	29 October 2026
-370e9f5b	Faster fitting, bounds from the data
-b0dd6a75	Fitting is much faster, and can be stopped.
-46ff98e2	Bounds measured from each peak in the data; a rule to keep every background term positive.
-e7e9d3bf	Background modelling in a window of its own; the instrument resolution in every Voigt.
-250ee56b	Corrected spectra are named for what was done to them.
-36a2ad08	14 October 2026
-c7b8d2b9	Baseline subtraction
-06e6b9a8	A fluorescence baseline step in 2 Correct.
-6e4ac157	13 October 2026
-64dbd33c	Data cleaning
-e4b3044d	Cosmic-ray removal and the rest of data cleaning.
-b96e508d	Any label or legend on a plot can be dragged anywhere.
-67fbd1a2	Preferences easier to read.
-b41ae216	9 October 2026
-fbf286c0	The report as a paper, and an installer
-aae5a865	Stage 7 writes the analysis up as a paper, in LaTeX.
-8c801cb5	Physics in three tabs: Klemens, spectral weight, and your analysis.
-019f9fa1	A complete help, a help viewer (F1) and a user guide.
-afa829ee	A program of its own, with an installer; it opens in half the time.
-d404deb2	Figures saved by name, with a caption; relative intensity for every peak; fit snapshots.
-a6e9d5e8	12 September 2026
-ea458fd1	A title card, a user guide, and faster loading
-647b0a8b	The Data stage plots what is ticked.
-4d282b58	A user guide, as a PDF, under Help.
-198c3c90	Loading is about eight times faster.
-4113b2cd	Windows no longer outlive the application.
-48c9f814	1 September 2026
-4ce570d2	The first version, and a window that learns
-d0fa0790	Six stages behind a rail: Data, Correct, Fit, Peaks, Physics and Figures.
-4f870cdd	Dark subtraction, wavenumber calibration, instrument response and Bose correction.
-c6bbde90	Models built from a library of 21 components; peaks followed across the series.
-752d4815	Klemens and Balkanski anharmonic fits; figures with journal styling.
-838031c8	Everything written into a project folder.
-d23affd0	The values you pick (the laser line, the normalisation, the line shape, the weights) are offered back as the starting state of the next window; Edit › What it has learned shows them all.
+45f200ff	The installers are not yet signed: Windows and macOS ask before the first start.
+db5c275a	Data the MATLAB version kept in .mat files needs MATLAB once, to export them.
 ff2e1b85	⟦1⟧Versions
-7ceef8e6	November 2026
-64ee628c	Redesign
-64c672dc	Nov to Dec 2026
-01670a33	Project first
-e7396627	20 Nov 2026
-ce60f5c4	Background points
-1fd60afa	30 Oct 2026
-7324031c	Faster fitting
-5e93a3a4	29 Oct 2026
-e6ab7982	Baseline
-7c9617b3	14 Oct 2026
-90d10e52	13 Oct 2026
-391b5ae0	Report and installer
-64843c53	9 Oct 2026
-9a907a2a	User guide
-f1ae0a0f	12 Sep 2026
-401e8595	First version
-c7fc478a	1 Sep 2026
+e0fc4606	29 Dec 2026
 faa3f884	⟦1⟧Releases
-54a4c021	Each release on GitHub has its notes and the installer to download.
+7764277c	Each release on GitHub has its notes and the installers to download.
 0cc17dcf	GitHub Releases ⟦1⟧
 a239107e	Versions
-afea25a7	RamanSuite release notes, newest first: what is in version 1.0.0, and the development history before it.
+c90412e0	RamanSuite release notes, newest first: what each version added, changed and fixed.
 91916248	Cite RamanSuite · RamanSuite
 da14bb26	Academic use
 6ab77e44	Make software-based research traceable by citing the version you used in your analysis.
 ac0d20f5	Recommended citation
-cdeef785	S. Farswan and K. Sen, <i>RamanSuite</i>, version 1.0.0, Q² Lab, Department of Physics, IIT Delhi (2026), https://github.com/shubham-farswan/RamanSuite.
+c46c0275	S. Farswan and K. Sen, <i>RamanSuite</i>, version 0.1.0, Q² Lab, Department of Physics, IIT Delhi (2026), https://github.com/RamanSuite/RamanSuite-Python.
 42e43607	⟦1⟧Copy citation
 7b180d90	⟦1⟧Copy BibTeX
 7cb92d13	BibTeX
@@ -432,7 +357,7 @@ d9086c58	How to cite RamanSuite in a paper or thesis: the recommended citation a
 30b3dd30	Science, software and transparency
 aa836cb3	RamanSuite is built around the whole analysis, from measured spectra to results you can interpret and retrace.
 71911e5c	A program for analysing a series of Raman spectra, with an emphasis on consistent data treatment, physical modelling and reproducible reporting. A project keeps every stage of the work: the raw files, the chain of corrections, the fits and their errors, the tracked peaks, the physics, the figures and the report.
-efe82901	RamanSuite began as a MATLAB program. Version 1.0.0 is that program written again in Python: every calculation was ported line for line and checked against reference results from the MATLAB version.
+01f47c95	RamanSuite is a Python program for Windows, macOS and Linux. It began in MATLAB, and it still comes as a MATLAB add-on for those who work there: every calculation is the same in both, checked against the same reference results.
 b5c4b33d	It is free and open-source software under the MIT License.
 a82bcebe	Project team
 0d50efa2	<b>Shubham Farswan</b> and <b>Dr. Kaushik Sen</b>, Q² Lab, Department of Physics, IIT Delhi.
@@ -487,7 +412,7 @@ f242ea6a	More software · RamanSuite
 f12e6c02	Other programs by Shubham Farswan, the author of RamanSuite: for running measurements and for keeping a library of papers and books.
 0627f735	RamanSuite<span class="badge">You are here</span>
 fdc33135	A folder of Raman spectra taken through correction, fitting, peak tracking, phonon physics, figures and the report.
-96bb820c	Windows · Python
+b6dd49ef	Windows · macOS · Linux · Python · MATLAB add-on
 9ca513c2	DocBit
 aaaf6e27	Your document library, offline
 532d894c	Organise, read and highlight PDFs, e-books (EPUB, DjVu) and Office files in one library on your own computer, with Obsidian notes and a browser extension to add papers as you find them.
@@ -495,6 +420,7 @@ aaaf6e27	Your document library, offline
 fcfecabb	Temperature Controller
 3fa63dd8	Lake Shore 335, from your desktop
 b39be926	Live plots of the sample and cold head, setpoint, PID, ramp and heater control, CSV logging, and setpoint sequences that wait until the sample has really settled, with a TCP interface for measurement programs.
+96bb820c	Windows · Python
 2ed7e6b7	R-T Measurement<span class="badge">Coming soon</span>
 17663235	Resistance against temperature
 08710aed	Resistance measured point by point as the Temperature Controller steps through the temperatures, each point taken once the sample has settled.
@@ -513,7 +439,7 @@ e322513c	It may have moved when the site was redesigned. Try one of these, or se
 66ff7108	From raw counts to corrected spectra
 f2909170	Read a whole series at once, say what each spectrum is, then correct the instrument step by step, each step a new version of the data.
 072fff87	1 Data and 2 Correct
-57905eeb	Screenshot of RamanSuite 1.0.0
+d0e37686	Screenshot of RamanSuite 0.1.0
 fca77b7e	At a glance
 1c6674de	Reads
 473dc7fb	Text files of two or more columns: .txt, .csv, .dat, .asc, .prn, .tsv, .xy
@@ -537,6 +463,7 @@ b9d719c6	Laser, grating, objective, power, time: kept with the project and writt
 3212d30d	Against a standard line such as silicon, its shape fitted for the centre.
 9809987e	Instrument response
 a886c214	Filter correction from a white-light spectrum and its dark.
+e6ab7982	Baseline
 fd6acbd6	A fluorescence background removed, by the method and range you choose.
 90427224	The Bose-Einstein thermal factor divided out, each spectrum at its own temperature.
 a0ea48d9	The grey line under each is where it is in the program.

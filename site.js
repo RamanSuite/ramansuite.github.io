@@ -57,7 +57,7 @@
   function current() { return root.getAttribute("data-theme") || "light"; }
   function setTheme(t) {
     if (t === "light") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t);
-    try { localStorage.setItem("rs-theme", t); } catch (e) { /* private window: this visit only */ }
+    try { localStorage.setItem("rs-theme-v2", t); } catch (e) { /* private window: this visit only */ }
     each("[data-set-theme]", function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set-theme") === t ? "true" : "false"); });
     var tb = doc.querySelector(".theme-btn");
     if (tb) tb.setAttribute("aria-label", "Theme: " + t + ". Change the theme");

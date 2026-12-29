@@ -36,7 +36,7 @@
       var d = document.documentElement, t = null;
       d.className = "js";
       var q = /[?&]theme=(light|dark|sepia)/.exec(location.search);
-      try { t = q ? q[1] : localStorage.getItem("rs-theme"); } catch (e) { t = q && q[1]; }
+      try { t = q ? q[1] : localStorage.getItem("rs-theme-v2"); } catch (e) { t = q && q[1]; }
       if (t === "dark" || t === "sepia") d.setAttribute("data-theme", t);
       // the loading screen: only if the page takes more than a moment (a fast load never shows it),
       // gone as soon as everything has arrived, and never longer than ten seconds
@@ -80,7 +80,7 @@
           </li>
         </ul>
         <div class="nav-extra">
-          <a class="nav-a" href="{{gh}}">GitHub</a>
+          <a class="nav-a" href="{{org}}">GitHub</a>
           <a class="nav-a" data-nav="citation" href="{{root}}citation/">Citation and credits</a>
           <a class="btn btn-pri wide" href="{{root}}download/">{{icon:download:18}}Download</a>
           <div class="appearance" role="group" aria-label="Appearance">
@@ -93,7 +93,7 @@
       </nav>
 
       <div class="head-act">
-        <a class="btn btn-sec gh" href="{{gh}}">GitHub</a>
+        <a class="btn btn-sec gh" href="{{org}}">GitHub</a>
         <a class="btn btn-pri dl" href="{{root}}download/">{{icon:download:18}}Download</a>
         <a class="icon-btn" href="{{root}}docs/#find" aria-label="Search the documentation">{{icon:search:22}}</a>
         <!--LANG-->
@@ -118,7 +118,7 @@
         <p>Raman spectroscopy analysis for condensed matter, materials and device research.</p>
       </div>
       <nav class="foot-links" aria-label="Project">
-        <a href="{{gh}}">GitHub</a>
+        <a href="{{org}}">GitHub</a>
         <a href="{{gh}}/releases">Releases</a>
         <a href="{{root}}license/">License</a>
         <a href="{{root}}citation/">Citation</a>
@@ -126,7 +126,7 @@
       </nav>
     </div>
     <div class="foot-in foot-small">
-      <p>© {{year}} Shubham Farswan, Q² Lab, Department of Physics, IIT Delhi. Released under the <a href="{{root}}license/">MIT License</a>.</p>
+      <p>© {{year}} The RamanSuite authors, Q² Lab, Department of Physics, IIT Delhi. Released under the <a href="{{root}}license/">MIT License</a>.</p>
       <nav aria-label="More">
         <a href="{{root}}about/">About</a>
         <a href="{{root}}blog/index.html">Blog</a>
