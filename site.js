@@ -305,7 +305,8 @@
 
   // ---- download counts: downloads.json, kept up to date by .github/workflows/downloads.yml ----
   // An element with data-downloads="total", "python" or "matlab" shows that count, in the page's
-  // language; it stays hidden until there is something to show.
+  // language (in its .dl-n, if it has one, beside an icon); it stays hidden until there is
+  // something to show.
   var counters = doc.querySelectorAll("[data-downloads]");
   if (counters.length && window.fetch && script) {
     var lang = (root.getAttribute("lang") || "en").slice(0, 2);
@@ -328,7 +329,7 @@
           var key = el.getAttribute("data-downloads");
           var n = key === "total" ? d.total : (d.repos && d.repos[key] ? d.repos[key].total : 0);
           if (!(n > 0)) return;
-          el.textContent = say(n, fmt ? fmt.format(n) : String(n));
+          (el.querySelector(".dl-n") || el).textContent = say(n, fmt ? fmt.format(n) : String(n));
           el.hidden = false;
         });
       })
