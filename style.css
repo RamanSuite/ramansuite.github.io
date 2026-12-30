@@ -560,6 +560,7 @@ html:not(.js) .chips { display: none; }
 .two { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 24px; margin: 8px 0 56px; align-items: start; }
 .two .panel { padding: 28px; }
 .side-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.platform .side-stack { align-content: start; }
 .release-entry + .release-entry { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--border); }
 .release-group + .release-group { margin-top: 40px; padding-top: 32px; border-top: 2px solid var(--border); }
 .release-group-h { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0 0 10px;
