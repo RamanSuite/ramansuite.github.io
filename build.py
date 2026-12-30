@@ -141,6 +141,7 @@ ICONS: dict[str, str] = {
     "file": f'<path d="{_DOC}"/>',
     "shield": '<path d="M14 3.5 23 7v6.5c0 5.6-3.8 9.5-9 11-5.2-1.5-9-5.4-9-11V7z"/><path d="m9.8 14 3 3 5.7-6"/>',
     "info": '<circle cx="14" cy="14" r="10.5"/><path d="M14 12.5v7M14 8.6v.2"/>',
+    "bell": '<path d="M7.5 19.5V13a6.5 6.5 0 0 1 13 0v6.5l2 2.5h-17z"/><path d="M11.5 22a2.5 2.5 0 0 0 5 0"/>',
     "external": '<path d="M16 4.5h7.5V12M23 5l-10 10M20 16v6a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 5 22V10a1.5 1.5 0 0 1 1.5-1.5H12"/>',
     "background": '<path d="M3 19c4.5 0 5.5-9 8.5-9s4 6 6.5 6 3-3.5 7-3.5"/><path d="M3 23h22" stroke-dasharray="2.2 2.6"/>',
     "windows": '<rect x="4.5" y="4.5" width="19" height="19" rx="2"/><path d="M14 4.5v19M4.5 14h19"/>',

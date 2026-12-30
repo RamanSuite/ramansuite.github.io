@@ -335,4 +335,198 @@
       })
       .catch(function () {});
   }
+
+  // ---- floating buttons (share, news) stay clear of the footer: when it scrolls into view they
+  // rise with it. "after" runs on each move, to fit an open menu into the room left above.
+  function keepAboveFooter(dock, after) {
+    var foot = doc.querySelector(".site-foot"), base = 0, ticking = false;
+    function measure() { dock.style.bottom = ""; base = parseFloat(getComputedStyle(dock).bottom) || 0; }
+    function lift() {
+      ticking = false;
+      var over = foot ? innerHeight - foot.getBoundingClientRect().top : 0;
+      dock.style.bottom = over > 0 ? (base + over) + "px" : "";
+      if (after) after();
+    }
+    addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(lift); } }, { passive: true });
+    addEventListener("resize", function () { measure(); lift(); });
+    measure(); lift();
+  }
+
+  // ---- share: the floating share button (bottom right, under the bell) opens a menu of plain links (no scripts from those
+  // sites, nothing tracked). "More" opens the device's own share sheet, which also offers
+  // Instagram, Telegram and the rest. The address shared is the public one, also when the page
+  // is opened locally.
+  var shareBox = doc.querySelector("[data-share]");
+  if (shareBox) {
+    var slang = (root.getAttribute("lang") || "en").slice(0, 2);
+    var sw = {
+      en: ["Share", "Copy link", "Link copied", "More", "Email"],
+      de: ["Teilen", "Link kopieren", "Link kopiert", "Mehr", "E-Mail"],
+      fr: ["Partager", "Copier le lien", "Lien copié", "Plus", "E-mail"],
+      es: ["Compartir", "Copiar enlace", "Enlace copiado", "Más", "Correo"],
+      hi: ["साझा करें", "लिंक कॉपी करें", "लिंक कॉपी हो गया", "और", "ईमेल"],
+      zh: ["分享", "复制链接", "链接已复制", "更多", "电子邮件"],
+      ja: ["共有", "リンクをコピー", "リンクをコピーしました", "その他", "メール"]
+    }[slang] || ["Share", "Copy link", "Link copied", "More", "Email"];
+    var here = /(^|\.)github\.io$/.test(location.hostname) ? location.origin : "https://ramansuite.github.io";
+    var surl = here + location.pathname.replace(/index\.html$/, "");
+    var stitle = doc.title, enc = encodeURIComponent;
+    var BRAND = {"linkedin": "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z", "x": "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z", "reddit": "M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z", "whatsapp": "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"};
+    var LINE = {
+      mail: '<rect x="4" y="6.5" width="20" height="15" rx="2"/><path d="m4.5 7.5 9.5 7.5 9.5-7.5"/>',
+      copy: '<rect x="10" y="10" width="13" height="13" rx="2"/><path d="M6 18V7a2 2 0 0 1 2-2h10"/>',
+      check: '<path d="m5 14.5 6 6L23 8"/>',
+      share: '<circle cx="20" cy="7" r="3"/><circle cx="8" cy="14" r="3"/><circle cx="20" cy="21" r="3"/><path d="m10.7 12.6 6.6-4.2M10.7 15.4l6.6 4.2"/>',
+      more: '<circle cx="7" cy="14" r="1.3"/><circle cx="14" cy="14" r="1.3"/><circle cx="21" cy="14" r="1.3"/>'
+    };
+    var svg = function (name, size) {
+      return BRAND[name]
+        ? '<svg width="' + (size - 2) + '" height="' + (size - 2) + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="' + BRAND[name] + '"/></svg>'
+        : '<svg width="' + size + '" height="' + size + '" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + LINE[name] + "</svg>";
+    };
+    var toggle = doc.createElement("button");
+    toggle.type = "button"; toggle.className = "share-toggle"; toggle.innerHTML = svg("share", 22);
+    toggle.setAttribute("aria-label", sw[0]); toggle.title = sw[0];
+    toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-controls", "share-menu");
+    var menu = doc.createElement("div"); menu.className = "share-menu"; menu.id = "share-menu"; menu.hidden = true;
+    var head = doc.createElement("p"); head.className = "share-head"; head.textContent = sw[0]; menu.appendChild(head);
+    var item = function (tag, name, label, href) {
+      var el = doc.createElement(tag); el.className = "share-item share-" + name;
+      el.innerHTML = svg(name, 20) + "<span></span>"; el.lastChild.textContent = label;
+      if (tag === "a") { el.href = href; if (!/^mailto:/.test(href)) { el.target = "_blank"; el.rel = "noopener noreferrer"; } }
+      else el.type = "button";
+      menu.appendChild(el); return el;
+    };
+    item("a", "linkedin", "LinkedIn", "https://www.linkedin.com/sharing/share-offsite/?url=" + enc(surl));
+    item("a", "x", "X", "https://x.com/intent/tweet?text=" + enc(stitle) + "&url=" + enc(surl));
+    item("a", "reddit", "Reddit", "https://www.reddit.com/submit?url=" + enc(surl) + "&title=" + enc(stitle));
+    item("a", "whatsapp", "WhatsApp", "https://wa.me/?text=" + enc(stitle + " " + surl));
+    item("a", "mail", sw[4], "mailto:?subject=" + enc(stitle) + "&body=" + enc(surl));
+    var cp = item("button", "copy", sw[1]);
+    cp.setAttribute("aria-live", "polite");
+    cp.addEventListener("click", function () {
+      var done = function () {
+        cp.innerHTML = svg("check", 20) + "<span></span>"; cp.lastChild.textContent = sw[2];
+        setTimeout(function () { cp.innerHTML = svg("copy", 20) + "<span></span>"; cp.lastChild.textContent = sw[1]; }, 1800);
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(surl).then(done, function () {});
+      else {
+        var ta = doc.createElement("textarea"); ta.value = surl; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.opacity = "0"; doc.body.appendChild(ta); ta.select();
+        try { if (doc.execCommand("copy")) done(); } catch (e) {}
+        ta.remove();
+      }
+    });
+    if (navigator.share) {
+      item("button", "more", sw[3]).addEventListener("click", function () {
+        openShare(false);
+        navigator.share({ title: stitle, url: surl }).catch(function () {});
+      });
+    }
+    function fit() {          // the menu fits in the room above the button, below the sticky header (80 px)
+      menu.style.maxHeight = Math.max(120, Math.floor(toggle.getBoundingClientRect().top - 12 - 80)) + "px";
+    }
+    function openShare(open) {
+      if (open) fit();
+      menu.hidden = !open; toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) { var first = menu.querySelector(".share-item"); if (first) first.focus(); }
+    }
+    // on a phone the phone's own share sheet is the better menu (it has every app installed), so
+    // the button opens it directly; on a computer, the menu above
+    var native = navigator.share && matchMedia("(pointer: coarse)").matches;
+    toggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (native) navigator.share({ title: stitle, url: surl }).catch(function () {});
+      else openShare(menu.hidden);
+    });
+    doc.addEventListener("click", function (e) { if (!menu.hidden && !shareBox.contains(e.target)) openShare(false); });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { openShare(false); toggle.focus(); } });
+    shareBox.appendChild(menu); shareBox.appendChild(toggle);
+    shareBox.hidden = false;
+    keepAboveFooter(shareBox, fit);
+  }
+
+  // ---- news: the bell at the bottom right, for what every user must know (an urgent update, a
+  // hot fix). It reads news.json; with ?news=example in the address, news.example.json instead,
+  // to see how a notice looks. The bell is always there; it lists the notices that are current
+  // (between "from" and "until"), or says there is no news. A red dot marks a notice not yet opened in this browser; an urgent one also pulses.
+  var dock = doc.querySelector("[data-news]");
+  if (dock && window.fetch && script) {
+    var nlang = (root.getAttribute("lang") || "en").slice(0, 2);
+    var tags = {
+      en: ["Urgent", "Update", "News"], de: ["Dringend", "Update", "Neuigkeit"],
+      fr: ["Urgent", "Mise à jour", "Info"], es: ["Urgente", "Actualización", "Aviso"],
+      hi: ["तत्काल", "अपडेट", "सूचना"], zh: ["紧急", "更新", "消息"], ja: ["緊急", "アップデート", "お知らせ"]
+    }[nlang] || ["Urgent", "Update", "News"];
+    var none = {
+      en: "No news right now. Urgent updates and fixes will appear here.",
+      de: "Zurzeit keine Neuigkeiten. Dringende Updates und Korrekturen erscheinen hier.",
+      fr: "Aucune nouvelle pour le moment. Les mises à jour urgentes et les correctifs apparaîtront ici.",
+      es: "No hay novedades por ahora. Las actualizaciones urgentes y las correcciones aparecerán aquí.",
+      hi: "अभी कोई समाचार नहीं। ज़रूरी अपडेट और सुधार यहाँ दिखाई देंगे।",
+      zh: "目前没有消息。紧急更新和修复会显示在这里。",
+      ja: "現在お知らせはありません。緊急のアップデートや修正はここに表示されます。"
+    }[nlang] || "No news right now. Urgent updates and fixes will appear here.";
+    var pick = function (v) { return v == null ? "" : typeof v === "string" ? v : (v[nlang] || v.en || ""); };
+    var file = /[?&]news=example\b/.test(location.search) ? "news.example.json" : "news.json";
+    fetch(new URL(file, script.src), { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
+      .then(function (d) {
+        var today = new Date().toISOString().slice(0, 10);
+        var items = ((d && d.items) || []).filter(function (it) {
+          return it && pick(it.title) && !(it.until && it.until < today) && !(it.from && it.from > today);
+        }).sort(function (a, b) { return (b.date || "") < (a.date || "") ? -1 : 1; });
+        var list = dock.querySelector(".notice-list"), card = dock.querySelector(".notice-card");
+        var btn = dock.querySelector(".notice-btn"), dot = dock.querySelector(".notice-dot");
+        var dfmt; try { dfmt = new Intl.DateTimeFormat(root.getAttribute("lang") || "en", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { dfmt = null; }
+        function add(parent, tag, cls, text) {
+          var el = doc.createElement(tag); if (cls) el.className = cls; if (text) el.textContent = text;
+          parent.appendChild(el); return el;
+        }
+        items.forEach(function (it) {
+          var level = it.level === "urgent" ? 0 : it.level === "update" ? 1 : 2;
+          var li = add(list, "li", "notice-item lv-" + ["urgent", "update", "info"][level]);
+          var meta = add(li, "p", "notice-meta");
+          add(meta, "span", "notice-tag", tags[level]);
+          if (it.date) {
+            var t = add(meta, "time", "", it.date); t.setAttribute("datetime", it.date);
+            if (dfmt) { try { t.textContent = dfmt.format(new Date(it.date + "T12:00:00")); } catch (e) {} }
+          }
+          add(li, "p", "notice-title", pick(it.title));
+          if (pick(it.text)) add(li, "p", "notice-text", pick(it.text));
+          var href = it.link || "";      // a web address, or a page of this site (docs/tour.html)
+          if (href && (/^https?:\/\//i.test(href) || !/^[a-z][a-z0-9+.-]*:/i.test(href))) {
+            var a = add(li, "a", "btn btn-pri notice-go", pick(it.link_text) || href);
+            a.href = /^https?:\/\//i.test(href) || href.charAt(0) === "/" ? href : new URL(href, script.src).href;
+          }
+        });
+        if (!items.length) add(list, "li", "notice-item notice-empty", none);
+        var id = items.length ? items[0].id || (items[0].date || "") + "|" + pick(items[0].title) : "";
+        var seen = ""; try { seen = localStorage.getItem("rs-news-seen") || ""; } catch (e) {}
+        if (id && seen !== id) { dot.hidden = false; if (items[0].level === "urgent") btn.classList.add("pulse"); }
+        var pinned = false, timer = 0;
+        function show(open) {
+          clearTimeout(timer);
+          card.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false");
+          if (open) {
+            dot.hidden = true; btn.classList.remove("pulse");
+            if (id) { try { localStorage.setItem("rs-news-seen", id); } catch (e) {} }
+          } else pinned = false;
+        }
+        btn.addEventListener("click", function () { pinned = card.hidden || !pinned; show(pinned); });
+        dock.querySelector(".notice-x").addEventListener("click", function () { show(false); btn.focus(); });
+        if (matchMedia("(hover: hover)").matches) {
+          dock.addEventListener("mouseenter", function () { if (card.hidden) show(true); });
+          dock.addEventListener("mouseleave", function () { if (!pinned) timer = setTimeout(function () { show(false); }, 300); });
+        }
+        doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !card.hidden) { show(false); btn.focus(); } });
+        doc.addEventListener("click", function (e) { if (!card.hidden && !dock.contains(e.target)) show(false); });
+        dock.hidden = false;
+        keepAboveFooter(dock, function () {   // and keep the open list on screen, below the sticky header (80 px)
+          var room = Math.floor(btn.getBoundingClientRect().top - 12 - 80);
+          card.style.maxHeight = "min(70vh, 520px, " + Math.max(160, room) + "px)";
+        });
+      });
+  }
 })();

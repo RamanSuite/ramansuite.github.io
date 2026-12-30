@@ -1,0 +1,4 @@
+{
+ "_how": "Notices for the bell at the bottom right of the home page. Add one to items, push, and it shows within minutes; no build needed. Empty items: no bell. Fields: id (any unique word; a new id brings back the red dot), date (YYYY-MM-DD), level (urgent, update or info), title, text, link (a web address or a page of this site), link_text, and optionally from and until (YYYY-MM-DD) to show it only between those dates. Title, text and link_text may also be {\"en\": \"...\", \"de\": \"...\"} for other languages. See news.example.json; open the home page with ?news=example to see it.",
+ "items": []
+}

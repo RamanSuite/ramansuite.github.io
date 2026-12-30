@@ -89,6 +89,7 @@ cfd6067b	View changelog ⟦1⟧
 2537faab	MATLAB add-on 0.1.0 released
 739da8c1	RamanSuite 0.1.0, the first release
 aaac0ede	News and notes on the ⟦1⟧blog</a>.
+34c808d0	News
 2e7fa537	Raman spectroscopy analysis for condensed matter, materials and device research.
 8fa41d59	Releases
 3229609e	License
@@ -118,6 +119,7 @@ c5055bb0	Theme: light, dark or sepia
 1a2d43fe	Peak fitting: a spectrum fitted with two peaks in the Fit stage
 8e1b2423	Phonon physics: the Klemens fit of a peak shift against temperature
 ca09c54b	Capabilities
+bbfa773e	Close
 f6f4da8d	Project
 4bab2d8f	More
 aa667c8a	RamanSuite takes a series of Raman spectra through correction, line-shape fitting, peak tracking, phonon physics, figures and the report, in one reproducible workflow. Windows 10 and 11.

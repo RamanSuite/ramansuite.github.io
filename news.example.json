@@ -1,0 +1,33 @@
+{
+ "_how": "An example for news.json: open the home page with ?news=example to see how these look.",
+ "items": [
+  {
+   "id": "hotfix-0.1.1",
+   "date": "2027-01-05",
+   "level": "urgent",
+   "title": "Please update to RamanSuite 0.1.1",
+   "text": "0.1.0 can save a project without its fit results. 0.1.1 fixes this; install it over the old version, your projects are kept.",
+   "link": "https://github.com/RamanSuite/RamanSuite-Python/releases/latest",
+   "link_text": "Download 0.1.1",
+   "until": "2099-12-31"
+  },
+  {
+   "id": "matlab-0.1.1",
+   "date": "2027-01-04",
+   "level": "update",
+   "title": "MATLAB add-on 0.1.1",
+   "text": "The same fix for the MATLAB add-on.",
+   "link": "https://github.com/RamanSuite/RamanSuite-Matlab/releases/latest",
+   "link_text": "Get the add-on"
+  },
+  {
+   "id": "workshop",
+   "date": "2027-01-02",
+   "level": "info",
+   "title": {"en": "Tutorial videos are online", "de": "Die Tutorial-Videos sind online"},
+   "text": {"en": "Seven short videos, one per stage.", "de": "Sieben kurze Videos, eines pro Schritt."},
+   "link": "tutorials/",
+   "link_text": {"en": "Watch them", "de": "Ansehen"}
+  }
+ ]
+}
