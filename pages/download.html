@@ -19,10 +19,11 @@ nav: download
   <div class="platform">
     <div class="side-stack">
     <section class="panel">
-      <h2>{{icon:windows:28}}Windows</h2>
+      <h2>{{icon:windows:28}}Windows <span class="badge">Recommended</span></h2>
       <p><span class="file-name">RamanSuite-{{version}}.msi</span></p>
       <p class="muted">Windows 10 and 11, 64-bit. Installs to Program Files, with a Start menu entry.</p>
-      <p><a class="btn btn-pri lg" href="{{gh}}/releases/latest">{{icon:download:20}}Download for Windows</a></p>
+      <p><a class="btn btn-pri lg" href="{{gh}}/releases/latest">{{icon:download:20}}Download for Windows</a>
+        <!--store--><a class="btn btn-sec lg" href="{{store}}">{{icon:windows:20}}Get it from Microsoft Store</a><!--/store--></p>
       <h3>Installing</h3>
       <ol class="steps-list">
         <li>Run the installer.</li>
@@ -34,9 +35,6 @@ nav: download
       </ol>
       <p class="hint"><b>Updating:</b> RamanSuite offers new versions itself; the installer replaces the old one
         and keeps your projects and settings. <b>Removing:</b> Help › Uninstall RamanSuite.</p>
-      <p class="hint"><a href="{{root}}code-signing/">Code signing policy</a>: free code signing provided by
-        <a href="https://about.signpath.io">SignPath.io</a>, certificate by
-        <a href="https://signpath.org">SignPath Foundation</a>.</p>
     </section>
     <section class="panel" id="requirements">
       <h2>Requirements</h2>
@@ -44,6 +42,7 @@ nav: download
         <tr><th>System</th><td>Windows 10 or 11 (64-bit), macOS 14 or later, or Ubuntu 24.04 LTS (64-bit)</td></tr>
         <tr><th>Memory</th><td>4 GB; 8 GB or more for long series</td></tr>
         <tr><th>Disk</th><td>About 600 MB</td></tr>
+        <tr><th>Browser</th><td>Google Chrome recommended, for this website and the web-page report</td></tr>
         <tr><th>Optional</th><td>LaTeX (MiKTeX, TeX Live or MacTeX), only to publish the report as a typeset PDF</td></tr>
       </table>
     </section>
@@ -51,8 +50,10 @@ nav: download
     <div class="side-stack">
       <section class="panel mini-card">
         <h2>{{icon:plugin:26}}MATLAB add-on</h2>
-        <p class="file"><span class="file-name">RamanSuite.mlappinstall</span></p>
-        <p>MATLAB add-on for RamanSuite.</p>
+        <p class="file"><span class="file-name">RamanSuite-R2025b.mlappinstall</span>
+          <span class="file-name">RamanSuite-R2024b.mlappinstall</span></p>
+        <p>MATLAB add-on for RamanSuite: the R2025b file for MATLAB R2025b and later, the R2024b file for R2024b.
+          To install it, in MATLAB choose <b>Apps › Install App</b> and pick the file.</p>
         <a class="go" href="{{matlab}}/releases/latest">Get the MATLAB add-on {{icon:arrow:18}}</a>
       </section>
       <section class="panel mini-card">

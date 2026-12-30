@@ -115,10 +115,11 @@
 <div class="platform">
 <div class="side-stack">
 <section class="panel">
-<h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="28"><rect height="19" rx="2" width="19" x="4.5" y="4.5"></rect><path d="M14 4.5v19M4.5 14h19"></path></svg>Windows</h2>
+<h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="28"><rect height="19" rx="2" width="19" x="4.5" y="4.5"></rect><path d="M14 4.5v19M4.5 14h19"></path></svg>Windows <span class="badge">推荐</span></h2>
 <p><span class="file-name">RamanSuite-0.1.0.msi</span></p>
 <p class="muted">Windows 10 和 11，64 位。安装到 Program Files，并在开始菜单中添加条目。</p>
-<p><a class="btn btn-pri lg" href="https://github.com/RamanSuite/RamanSuite-Python/releases/latest"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="20"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>下载 Windows 版</a></p>
+<p><a class="btn btn-pri lg" href="https://github.com/RamanSuite/RamanSuite-Python/releases/latest"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="20"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>下载 Windows 版</a>
+</p>
 <h3>安装</h3>
 <ol class="steps-list">
 <li>运行安装程序。</li>
@@ -127,7 +128,6 @@
 <li><b>File › New project…</b>（Ctrl+N），然后进入 1 Data。<a href="../../docs/tour.html">您的第一次分析</a>会带您完成其余步骤。</li>
 </ol>
 <p class="hint"><b>更新：</b>RamanSuite 会自动提示新版本；安装程序会替换旧版本，并保留您的项目和设置。<b>卸载：</b>Help › Uninstall RamanSuite。</p>
-<p class="hint"><a href="../../zh/code-signing/">代码签名政策</a>：免费代码签名由 <a href="https://about.signpath.io">SignPath.io</a> 提供，证书由 <a href="https://signpath.org">SignPath Foundation</a> 颁发。</p>
 </section>
 <section class="panel" id="requirements">
 <h2>系统要求</h2>
@@ -135,6 +135,7 @@
 <tr><th>系统</th><td>Windows 10 或 11（64 位）、macOS 14 或更高版本，或 Ubuntu 24.04 LTS（64 位）</td></tr>
 <tr><th>内存</th><td>4 GB；长系列需 8 GB 或以上</td></tr>
 <tr><th>磁盘</th><td>约 600 MB</td></tr>
+<tr><th>浏览器</th><td>推荐使用 Google Chrome，用于本网站和网页报告</td></tr>
 <tr><th>可选</th><td>LaTeX（MiKTeX、TeX Live 或 MacTeX），仅在将报告发布为排版 PDF 时需要</td></tr>
 </table>
 </section>
@@ -142,8 +143,9 @@
 <div class="side-stack">
 <section class="panel mini-card">
 <h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="26"><path d="M5.5 9.5h4.5a2.5 2.5 0 1 1 5 0h4.5v4.5a2.5 2.5 0 1 1 0 5v4.5h-14v-4.5a2.5 2.5 0 1 0 0-5z"></path></svg>MATLAB 插件</h2>
-<p class="file"><span class="file-name">RamanSuite.mlappinstall</span></p>
-<p>RamanSuite 的 MATLAB 附加组件。</p>
+<p class="file"><span class="file-name">RamanSuite-R2025b.mlappinstall</span>
+<span class="file-name">RamanSuite-R2024b.mlappinstall</span></p>
+<p>RamanSuite 的 MATLAB 附加组件：MATLAB R2025b 及更高版本用 R2025b 文件，R2024b 用 R2024b 文件。安装时，在 MATLAB 中选择 <b>Apps › Install App</b>，然后选中该文件。</p>
 <a class="go" href="https://github.com/RamanSuite/RamanSuite-Matlab/releases/latest">获取 MATLAB 插件 <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"></path></svg></a>
 </section>
 <section class="panel mini-card">
@@ -225,7 +227,6 @@ uv run ramansuite</pre>
 <a href="../../blog/">博客</a>
 <a href="../../zh/changelog/">更新日志</a>
 <a href="../../zh/privacy/">隐私</a>
-<a href="../../zh/code-signing/">代码签名政策</a>
 <a href="../../zh/software/">更多软件</a>
 </nav>
 </div>

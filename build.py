@@ -85,6 +85,9 @@ ORG_GH = "https://github.com/RamanSuite"       # the GitHub button: the organiza
 # Questions, ideas and collaboration: one forum for the whole project, the organization's
 # discussions ({{discuss}}), not one repository's.
 DISCUSS = "https://github.com/orgs/RamanSuite/discussions"
+# The program's page in the Microsoft Store ({{store}}), once it is published there. While
+# it is empty, everything a page puts between <!--store--> and <!--/store--> is left out.
+STORE = ""
 LAYOUT = (SITE / "partials" / "layout.html").read_text(encoding="utf-8")
 PRODUCTS = json.loads((SITE / "products.json").read_text(encoding="utf-8"))
 
@@ -478,11 +481,12 @@ def nav_menus(root: str) -> dict:
 def expand(text: str, root: str) -> str:
     """The placeholders a page may use: {{root}}, {{version}}, {{gh}}, {{matlab}}, {{discuss}}, {{icon:name}},
     {{icon:name:32}}."""
+    text = re.sub(r"<!--store-->(.*?)<!--/store-->", (lambda m: m.group(1)) if STORE else "", text, flags=re.S)
     text = re.sub(r"\{\{icon:([\w-]+)(?::(\d+))?\}\}",
                   lambda m: icon(m.group(1), int(m.group(2) or 24)), text)
     return (text.replace("{{root}}", root).replace("{{version}}", VERSION)
                 .replace("{{gh}}", GH).replace("{{repo}}", REPO).replace("{{matlab}}", MATLAB_GH).replace("{{org}}", ORG_GH)
-                .replace("{{discuss}}", DISCUSS))
+                .replace("{{discuss}}", DISCUSS).replace("{{store}}", STORE))
 
 
 def fingerprint(name: str) -> str:

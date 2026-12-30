@@ -115,10 +115,11 @@
 <div class="platform">
 <div class="side-stack">
 <section class="panel">
-<h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="28"><rect height="19" rx="2" width="19" x="4.5" y="4.5"></rect><path d="M14 4.5v19M4.5 14h19"></path></svg>Windows</h2>
+<h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="28"><rect height="19" rx="2" width="19" x="4.5" y="4.5"></rect><path d="M14 4.5v19M4.5 14h19"></path></svg>Windows <span class="badge">おすすめ</span></h2>
 <p><span class="file-name">RamanSuite-0.1.0.msi</span></p>
 <p class="muted">Windows 10 と 11、64 ビット。Program Files にインストールされ、スタートメニューに登録されます。</p>
-<p><a class="btn btn-pri lg" href="https://github.com/RamanSuite/RamanSuite-Python/releases/latest"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="20"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>Windows 版をダウンロード</a></p>
+<p><a class="btn btn-pri lg" href="https://github.com/RamanSuite/RamanSuite-Python/releases/latest"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="20"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>Windows 版をダウンロード</a>
+</p>
 <h3>インストール</h3>
 <ol class="steps-list">
 <li>インストーラーを実行します。</li>
@@ -127,7 +128,6 @@
 <li><b>File › New project…</b> (Ctrl+N)、次に 1 Data へ。残りは<a href="../../docs/tour.html">はじめての解析</a>で順に説明しています。</li>
 </ol>
 <p class="hint"><b>更新:</b> RamanSuite が新しい版を自ら案内します。インストーラーは古い版を置き換え、プロジェクトと設定はそのまま残ります。<b>削除:</b> Help › Uninstall RamanSuite。</p>
-<p class="hint"><a href="../../ja/code-signing/">コード署名ポリシー</a>：無償のコード署名は <a href="https://about.signpath.io">SignPath.io</a> が提供し、証明書は <a href="https://signpath.org">SignPath Foundation</a> が発行しています。</p>
 </section>
 <section class="panel" id="requirements">
 <h2>動作環境</h2>
@@ -135,6 +135,7 @@
 <tr><th>OS</th><td>Windows 10 または 11 (64 ビット)、macOS 14 以降、または Ubuntu 24.04 LTS (64 ビット)</td></tr>
 <tr><th>メモリ</th><td>4 GB、長い系列には 8 GB 以上</td></tr>
 <tr><th>ディスク</th><td>約 600 MB</td></tr>
+<tr><th>ブラウザー</th><td>Google Chrome をおすすめします（このウェブサイトとウェブページ形式のレポート）</td></tr>
 <tr><th>オプション</th><td>LaTeX (MiKTeX、TeX Live または MacTeX)。レポートを組版した PDF で公開するときだけ必要です</td></tr>
 </table>
 </section>
@@ -142,8 +143,9 @@
 <div class="side-stack">
 <section class="panel mini-card">
 <h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="26"><path d="M5.5 9.5h4.5a2.5 2.5 0 1 1 5 0h4.5v4.5a2.5 2.5 0 1 1 0 5v4.5h-14v-4.5a2.5 2.5 0 1 0 0-5z"></path></svg>MATLAB アドオン</h2>
-<p class="file"><span class="file-name">RamanSuite.mlappinstall</span></p>
-<p>RamanSuite の MATLAB アドオン。</p>
+<p class="file"><span class="file-name">RamanSuite-R2025b.mlappinstall</span>
+<span class="file-name">RamanSuite-R2024b.mlappinstall</span></p>
+<p>RamanSuite の MATLAB アドオン。MATLAB R2025b 以降は R2025b のファイル、R2024b は R2024b のファイルを使います。インストールするには、MATLAB で <b>Apps › Install App</b> を選び、ファイルを指定します。</p>
 <a class="go" href="https://github.com/RamanSuite/RamanSuite-Matlab/releases/latest">MATLAB アドオンを入手 <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"></path></svg></a>
 </section>
 <section class="panel mini-card">
@@ -225,7 +227,6 @@ uv run ramansuite</pre>
 <a href="../../blog/">ブログ</a>
 <a href="../../ja/changelog/">変更履歴</a>
 <a href="../../ja/privacy/">プライバシー</a>
-<a href="../../ja/code-signing/">コード署名ポリシー</a>
 <a href="../../ja/software/">その他のソフトウェア</a>
 </nav>
 </div>

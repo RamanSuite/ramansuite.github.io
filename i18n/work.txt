@@ -86,8 +86,8 @@ bef643fa	The help that comes with the program: every stage, line shape and model
 2839b43a	Get help⟦1⟧
 cfd6067b	View changelog ⟦1⟧
 3307e152	Dec 2026
-739da8c1	RamanSuite 0.1.0, the first release
 2537faab	MATLAB add-on 0.1.0 released
+739da8c1	RamanSuite 0.1.0, the first release
 aaac0ede	News and notes on the ⟦1⟧blog</a>.
 2e7fa537	Raman spectroscopy analysis for condensed matter, materials and device research.
 8fa41d59	Releases
@@ -99,7 +99,6 @@ b37456c4	Contact
 0b9d2b23	Blog
 164b3d48	Changelog
 cf01481f	Privacy
-32106259	Code signing policy
 ebf94dfe	More software
 4711714b	RamanSuite home
 62bce942	Main
@@ -282,7 +281,7 @@ e621ab03	Get RamanSuite
 0388ee8f	Download and install
 1c0d0c0b	One program for Windows, macOS and Linux, with everything inside: no Python or MATLAB needed. Free and open source under the MIT License.
 440d4a5d	<b>RamanSuite 0.1.0</b> Every release, with its notes and files, is on ⟦1⟧GitHub Releases</a>; see ⟦2⟧what's new</a>. RamanSuite tells you when a newer version is out.
-b5688a5a	⟦1⟧Windows
+4f0963d0	⟦1⟧Windows <span class="badge">Recommended</span>
 cc376de1	RamanSuite-0.1.0.msi
 f7479117	Windows 10 and 11, 64-bit. Installs to Program Files, with a Start menu entry.
 a7538820	⟦1⟧Download for Windows
@@ -291,7 +290,6 @@ d6c2d3bd	If Windows says it protected your PC: <b>More info</b>, then <b>Run any
 da953c67	Start RamanSuite from the Start menu.
 595eb627	<b>File › New project…</b> (Ctrl+N), then 1 Data. ⟦1⟧Your first analysis</a> walks through the rest.
 031f7e3c	<b>Updating:</b> RamanSuite offers new versions itself; the installer replaces the old one and keeps your projects and settings. <b>Removing:</b> Help › Uninstall RamanSuite.
-40843c0f	⟦1⟧Code signing policy</a>: free code signing provided by ⟦2⟧SignPath.io</a>, certificate by ⟦3⟧SignPath Foundation</a>.
 09a428f9	Requirements
 bc0792d8	System
 c2e9f84b	Windows 10 or 11 (64-bit), macOS 14 or later, or Ubuntu 24.04 LTS (64-bit)
@@ -299,11 +297,14 @@ c2e9f84b	Windows 10 or 11 (64-bit), macOS 14 or later, or Ubuntu 24.04 LTS (64-b
 d3e54fe3	4 GB; 8 GB or more for long series
 ef995260	Disk
 47fe0254	About 600 MB
+54a2cf5e	Browser
+ef6fab1b	Google Chrome recommended, for this website and the web-page report
 0c6c4102	Optional
 cf88106b	LaTeX (MiKTeX, TeX Live or MacTeX), only to publish the report as a typeset PDF
 76d2d27d	⟦1⟧MATLAB add-on
-988ac629	RamanSuite.mlappinstall
-36de2ef7	MATLAB add-on for RamanSuite.
+b7b96912	RamanSuite-R2025b.mlappinstall
+2261836a	RamanSuite-R2024b.mlappinstall
+89f23f90	MATLAB add-on for RamanSuite: the R2025b file for MATLAB R2025b and later, the R2024b file for R2024b. To install it, in MATLAB choose <b>Apps › Install App</b> and pick the file.
 31f8040d	Get the MATLAB add-on ⟦1⟧
 f622e8e8	⟦1⟧Linux
 9c0e093a	ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb
@@ -336,7 +337,7 @@ e30d572e	Release notes, newest first: what was added, changed and fixed. The fil
 0d4d658b	The program<span>Windows, macOS and Linux</span>
 ce236858	Version 0.1.0 · current
 d868144d	RamanSuite 0.1.0
-5609af8c	29 December 2026
+f3dde992	30 December 2026
 32e313b8	In this release
 2695cf44	First release: all seven stages of RamanSuite in one program.
 046ee7eb	Installers for Windows (.msi), macOS 14 and later (.dmg) and Ubuntu 24.04 LTS (.deb), and a MATLAB add-on.
@@ -350,14 +351,15 @@ b36c6077	Known limitations
 db5c275a	Data the MATLAB version kept in .mat files needs MATLAB once, to export them.
 434a21b0	The MATLAB add-on<span>RamanSuite inside MATLAB</span>
 1029d499	MATLAB add-on 0.1.0
-4678b801	RamanSuite as a MATLAB add-on (<code>RamanSuite.mlappinstall</code>): all seven stages, from raw files to a draft paper.
+0d316ae7	RamanSuite as a MATLAB add-on: all seven stages, from raw files to a draft paper.
+536f5686	Two installers: <code>RamanSuite-R2025b.mlappinstall</code> for R2025b and later, <code>RamanSuite-R2024b.mlappinstall</code> for R2024b.
 7f531bde	Help and user guide with new pictures.
-714ead16	Help &gt; Report a problem and Check for updates use this repository.
-9faa8908	Developed and tested on MATLAB R2024b only.
+554fab24	Help &gt; Report a problem and Check for updates use this repository; Check for updates downloads the installer for the MATLAB it runs in.
+ef75120a	Tested on MATLAB R2024b and R2025b.
 7deed4a3	The main RamanSuite program is now the Python one (⟦1⟧RamanSuite-Python</a>); this add-on is for MATLAB users.
 ff2e1b85	⟦1⟧Versions
 b2146890	The program
-e0fc4606	29 Dec 2026
+59c47c8d	30 Dec 2026
 2192cfec	The MATLAB add-on
 faa3f884	⟦1⟧Releases
 6104cbb3	Each release on GitHub has its notes and the files to download.
@@ -436,21 +438,6 @@ c12b525e	<b>Help › Uninstall RamanSuite</b>, or Windows Settings › Apps, rem
 9a1fc173	Questions
 51818acd	Ask on ⟦1⟧GitHub</a>.
 eea2d157	RamanSuite keeps your data on your computer. What the program and this website send, and when.
-3688c5ea	Code signing policy · RamanSuite
-39c45151	How the Windows installer is signed
-1af67656	Free code signing provided by ⟦1⟧SignPath.io</a>, certificate by ⟦2⟧SignPath Foundation</a>.
-4f798a70	What is signed
-070244a6	The Windows installer of RamanSuite, <span class="file-name">RamanSuite-0.1.0.msi</span>, from the ⟦1⟧RamanSuite-Python</a> repository. Nothing else is signed with this certificate.
-eab63bc7	Every installer is built from the tagged source by the project's ⟦1⟧GitHub Actions</a> release workflow, never on a personal computer. Its product name is RamanSuite and its version is the release's. Each signing request is approved by hand before it is signed.
-2ba75449	Team roles
-e3196cd2	<b>Authors and reviewers:</b> the ⟦1⟧members of the RamanSuite organization</a>. Changes from anyone else come as pull requests and are reviewed by a member before they are merged.
-5d6dafbd	<b>Approvers:</b> the ⟦1⟧owners of the RamanSuite organization</a>. Every signing request is approved by one of them.
-92e4afb1	Everyone in these roles signs in to GitHub and SignPath with multi-factor authentication.
-970bdf8f	RamanSuite collects no personal data. It contacts only GitHub: once a day to see whether a new version is out (off in <b>Settings › Updates</b>), and when you click Check for updates, Download or Report a problem. Nothing about you or your data is sent. The whole ⟦1⟧privacy policy</a> says more.
-c74bb7e4	<b>Help › Uninstall RamanSuite</b>, or Windows Settings › Apps, removes the program; your projects are always kept.
-6a62dd0c	Questions or concerns
-e377b2d9	Ask on ⟦1⟧GitHub</a>, or report a security problem as the ⟦2⟧security policy</a> describes.
-cad1eda2	How the RamanSuite Windows installer is built and signed, who may change and approve it, and what the program sends.
 f242ea6a	More software · RamanSuite
 1a190519	From the same author
 f12e6c02	Other programs by Shubham Farswan, the author of RamanSuite: for running measurements and for keeping a library of papers and books.

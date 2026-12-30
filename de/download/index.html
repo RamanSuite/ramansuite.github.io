@@ -115,10 +115,11 @@
 <div class="platform">
 <div class="side-stack">
 <section class="panel">
-<h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="28"><rect height="19" rx="2" width="19" x="4.5" y="4.5"></rect><path d="M14 4.5v19M4.5 14h19"></path></svg>Windows</h2>
+<h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="28"><rect height="19" rx="2" width="19" x="4.5" y="4.5"></rect><path d="M14 4.5v19M4.5 14h19"></path></svg>Windows <span class="badge">Empfohlen</span></h2>
 <p><span class="file-name">RamanSuite-0.1.0.msi</span></p>
 <p class="muted">Windows 10 und 11, 64 Bit. Wird unter Program Files installiert, mit einem Eintrag im Startmenü.</p>
-<p><a class="btn btn-pri lg" href="https://github.com/RamanSuite/RamanSuite-Python/releases/latest"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="20"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>Für Windows herunterladen</a></p>
+<p><a class="btn btn-pri lg" href="https://github.com/RamanSuite/RamanSuite-Python/releases/latest"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="20"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>Für Windows herunterladen</a>
+</p>
 <h3>Installation</h3>
 <ol class="steps-list">
 <li>Starten Sie das Installationsprogramm.</li>
@@ -127,7 +128,6 @@
 <li><b>File › New project…</b> (Strg+N), dann 1 Data. <a href="../../docs/tour.html">Ihre erste Analyse</a> führt durch den Rest.</li>
 </ol>
 <p class="hint"><b>Aktualisieren:</b> RamanSuite bietet neue Versionen selbst an; das Installationsprogramm ersetzt die alte und behält Ihre Projekte und Einstellungen. <b>Entfernen:</b> Help › Uninstall RamanSuite.</p>
-<p class="hint"><a href="../../de/code-signing/">Richtlinie zur Codesignierung</a>: kostenlose Codesignierung durch <a href="https://about.signpath.io">SignPath.io</a>, Zertifikat von der <a href="https://signpath.org">SignPath Foundation</a>.</p>
 </section>
 <section class="panel" id="requirements">
 <h2>Systemanforderungen</h2>
@@ -135,6 +135,7 @@
 <tr><th>System</th><td>Windows 10 oder 11 (64 Bit), macOS 14 oder neuer, oder Ubuntu 24.04 LTS (64 Bit)</td></tr>
 <tr><th>Arbeitsspeicher</th><td>4 GB; 8 GB oder mehr für lange Serien</td></tr>
 <tr><th>Festplatte</th><td>Etwa 600 MB</td></tr>
+<tr><th>Browser</th><td>Google Chrome empfohlen, für diese Website und den Bericht als Webseite</td></tr>
 <tr><th>Optional</th><td>LaTeX (MiKTeX, TeX Live oder MacTeX), nur um den Bericht als gesetztes PDF zu veröffentlichen</td></tr>
 </table>
 </section>
@@ -142,8 +143,9 @@
 <div class="side-stack">
 <section class="panel mini-card">
 <h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="26"><path d="M5.5 9.5h4.5a2.5 2.5 0 1 1 5 0h4.5v4.5a2.5 2.5 0 1 1 0 5v4.5h-14v-4.5a2.5 2.5 0 1 0 0-5z"></path></svg>MATLAB-Add-on</h2>
-<p class="file"><span class="file-name">RamanSuite.mlappinstall</span></p>
-<p>MATLAB-Add-on für RamanSuite.</p>
+<p class="file"><span class="file-name">RamanSuite-R2025b.mlappinstall</span>
+<span class="file-name">RamanSuite-R2024b.mlappinstall</span></p>
+<p>MATLAB-Add-on für RamanSuite: die R2025b-Datei für MATLAB R2025b und neuer, die R2024b-Datei für R2024b. Zum Installieren in MATLAB <b>Apps › Install App</b> wählen und die Datei auswählen.</p>
 <a class="go" href="https://github.com/RamanSuite/RamanSuite-Matlab/releases/latest">Das MATLAB-Add-on holen <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"></path></svg></a>
 </section>
 <section class="panel mini-card">
@@ -225,7 +227,6 @@ uv run ramansuite</pre>
 <a href="../../blog/">Blog</a>
 <a href="../../de/changelog/">Änderungsprotokoll</a>
 <a href="../../de/privacy/">Datenschutz</a>
-<a href="../../de/code-signing/">Richtlinie zur Codesignierung</a>
 <a href="../../de/software/">Weitere Software</a>
 </nav>
 </div>
