@@ -34,7 +34,7 @@ e53ea799	Citation and credits
 2d71ad3b	⟦1⟧Download
 41def7a0	Appearance
 f74333ef	Raman<span>Suite</span>
-f0fa3d08	A whole temperature series, taken from raw counts to physical insight: corrected, fitted with real error bars, every peak followed across the series, anharmonic models fitted to the trends, and the figures and report written from the same project.
+8509f896	A whole temperature series, from raw counts to physical insight: spectra corrected, peaks fitted with statistical uncertainties and tracked across temperatures, anharmonic models fitted to the trends, and publication-ready figures and reports generated within a project.
 85b976db	Voigt · Fano · DHO
 6cb56e5f	Bose correction
 33731c57	Klemens fits

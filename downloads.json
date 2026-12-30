@@ -1,0 +1,28 @@
+{
+ "updated": "2026-12-30T19:12Z",
+ "total": 9,
+ "repos": {
+  "python": {
+   "repo": "RamanSuite/RamanSuite-Python",
+   "total": 5,
+   "releases": [
+    {
+     "tag": "v0.1.0",
+     "published": "2026-12-30",
+     "downloads": 5
+    }
+   ]
+  },
+  "matlab": {
+   "repo": "RamanSuite/RamanSuite-Matlab",
+   "total": 4,
+   "releases": [
+    {
+     "tag": "v0.1.0",
+     "published": "2026-12-30",
+     "downloads": 4
+    }
+   ]
+  }
+ }
+}

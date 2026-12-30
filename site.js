@@ -3,6 +3,7 @@
 (function () {
   "use strict";
   var doc = document, root = doc.documentElement;
+  var script = doc.currentScript;      // this file: other files are found relative to it, in any language
   function each(sel, fn, scope) { Array.prototype.forEach.call((scope || doc).querySelectorAll(sel), fn); }
 
   // ---- dropdown menus: the chevron opens one; Escape or a click elsewhere closes it ----
@@ -301,4 +302,36 @@
       });
     });
   });
+
+  // ---- download counts: downloads.json, kept up to date by .github/workflows/downloads.yml ----
+  // An element with data-downloads="total", "python" or "matlab" shows that count, in the page's
+  // language; it stays hidden until there is something to show.
+  var counters = doc.querySelectorAll("[data-downloads]");
+  if (counters.length && window.fetch && script) {
+    var lang = (root.getAttribute("lang") || "en").slice(0, 2);
+    var words = {
+      en: function (n, s) { return s + (n === 1 ? " download" : " downloads"); },
+      de: function (n, s) { return s + (n === 1 ? " Download" : " Downloads"); },
+      fr: function (n, s) { return s + (n === 1 ? " téléchargement" : " téléchargements"); },
+      es: function (n, s) { return s + (n === 1 ? " descarga" : " descargas"); },
+      hi: function (n, s) { return s + " डाउनलोड"; },
+      zh: function (n, s) { return s + " 次下载"; },
+      ja: function (n, s) { return s + " 回ダウンロード"; }
+    };
+    var say = words[lang] || words.en, fmt;
+    try { fmt = new Intl.NumberFormat(root.getAttribute("lang") || "en"); } catch (e) { fmt = null; }
+    fetch(new URL("downloads.json", script.src), { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        Array.prototype.forEach.call(counters, function (el) {
+          var key = el.getAttribute("data-downloads");
+          var n = key === "total" ? d.total : (d.repos && d.repos[key] ? d.repos[key].total : 0);
+          if (!(n > 0)) return;
+          el.textContent = say(n, fmt ? fmt.format(n) : String(n));
+          el.hidden = false;
+        });
+      })
+      .catch(function () {});
+  }
 })();

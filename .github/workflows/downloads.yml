@@ -1,0 +1,42 @@
+# Download counts for the website and the organization's README.
+#   Every six hours (and from the Actions tab: Run workflow) .github/scripts/downloads.py adds up
+#   the downloads of every release of RamanSuite-Python and RamanSuite-Matlab and, if a count
+#   changed, commits downloads.json; GitHub Pages then publishes it.
+#
+#   The secret DOWNLOADS_TOKEN (Settings > Secrets and variables > Actions) is a fine-grained
+#   personal access token, resource owner RamanSuite, with access to RamanSuite-Python,
+#   RamanSuite-Matlab and ramansuite.github.io, permission Contents: Read and write. It is needed
+#   while the two program repositories are private, and its push makes Pages publish at once.
+name: Download counts
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: download-counts
+
+jobs:
+  count:
+    name: Count release downloads
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.DOWNLOADS_TOKEN || github.token }}
+      - name: Count
+        env:
+          GH_TOKEN: ${{ secrets.DOWNLOADS_TOKEN || github.token }}
+        run: python3 .github/scripts/downloads.py
+      - name: Commit downloads.json if a count changed
+        run: |
+          if git diff --quiet -- downloads.json; then echo "No change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads.json
+          git commit -m "Download counts"
+          git push
