@@ -30,7 +30,7 @@
     @keyframes splash-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
     @media (prefers-reduced-motion: reduce) { .splash-in img, .splash-bar i { animation: none; } }
   </style>
-<link href="../../style.css?v=b3c4f25a27" rel="stylesheet"/>
+<link href="../../style.css?v=b45bf01901" rel="stylesheet"/>
 <script>
     // the theme before the first paint: ?theme=, the visitor's choice, else the light default
     (function () {
@@ -127,6 +127,7 @@
 <li><b>File › New project…</b> (Ctrl+N), फिर 1 Data। <a href="../../docs/tour.html">आपका पहला विश्लेषण</a> बाकी सब बताता है।</li>
 </ol>
 <p class="hint"><b>अपडेट करना:</b> RamanSuite खुद नए संस्करण देता है; इंस्टॉलर पुराने को बदल देता है और आपके प्रोजेक्ट और सेटिंग्स रखता है। <b>हटाना:</b> Help › Uninstall RamanSuite।</p>
+<p class="hint"><a href="../../hi/code-signing/">कोड साइनिंग नीति</a>: मुफ़्त कोड साइनिंग <a href="https://about.signpath.io">SignPath.io</a> द्वारा, प्रमाणपत्र <a href="https://signpath.org">SignPath Foundation</a> द्वारा।</p>
 </section>
 <section class="panel" id="requirements">
 <h2>आवश्यकताएँ</h2>
@@ -140,21 +141,16 @@
 </div>
 <div class="side-stack">
 <section class="panel mini-card">
-<h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="26"><path d="M14 9.5c-1.6-1.2-3.6-1.6-5.2-.8-2.6 1.3-3.4 4.8-2.4 8.2 1 3.4 3.4 6.6 5.6 6.6 1 0 1.4-.6 2-.6s1 .6 2 .6c2.2 0 4.6-3.2 5.6-6.6 1-3.4.2-6.9-2.4-8.2-1.6-.8-3.6-.4-5.2.8z"></path><path d="M14 9.5c0-2.6 1.4-4.6 3.6-5"></path></svg>macOS</h2>
-<p><span class="file-name">RamanSuite-0.1.0.dmg</span></p>
-<p>इसे खोलें और RamanSuite को Applications में खींचें। पहली बार, उस पर राइट-क्लिक करके <b>Open</b> चुनें (यह अभी Apple द्वारा साइन नहीं है)।</p>
-<a class="go" href="https://github.com/RamanSuite/RamanSuite-Python/releases/latest">macOS के लिए डाउनलोड करें <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"></path></svg></a>
+<h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="26"><path d="M5.5 9.5h4.5a2.5 2.5 0 1 1 5 0h4.5v4.5a2.5 2.5 0 1 1 0 5v4.5h-14v-4.5a2.5 2.5 0 1 0 0-5z"></path></svg>MATLAB ऐड-ऑन</h2>
+<p class="file"><span class="file-name">RamanSuite.mlappinstall</span></p>
+<p>RamanSuite के लिए MATLAB ऐड-ऑन।</p>
+<a class="go" href="https://github.com/RamanSuite/RamanSuite-Matlab/releases/latest">MATLAB ऐड-ऑन पाएँ <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"></path></svg></a>
 </section>
 <section class="panel mini-card">
 <h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="26"><rect height="17" rx="2" width="20" x="4" y="5.5"></rect><path d="M8.5 11l3.5 3-3.5 3M14 18h5.5"></path></svg>Linux</h2>
-<p><span class="file-name">ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</span></p>
-<p>Ubuntu 24.04 LTS के लिए: इस पर डबल-क्लिक करें, या चलाएँ <code class="nowrap">sudo apt install ./ramansuite-app_*.deb</code>।</p>
+<p class="file"><span class="file-name">ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</span></p>
+<p>Ubuntu 24.04 LTS के लिए: इस पर डबल-क्लिक करें, या चलाएँ <code class="nowrap">sudo apt install ./ramansuite-app_*.deb</code>। किसी दूसरे Linux पर, <a href="#linux">इसे सोर्स से चलाइए</a>।</p>
 <a class="go" href="https://github.com/RamanSuite/RamanSuite-Python/releases/latest">Linux के लिए डाउनलोड करें <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"></path></svg></a>
-</section>
-<section class="panel mini-card">
-<h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="26"><path d="M5.5 9.5h4.5a2.5 2.5 0 1 1 5 0h4.5v4.5a2.5 2.5 0 1 1 0 5v4.5h-14v-4.5a2.5 2.5 0 1 0 0-5z"></path></svg>MATLAB ऐड-ऑन</h2>
-<p>पहले से MATLAB में काम करते हैं? RamanSuite एक MATLAB ऐड-ऑन के रूप में भी आता है, वही चरणों के साथ, MATLAB के Apps टैब में।</p>
-<a class="go" href="https://github.com/RamanSuite/RamanSuite-Matlab/releases/latest">MATLAB ऐड-ऑन पाएँ <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"></path></svg></a>
 </section>
 <section class="panel mini-card">
 <h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="26"><path d="M14 7.5c-2.6-2-6-2.6-9.5-2v15c3.5-.6 6.9 0 9.5 2 2.6-2 6-2.6 9.5-2v-15c-3.5-.6-6.9 0-9.5 2z"></path><path d="M14 7.5v15"></path></svg>उपयोगकर्ता मार्गदर्शिका</h2>
@@ -162,6 +158,49 @@
 <a class="go" href="../../assets/RamanSuite_User_Guide.pdf">PDF खोलें <svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"></path></svg></a>
 </section>
 </div>
+</div>
+<div class="platform">
+<section class="panel" id="macos">
+<h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="28"><path d="M14 9.5c-1.6-1.2-3.6-1.6-5.2-.8-2.6 1.3-3.4 4.8-2.4 8.2 1 3.4 3.4 6.6 5.6 6.6 1 0 1.4-.6 2-.6s1 .6 2 .6c2.2 0 4.6-3.2 5.6-6.6 1-3.4.2-6.9-2.4-8.2-1.6-.8-3.6-.4-5.2.8z"></path><path d="M14 9.5c0-2.6 1.4-4.6 3.6-5"></path></svg>macOS</h2>
+<p class="muted">macOS 14 या बाद का। तैयार ऐप अभी Apple द्वारा साइन नहीं है, और macOS उसे नहीं खोलेगा। जब तक ऐसा है, ऐप अपने Mac पर ही बनाइए: लगभग 15 मिनट, और फिर यह किसी भी दूसरे ऐप की तरह खुलता है।</p>
+<h3>अपने Mac पर ऐप बनाना</h3>
+<ol class="steps-list">
+<li><b>Terminal</b> खोलें (Applications › Utilities) और Apple के कमांड लाइन टूल इंस्टॉल करें: <code class="nowrap">xcode-select --install</code></li>
+<li>uv इंस्टॉल करें, जो Python और लाइब्रेरी लाता है: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code> फिर Terminal बंद करके दोबारा खोलें।</li>
+<li><p style="margin:0 0 10px">ऐप बनाएँ:</p>
+<pre class="code" id="mac-build">git clone --depth 1 --branch v0.1.0 https://github.com/RamanSuite/RamanSuite-Python.git
+cd RamanSuite-Python
+uv sync --frozen
+uv run briefcase create macOS --no-input
+uv run briefcase build macOS --no-input
+uv run briefcase package macOS --adhoc-sign --no-input</pre>
+<div class="copy-row">
+<button class="btn btn-sec" data-copy="mac-build" hidden="" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><rect height="13" rx="2" width="13" x="10" y="10"></rect><path d="M6 18V7a2 2 0 0 1 2-2h10"></path></svg>कमांड कॉपी करें</button>
+<span class="copied" hidden="" role="status"></span>
+</div></li>
+<li><span class="file-name">dist/RamanSuite-0.1.0.dmg</span> खोलें (RamanSuite-Python फ़ोल्डर में) और RamanSuite को Applications में खींचें।</li>
+</ol>
+<p class="hint"><b>अपडेट:</b> जब RamanSuite बताए कि नया संस्करण आया है, उसे इसी तरह बनाइए; आपके प्रोजेक्ट और सेटिंग्स बने रहते हैं। तैयार <a href="https://github.com/RamanSuite/RamanSuite-Python/releases/latest">RamanSuite-0.1.0.dmg</a> GitHub Releases पर है।</p>
+</section>
+<section class="panel" id="linux">
+<h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="28"><rect height="17" rx="2" width="20" x="4" y="5.5"></rect><path d="M8.5 11l3.5 3-3.5 3M14 18h5.5"></path></svg>दूसरे Linux सिस्टम</h2>
+<p class="muted">.deb Ubuntu 24.04 LTS के लिए है। किसी दूसरे Linux पर, या अगर यह शुरू न हो, तो RamanSuite को उसके सोर्स से चलाइए: कुछ ही मिनट, और नीचे दी गई लाइब्रेरी के सिवा सिस्टम में कुछ इंस्टॉल नहीं होता।</p>
+<h3>सोर्स से चलाना</h3>
+<ol class="steps-list">
+<li>uv इंस्टॉल करें, जो Python और लाइब्रेरी लाता है: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code> फिर टर्मिनल बंद करके दोबारा खोलें।</li>
+<li>Ubuntu या Debian पर git और वे लाइब्रेरी इंस्टॉल करें जिनकी Qt को ज़रूरत है: <code>sudo apt install git libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libnss3 libxcomposite1 libxdamage1 libxrandr2 libxtst6</code></li>
+<li><p style="margin:0 0 10px">RamanSuite लें और शुरू करें:</p>
+<pre class="code" id="linux-build">git clone --depth 1 --branch v0.1.0 https://github.com/RamanSuite/RamanSuite-Python.git
+cd RamanSuite-Python
+uv sync --frozen
+uv run ramansuite</pre>
+<div class="copy-row">
+<button class="btn btn-sec" data-copy="linux-build" hidden="" type="button"><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="18"><rect height="13" rx="2" width="13" x="10" y="10"></rect><path d="M6 18V7a2 2 0 0 1 2-2h10"></path></svg>कमांड कॉपी करें</button>
+<span class="copied" hidden="" role="status"></span>
+</div></li>
+<li>अगली बार RamanSuite-Python फ़ोल्डर में <code class="nowrap">uv run ramansuite</code> से शुरू करें।</li>
+</ol>
+</section>
 </div>
 </div>
 </main>
@@ -186,6 +225,7 @@
 <a href="../../blog/">ब्लॉग</a>
 <a href="../../hi/changelog/">परिवर्तन सूची</a>
 <a href="../../hi/privacy/">गोपनीयता</a>
+<a href="../../hi/code-signing/">कोड साइनिंग नीति</a>
 <a href="../../hi/software/">अन्य सॉफ़्टवेयर</a>
 </nav>
 </div>

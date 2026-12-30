@@ -30,7 +30,7 @@
     @keyframes splash-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
     @media (prefers-reduced-motion: reduce) { .splash-in img, .splash-bar i { animation: none; } }
   </style>
-<link href="../../style.css?v=b3c4f25a27" rel="stylesheet"/>
+<link href="../../style.css?v=b45bf01901" rel="stylesheet"/>
 <script>
     // the theme before the first paint: ?theme=, the visitor's choice, else the light default
     (function () {
@@ -114,13 +114,18 @@
 <div class="panel" style="padding:28px;margin-bottom:56px">
 <section class="info-block">
 <h2>Das Programm</h2>
-<p>RamanSuite hat kein Konto, keine Anmeldung und keine Nutzungsstatistik. Es liest und schreibt nur die Ordner, die Sie wählen, und seine Einstellungen in Ihrem Benutzerprofil.</p>
-<p>Ins Internet geht es nur, wenn Sie es darum bitten:</p>
+<p>RamanSuite hat kein Konto, keine Anmeldung und keine Nutzungsstatistik. Es erhebt keine personenbezogenen Daten. Es liest und schreibt nur die Ordner, die Sie wählen, und seine Einstellungen in Ihrem Benutzerprofil. Absturzberichte bleiben auf Ihrem Computer und werden nie von selbst gesendet.</p>
+<p>Es verbindet sich nur mit GitHub, und nur in diesen Fällen:</p>
 <ul>
-<li><b>Help › Check for updates…</b> fragt GitHub nach der Nummer der neuesten Version.</li>
-<li><b>Help › Report a problem…</b> und <b>RamanSuite home page</b> öffnen die Projektseite in Ihrem Browser.</li>
+<li><b>Update-Prüfung:</b> einmal am Tag, einige Sekunden nach dem Start, fragt es GitHub nach der Nummer der neuesten Version. Abschalten unter <b>Settings › Updates</b>.</li>
+<li><b>Help › Check for updates…</b> und <b>Download</b>: nur wenn Sie darauf klicken.</li>
+<li><b>Help › Report a problem…</b> und <b>RamanSuite home page</b> öffnen die Seite des Projekts in Ihrem Browser; nichts wird gesendet, bevor Sie den Bericht selbst absenden.</li>
 </ul>
-<p>In keinem der Fälle wird etwas über Ihre Daten gesendet.</p>
+<p>Nichts über Sie oder Ihre Daten wird gesendet. GitHub sieht die Anfrage wie jeder Webserver (Ihre Netzwerkadresse), gemäß der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub-Datenschutzerklärung</a>.</p>
+</section>
+<section class="info-block">
+<h2>Entfernen</h2>
+<p><b>Help › Uninstall RamanSuite</b> oder Windows-Einstellungen › Apps entfernt das Programm; Sie können wählen, auch seine Einstellungen zu entfernen. Ihre Projekte bleiben immer erhalten.</p>
 </section>
 <section class="info-block">
 <h2>Diese Website</h2>
@@ -154,6 +159,7 @@
 <a href="../../blog/">Blog</a>
 <a href="../../de/changelog/">Änderungsprotokoll</a>
 <a href="../../de/privacy/">Datenschutz</a>
+<a href="../../de/code-signing/">Richtlinie zur Codesignierung</a>
 <a href="../../de/software/">Weitere Software</a>
 </nav>
 </div>

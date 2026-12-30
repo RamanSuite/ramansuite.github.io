@@ -99,6 +99,7 @@ b37456c4	Contact
 0b9d2b23	Blog
 164b3d48	Changelog
 cf01481f	Privacy
+32106259	Code signing policy
 ebf94dfe	More software
 4711714b	RamanSuite home
 62bce942	Main
@@ -290,6 +291,7 @@ d6c2d3bd	If Windows says it protected your PC: <b>More info</b>, then <b>Run any
 da953c67	Start RamanSuite from the Start menu.
 595eb627	<b>File › New project…</b> (Ctrl+N), then 1 Data. ⟦1⟧Your first analysis</a> walks through the rest.
 031f7e3c	<b>Updating:</b> RamanSuite offers new versions itself; the installer replaces the old one and keeps your projects and settings. <b>Removing:</b> Help › Uninstall RamanSuite.
+40843c0f	⟦1⟧Code signing policy</a>: free code signing provided by ⟦2⟧SignPath.io</a>, certificate by ⟦3⟧SignPath Foundation</a>.
 09a428f9	Requirements
 bc0792d8	System
 c2e9f84b	Windows 10 or 11 (64-bit), macOS 14 or later, or Ubuntu 24.04 LTS (64-bit)
@@ -299,20 +301,33 @@ ef995260	Disk
 47fe0254	About 600 MB
 0c6c4102	Optional
 cf88106b	LaTeX (MiKTeX, TeX Live or MacTeX), only to publish the report as a typeset PDF
-067ff60a	⟦1⟧macOS
-5a7ad247	RamanSuite-0.1.0.dmg
-c55489de	Open it and drag RamanSuite into Applications. The first time, right-click it and choose <b>Open</b> (it is not yet signed by Apple).
-78d04100	Download for macOS ⟦1⟧
+76d2d27d	⟦1⟧MATLAB add-on
+988ac629	RamanSuite.mlappinstall
+36de2ef7	MATLAB add-on for RamanSuite.
+31f8040d	Get the MATLAB add-on ⟦1⟧
 f622e8e8	⟦1⟧Linux
 9c0e093a	ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb
-83012bc2	For Ubuntu 24.04 LTS: double-click it, or run <code class="nowrap">sudo apt install ./ramansuite-app_*.deb</code>.
+a80d58ec	For Ubuntu 24.04 LTS: double-click it, or run <code class="nowrap">sudo apt install ./ramansuite-app_*.deb</code>. On another Linux, ⟦1⟧run it from the source</a>.
 73b1ee65	Download for Linux ⟦1⟧
-76d2d27d	⟦1⟧MATLAB add-on
-6e7bc367	Already work in MATLAB? RamanSuite also comes as a MATLAB add-on, with the same stages, inside MATLAB's Apps tab.
-31f8040d	Get the MATLAB add-on ⟦1⟧
 9ee57d5c	⟦1⟧User guide
 4332e696	The whole program as one PDF, alongside the ⟦1⟧documentation</a>.
 c2407e04	Open the PDF ⟦1⟧
+067ff60a	⟦1⟧macOS
+5da0c65a	macOS 14 or later. The ready-made app is not yet signed by Apple, and macOS will not open it. Until it is, make the app on your own Mac: about 15 minutes, and it then opens like any other app.
+9ec7a013	Making the app on your Mac
+19c28988	Open <b>Terminal</b> (Applications › Utilities) and install Apple's command line tools: <code class="nowrap">xcode-select --install</code>
+9fc9fdda	Install uv, which brings Python and the libraries: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code> then close Terminal and open it again.
+af9e401e	Make the app:
+3e1d53d9	⟦1⟧Copy the commands
+4196bf85	Open <span class="file-name">dist/RamanSuite-0.1.0.dmg</span> (in the RamanSuite-Python folder) and drag RamanSuite into Applications.
+88487236	<b>Updating:</b> when RamanSuite says a newer version is out, make it the same way; your projects and settings are kept. The ready-made ⟦1⟧RamanSuite-0.1.0.dmg</a> is on GitHub Releases.
+cf1f6363	⟦1⟧Other Linux systems
+f0fd9ef8	The .deb is for Ubuntu 24.04 LTS. On another Linux, or if it does not start, run RamanSuite from its source: a few minutes, and nothing is installed system-wide apart from the libraries below.
+02f46ab8	Running it from the source
+bc6dbccc	Install uv, which brings Python and the libraries: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code> then close the terminal and open it again.
+03727cc3	On Ubuntu or Debian, install git and the libraries Qt needs: <code>sudo apt install git libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libnss3 libxcomposite1 libxdamage1 libxrandr2 libxtst6</code>
+cfcdc978	Get RamanSuite and start it:
+cd42a8aa	Next time, start it with <code class="nowrap">uv run ramansuite</code> in the RamanSuite-Python folder.
 bb3d418d	Download RamanSuite 0.1.0 for Windows, macOS and Linux, with everything inside; MATLAB users can add it to MATLAB instead.
 baf6abc5	What's new · RamanSuite
 e0ed9591	Project updates
@@ -408,16 +423,34 @@ b3b96537	Ask a question, suggest a feature, report a problem or start a collabor
 268ba5c1	Privacy · RamanSuite
 c73c4e90	Your data stays yours
 2cf89389	Your spectra and results stay on your computer.
-16b6fb10	RamanSuite has no account, no sign-in and no usage statistics. It reads and writes only the folders you choose, and its settings in your user profile.
-406bdb97	It goes on the internet only when you ask it to:
-1036cda3	<b>Help › Check for updates…</b> asks GitHub for the number of the latest release.
-dba91cc2	<b>Help › Report a problem…</b> and <b>RamanSuite home page</b> open the project's page in your browser.
-f1f7a18f	Nothing about your data is sent either time.
+a1ca90d7	RamanSuite has no account, no sign-in and no usage statistics. It collects no personal data. It reads and writes only the folders you choose, and its settings in your user profile. Crash reports are kept on your computer and are never sent on their own.
+74d6690b	It contacts only GitHub, and only in these cases:
+9f1b0139	<b>Update check:</b> once a day, a few seconds after it starts, it asks GitHub for the number of the latest release. Turn it off in <b>Settings › Updates</b>.
+8ec83e96	<b>Help › Check for updates…</b> and <b>Download</b>: only when you click them.
+25b7ac2c	<b>Help › Report a problem…</b> and <b>RamanSuite home page</b> open the project's page in your browser; nothing is sent until you submit the report yourself.
+0576e7b1	Nothing about you or your data is sent. GitHub sees the request as any web server would (your network address), under the ⟦1⟧GitHub Privacy Statement</a>.
+0e549309	Removing it
+c12b525e	<b>Help › Uninstall RamanSuite</b>, or Windows Settings › Apps, removes the program; you can choose to remove its settings too. Your projects are always kept.
 36f80078	This website
 3ac3e1df	The site is plain pages, with no cookies, no tracking and no fonts or scripts from other sites. It is hosted by GitHub Pages, which keeps the usual server logs. Your choice of theme is kept in your browser only.
 9a1fc173	Questions
 51818acd	Ask on ⟦1⟧GitHub</a>.
 eea2d157	RamanSuite keeps your data on your computer. What the program and this website send, and when.
+3688c5ea	Code signing policy · RamanSuite
+39c45151	How the Windows installer is signed
+1af67656	Free code signing provided by ⟦1⟧SignPath.io</a>, certificate by ⟦2⟧SignPath Foundation</a>.
+4f798a70	What is signed
+070244a6	The Windows installer of RamanSuite, <span class="file-name">RamanSuite-0.1.0.msi</span>, from the ⟦1⟧RamanSuite-Python</a> repository. Nothing else is signed with this certificate.
+eab63bc7	Every installer is built from the tagged source by the project's ⟦1⟧GitHub Actions</a> release workflow, never on a personal computer. Its product name is RamanSuite and its version is the release's. Each signing request is approved by hand before it is signed.
+2ba75449	Team roles
+e3196cd2	<b>Authors and reviewers:</b> the ⟦1⟧members of the RamanSuite organization</a>. Changes from anyone else come as pull requests and are reviewed by a member before they are merged.
+5d6dafbd	<b>Approvers:</b> the ⟦1⟧owners of the RamanSuite organization</a>. Every signing request is approved by one of them.
+92e4afb1	Everyone in these roles signs in to GitHub and SignPath with multi-factor authentication.
+970bdf8f	RamanSuite collects no personal data. It contacts only GitHub: once a day to see whether a new version is out (off in <b>Settings › Updates</b>), and when you click Check for updates, Download or Report a problem. Nothing about you or your data is sent. The whole ⟦1⟧privacy policy</a> says more.
+c74bb7e4	<b>Help › Uninstall RamanSuite</b>, or Windows Settings › Apps, removes the program; your projects are always kept.
+6a62dd0c	Questions or concerns
+e377b2d9	Ask on ⟦1⟧GitHub</a>, or report a security problem as the ⟦2⟧security policy</a> describes.
+cad1eda2	How the RamanSuite Windows installer is built and signed, who may change and approve it, and what the program sends.
 f242ea6a	More software · RamanSuite
 1a190519	From the same author
 f12e6c02	Other programs by Shubham Farswan, the author of RamanSuite: for running measurements and for keeping a library of papers and books.

@@ -29,7 +29,7 @@
     @keyframes splash-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
     @media (prefers-reduced-motion: reduce) { .splash-in img, .splash-bar i { animation: none; } }
   </style>
-  <link rel="stylesheet" href="../style.css?v=b3c4f25a27">
+  <link rel="stylesheet" href="../style.css?v=b45bf01901">
   <script>
     // the theme before the first paint: ?theme=, the visitor's choice, else the light default
     (function () {
@@ -138,37 +138,33 @@
       </ol>
       <p class="hint"><b>Updating:</b> RamanSuite offers new versions itself; the installer replaces the old one
         and keeps your projects and settings. <b>Removing:</b> Help › Uninstall RamanSuite.</p>
+      <p class="hint"><a href="../code-signing/">Code signing policy</a>: free code signing provided by
+        <a href="https://about.signpath.io">SignPath.io</a>, certificate by
+        <a href="https://signpath.org">SignPath Foundation</a>.</p>
     </section>
     <section class="panel" id="requirements">
-        <h2>Requirements</h2>
-        <table class="req">
-          <tr><th>System</th><td>Windows 10 or 11 (64-bit), macOS 14 or later, or Ubuntu 24.04 LTS (64-bit)</td></tr>
-          <tr><th>Memory</th><td>4 GB; 8 GB or more for long series</td></tr>
-          <tr><th>Disk</th><td>About 600 MB</td></tr>
-          <tr><th>Optional</th><td>LaTeX (MiKTeX, TeX Live or MacTeX), only to publish the report as a typeset PDF</td></tr>
-        </table>
-      </section>
+      <h2>Requirements</h2>
+      <table class="req">
+        <tr><th>System</th><td>Windows 10 or 11 (64-bit), macOS 14 or later, or Ubuntu 24.04 LTS (64-bit)</td></tr>
+        <tr><th>Memory</th><td>4 GB; 8 GB or more for long series</td></tr>
+        <tr><th>Disk</th><td>About 600 MB</td></tr>
+        <tr><th>Optional</th><td>LaTeX (MiKTeX, TeX Live or MacTeX), only to publish the report as a typeset PDF</td></tr>
+      </table>
+    </section>
     </div>
     <div class="side-stack">
       <section class="panel mini-card">
-        <h2><svg class="ic" width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 9.5c-1.6-1.2-3.6-1.6-5.2-.8-2.6 1.3-3.4 4.8-2.4 8.2 1 3.4 3.4 6.6 5.6 6.6 1 0 1.4-.6 2-.6s1 .6 2 .6c2.2 0 4.6-3.2 5.6-6.6 1-3.4.2-6.9-2.4-8.2-1.6-.8-3.6-.4-5.2.8z"/><path d="M14 9.5c0-2.6 1.4-4.6 3.6-5"/></svg>macOS</h2>
-        <p><span class="file-name">RamanSuite-0.1.0.dmg</span></p>
-        <p>Open it and drag RamanSuite into Applications. The first time, right-click it and choose
-          <b>Open</b> (it is not yet signed by Apple).</p>
-        <a class="go" href="https://github.com/RamanSuite/RamanSuite-Python/releases/latest">Download for macOS <svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"/></svg></a>
+        <h2><svg class="ic" width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 9.5h4.5a2.5 2.5 0 1 1 5 0h4.5v4.5a2.5 2.5 0 1 1 0 5v4.5h-14v-4.5a2.5 2.5 0 1 0 0-5z"/></svg>MATLAB add-on</h2>
+        <p class="file"><span class="file-name">RamanSuite.mlappinstall</span></p>
+        <p>MATLAB add-on for RamanSuite.</p>
+        <a class="go" href="https://github.com/RamanSuite/RamanSuite-Matlab/releases/latest">Get the MATLAB add-on <svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"/></svg></a>
       </section>
       <section class="panel mini-card">
         <h2><svg class="ic" width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="20" height="17" rx="2"/><path d="M8.5 11l3.5 3-3.5 3M14 18h5.5"/></svg>Linux</h2>
-        <p><span class="file-name">ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</span></p>
+        <p class="file"><span class="file-name">ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb</span></p>
         <p>For Ubuntu 24.04 LTS: double-click it, or run
-          <code class="nowrap">sudo apt install ./ramansuite-app_*.deb</code>.</p>
+          <code class="nowrap">sudo apt install ./ramansuite-app_*.deb</code>. On another Linux, <a href="#linux">run it from the source</a>.</p>
         <a class="go" href="https://github.com/RamanSuite/RamanSuite-Python/releases/latest">Download for Linux <svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"/></svg></a>
-      </section>
-      <section class="panel mini-card">
-        <h2><svg class="ic" width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 9.5h4.5a2.5 2.5 0 1 1 5 0h4.5v4.5a2.5 2.5 0 1 1 0 5v4.5h-14v-4.5a2.5 2.5 0 1 0 0-5z"/></svg>MATLAB add-on</h2>
-        <p>Already work in MATLAB? RamanSuite also comes as a MATLAB add-on, with the same stages, inside
-          MATLAB's Apps tab.</p>
-        <a class="go" href="https://github.com/RamanSuite/RamanSuite-Matlab/releases/latest">Get the MATLAB add-on <svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"/></svg></a>
       </section>
       <section class="panel mini-card">
         <h2><svg class="ic" width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 7.5c-2.6-2-6-2.6-9.5-2v15c3.5-.6 6.9 0 9.5 2 2.6-2 6-2.6 9.5-2v-15c-3.5-.6-6.9 0-9.5 2z"/><path d="M14 7.5v15"/></svg>User guide</h2>
@@ -176,6 +172,63 @@
         <a class="go" href="../assets/RamanSuite_User_Guide.pdf">Open the PDF <svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14h19.5M17 7.5l6.5 6.5-6.5 6.5"/></svg></a>
       </section>
     </div>
+  </div>
+
+  <div class="platform">
+    <section class="panel" id="macos">
+      <h2><svg class="ic" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 9.5c-1.6-1.2-3.6-1.6-5.2-.8-2.6 1.3-3.4 4.8-2.4 8.2 1 3.4 3.4 6.6 5.6 6.6 1 0 1.4-.6 2-.6s1 .6 2 .6c2.2 0 4.6-3.2 5.6-6.6 1-3.4.2-6.9-2.4-8.2-1.6-.8-3.6-.4-5.2.8z"/><path d="M14 9.5c0-2.6 1.4-4.6 3.6-5"/></svg>macOS</h2>
+      <p class="muted">macOS 14 or later. The ready-made app is not yet signed by Apple, and macOS will not
+        open it. Until it is, make the app on your own Mac: about 15 minutes, and it then opens like any other
+        app.</p>
+      <h3>Making the app on your Mac</h3>
+      <ol class="steps-list">
+        <li>Open <b>Terminal</b> (Applications › Utilities) and install Apple's command line tools:
+          <code class="nowrap">xcode-select --install</code></li>
+        <li>Install uv, which brings Python and the libraries:
+          <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>
+          then close Terminal and open it again.</li>
+        <li><p style="margin:0 0 10px">Make the app:</p>
+<pre class="code" id="mac-build">git clone --depth 1 --branch v0.1.0 https://github.com/RamanSuite/RamanSuite-Python.git
+cd RamanSuite-Python
+uv sync --frozen
+uv run briefcase create macOS --no-input
+uv run briefcase build macOS --no-input
+uv run briefcase package macOS --adhoc-sign --no-input</pre>
+          <div class="copy-row">
+            <button class="btn btn-sec" type="button" data-copy="mac-build" hidden><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="10" y="10" width="13" height="13" rx="2"/><path d="M6 18V7a2 2 0 0 1 2-2h10"/></svg>Copy the commands</button>
+            <span class="copied" role="status" hidden></span>
+          </div></li>
+        <li>Open <span class="file-name">dist/RamanSuite-0.1.0.dmg</span> (in the RamanSuite-Python
+          folder) and drag RamanSuite into Applications.</li>
+      </ol>
+      <p class="hint"><b>Updating:</b> when RamanSuite says a newer version is out, make it the same way; your
+        projects and settings are kept. The ready-made
+        <a href="https://github.com/RamanSuite/RamanSuite-Python/releases/latest">RamanSuite-0.1.0.dmg</a> is on GitHub Releases.</p>
+    </section>
+    <section class="panel" id="linux">
+      <h2><svg class="ic" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="20" height="17" rx="2"/><path d="M8.5 11l3.5 3-3.5 3M14 18h5.5"/></svg>Other Linux systems</h2>
+      <p class="muted">The .deb is for Ubuntu 24.04 LTS. On another Linux, or if it does not start, run RamanSuite
+        from its source: a few minutes, and nothing is installed system-wide apart from the libraries below.</p>
+      <h3>Running it from the source</h3>
+      <ol class="steps-list">
+        <li>Install uv, which brings Python and the libraries:
+          <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>
+          then close the terminal and open it again.</li>
+        <li>On Ubuntu or Debian, install git and the libraries Qt needs:
+          <code>sudo apt install git libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libnss3 libxcomposite1 libxdamage1 libxrandr2 libxtst6</code></li>
+        <li><p style="margin:0 0 10px">Get RamanSuite and start it:</p>
+<pre class="code" id="linux-build">git clone --depth 1 --branch v0.1.0 https://github.com/RamanSuite/RamanSuite-Python.git
+cd RamanSuite-Python
+uv sync --frozen
+uv run ramansuite</pre>
+          <div class="copy-row">
+            <button class="btn btn-sec" type="button" data-copy="linux-build" hidden><svg class="ic" width="18" height="18" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="10" y="10" width="13" height="13" rx="2"/><path d="M6 18V7a2 2 0 0 1 2-2h10"/></svg>Copy the commands</button>
+            <span class="copied" role="status" hidden></span>
+          </div></li>
+        <li>Next time, start it with <code class="nowrap">uv run ramansuite</code> in the RamanSuite-Python
+          folder.</li>
+      </ol>
+    </section>
   </div>
 </div>
 
@@ -202,6 +255,7 @@
         <a href="../blog/index.html">Blog</a>
         <a href="../changelog/">Changelog</a>
         <a href="../privacy/">Privacy</a>
+        <a href="../code-signing/">Code signing policy</a>
         <a href="../software/">More software</a>
       </nav>
     </div>

@@ -30,7 +30,7 @@
     @keyframes splash-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
     @media (prefers-reduced-motion: reduce) { .splash-in img, .splash-bar i { animation: none; } }
   </style>
-<link href="../../style.css?v=b3c4f25a27" rel="stylesheet"/>
+<link href="../../style.css?v=b45bf01901" rel="stylesheet"/>
 <script>
     // the theme before the first paint: ?theme=, the visitor's choice, else the light default
     (function () {
@@ -114,13 +114,18 @@
 <div class="panel" style="padding:28px;margin-bottom:56px">
 <section class="info-block">
 <h2>プログラム</h2>
-<p>RamanSuite にはアカウントもサインインも利用統計もありません。読み書きするのは、あなたが選んだフォルダーと、ユーザープロファイル内の設定だけです。</p>
-<p>インターネットに接続するのは、あなたが求めたときだけです：</p>
+<p>RamanSuite にはアカウントもサインインも利用統計もありません。個人データは一切収集しません。読み書きするのは、選んだフォルダとユーザープロファイル内の設定だけです。クラッシュレポートはコンピュータ内に保存され、勝手に送信されることはありません。</p>
+<p>接続先は GitHub だけで、それも次の場合に限られます：</p>
 <ul>
-<li><b>Help › Check for updates…</b> は最新リリースの番号を GitHub に問い合わせます。</li>
-<li><b>Help › Report a problem…</b> と <b>RamanSuite home page</b> はブラウザーでプロジェクトのページを開きます。</li>
+<li><b>更新の確認：</b>1 日 1 回、起動の数秒後に、最新リリースの番号を GitHub に問い合わせます。<b>Settings › Updates</b> でオフにできます。</li>
+<li><b>Help › Check for updates…</b> と <b>Download</b>：クリックしたときだけ。</li>
+<li><b>Help › Report a problem…</b> と <b>RamanSuite home page</b> は、プロジェクトのページをブラウザで開きます。ご自身でレポートを送信するまで、何も送られません。</li>
 </ul>
-<p>どちらの場合も、あなたのデータに関する情報は送信されません。</p>
+<p>あなたやあなたのデータについては何も送られません。GitHub はほかの Web サーバーと同じようにリクエスト（ネットワークアドレス）を受け取り、<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub プライバシーステートメント</a>に従って扱います。</p>
+</section>
+<section class="info-block">
+<h2>削除</h2>
+<p><b>Help › Uninstall RamanSuite</b>、または Windows の設定 › アプリ でプログラムを削除できます。設定も削除するか選べます。プロジェクトは常に残ります。</p>
 </section>
 <section class="info-block">
 <h2>このウェブサイト</h2>
@@ -154,6 +159,7 @@
 <a href="../../blog/">ブログ</a>
 <a href="../../ja/changelog/">変更履歴</a>
 <a href="../../ja/privacy/">プライバシー</a>
+<a href="../../ja/code-signing/">コード署名ポリシー</a>
 <a href="../../ja/software/">その他のソフトウェア</a>
 </nav>
 </div>

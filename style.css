@@ -519,6 +519,8 @@ html:not(.js) .chips { display: none; }
   .prose dl.ctl dd { border-top: 0; padding: 0 0 14px; }
 }
 .nowrap { white-space: nowrap; }
+.steps-list code, .mini-card code { overflow-wrap: anywhere; }
+@media (max-width: 380px) { .nowrap { white-space: normal; } }
 .prose .see { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 28px; color: var(--muted); font-size: 15px; }
 .prose .tagline { font: 700 20px/1.4 var(--serif); font-style: italic; }
 .prose img { max-width: 100%; }
@@ -552,12 +554,12 @@ html:not(.js) .chips { display: none; }
 .req { width: 100%; border-collapse: collapse; }
 .req th, .req td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
 .req th { color: var(--muted); font-weight: 500; width: 34%; padding-right: 12px; }
-.file-name { font-family: var(--mono); font-size: 14.5px; background: var(--code-bg); padding: 2px 8px; border-radius: 6px; }
+.file-name { font-family: var(--mono); font-size: 14.5px; background: var(--code-bg); padding: 2px 8px; border-radius: 6px; overflow-wrap: anywhere; }
 
 /* ---- changelog / citation / info ------------------------------------------------------ */
 .two { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 24px; margin: 8px 0 56px; align-items: start; }
 .two .panel { padding: 28px; }
-.side-stack { display: grid; gap: 24px; }
+.side-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .release-entry + .release-entry { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--border); }
 .release-group + .release-group { margin-top: 40px; padding-top: 32px; border-top: 2px solid var(--border); }
 .release-group-h { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0 0 10px;
@@ -583,6 +585,7 @@ pre.code { background: var(--code-bg); border-radius: 8px; padding: 16px 18px; o
 .mini-card h2 { font-size: 21px; display: flex; align-items: center; gap: 12px; margin: 0; }
 .mini-card h2 .ic { color: var(--accent); }
 .mini-card p { color: var(--muted); margin: 0; flex: 1; }
+.mini-card p.file { flex: none; }
 .mini-card a.go { display: flex; justify-content: space-between; align-items: center; font-weight: 650; text-decoration: none; }
 pre.license { white-space: pre-wrap; font-size: 14px; line-height: 1.6; padding: 28px; margin: 0; }
 .license-wrap .hint { margin-top: 16px; }
@@ -684,7 +687,7 @@ html:lang(zh-Hans) .kicker, html:lang(ja) .kicker, html:lang(hi) .kicker { lette
   .cards.c3, .cards.c4, .pcards { grid-template-columns: repeat(2, 1fr); }
   .help-index { columns: 2; }
   .aids-grid { grid-template-columns: 1fr; }
-  .explore, .split, .two, .platform { grid-template-columns: 1fr; }
+  .explore, .split, .two, .platform { grid-template-columns: minmax(0, 1fr); }
   .news { border-left: 0; padding-left: 0; }
   .doc-layout, .doc-layout.has-toc { grid-template-columns: 240px minmax(0, 1fr); }
   .on-page { display: none; }

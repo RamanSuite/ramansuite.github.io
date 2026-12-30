@@ -30,7 +30,7 @@
     @keyframes splash-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
     @media (prefers-reduced-motion: reduce) { .splash-in img, .splash-bar i { animation: none; } }
   </style>
-<link href="../../style.css?v=b3c4f25a27" rel="stylesheet"/>
+<link href="../../style.css?v=b45bf01901" rel="stylesheet"/>
 <script>
     // the theme before the first paint: ?theme=, the visitor's choice, else the light default
     (function () {
@@ -114,13 +114,18 @@
 <div class="panel" style="padding:28px;margin-bottom:56px">
 <section class="info-block">
 <h2>El programa</h2>
-<p>RamanSuite no tiene cuenta, ni inicio de sesión, ni estadísticas de uso. Solo lee y escribe las carpetas que usted elige, y sus ajustes en su perfil de usuario.</p>
-<p>Solo se conecta a internet cuando usted se lo pide:</p>
+<p>RamanSuite no tiene cuenta, ni inicio de sesión, ni estadísticas de uso. No recoge ningún dato personal. Solo lee y escribe en las carpetas que usted elige y sus ajustes en su perfil de usuario. Los informes de fallos se quedan en su ordenador y nunca se envían solos.</p>
+<p>Solo se conecta con GitHub, y solo en estos casos:</p>
 <ul>
-<li><b>Help › Check for updates…</b> pregunta a GitHub el número de la última versión.</li>
-<li><b>Help › Report a problem…</b> y <b>RamanSuite home page</b> abren la página del proyecto en su navegador.</li>
+<li><b>Comprobación de actualizaciones:</b> una vez al día, unos segundos después de iniciarse, pregunta a GitHub el número de la última versión. Se desactiva en <b>Settings › Updates</b>.</li>
+<li><b>Help › Check for updates…</b> y <b>Download</b>: solo cuando usted hace clic en ellos.</li>
+<li><b>Help › Report a problem…</b> y <b>RamanSuite home page</b> abren la página del proyecto en su navegador; no se envía nada hasta que usted mismo envía el informe.</li>
 </ul>
-<p>En ninguno de los dos casos se envía nada sobre sus datos.</p>
+<p>No se envía nada sobre usted ni sobre sus datos. GitHub ve la petición como cualquier servidor web (su dirección de red), según la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Declaración de privacidad de GitHub</a>.</p>
+</section>
+<section class="info-block">
+<h2>Desinstalación</h2>
+<p><b>Help › Uninstall RamanSuite</b>, o Configuración de Windows › Aplicaciones, elimina el programa; puede elegir eliminar también sus ajustes. Sus proyectos siempre se conservan.</p>
 </section>
 <section class="info-block">
 <h2>Este sitio web</h2>
@@ -154,6 +159,7 @@
 <a href="../../blog/">Blog</a>
 <a href="../../es/changelog/">Registro de cambios</a>
 <a href="../../es/privacy/">Privacidad</a>
+<a href="../../es/code-signing/">Política de firma de código</a>
 <a href="../../es/software/">Más software</a>
 </nav>
 </div>

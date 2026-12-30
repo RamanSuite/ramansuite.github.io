@@ -30,7 +30,7 @@
     @keyframes splash-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
     @media (prefers-reduced-motion: reduce) { .splash-in img, .splash-bar i { animation: none; } }
   </style>
-<link href="../../style.css?v=b3c4f25a27" rel="stylesheet"/>
+<link href="../../style.css?v=b45bf01901" rel="stylesheet"/>
 <script>
     // the theme before the first paint: ?theme=, the visitor's choice, else the light default
     (function () {
@@ -114,13 +114,18 @@
 <div class="panel" style="padding:28px;margin-bottom:56px">
 <section class="info-block">
 <h2>程序</h2>
-<p>RamanSuite 没有账户、不需要登录，也不收集使用统计。它只读写您选择的文件夹，以及您用户配置文件中的设置。</p>
-<p>只有在您要求时，它才会访问互联网：</p>
+<p>RamanSuite 没有账户、无需登录，也不收集使用统计。它不收集任何个人数据。它只读写你选择的文件夹，以及用户配置文件中的自身设置。崩溃报告保存在你的电脑上，绝不会自行发送。</p>
+<p>它只联系 GitHub，而且只在以下情况下：</p>
 <ul>
-<li><b>Help › Check for updates…</b> 向 GitHub 查询最新版本号。</li>
-<li><b>Help › Report a problem…</b> 和 <b>RamanSuite home page</b> 会在浏览器中打开项目页面。</li>
+<li><b>更新检查：</b>每天一次，在启动几秒后，向 GitHub 询问最新发布的版本号。可在 <b>Settings › Updates</b> 中关闭。</li>
+<li><b>Help › Check for updates…</b> 和 <b>Download</b>：仅在你点击时。</li>
+<li><b>Help › Report a problem…</b> 和 <b>RamanSuite home page</b> 会在浏览器中打开项目页面；在你亲自提交报告之前，不会发送任何内容。</li>
 </ul>
-<p>这两种情况都不会发送与您的数据有关的任何内容。</p>
+<p>不会发送任何关于你或你的数据的信息。GitHub 会像任何网络服务器一样看到这次请求（你的网络地址），并适用 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隐私声明</a>。</p>
+</section>
+<section class="info-block">
+<h2>卸载</h2>
+<p><b>Help › Uninstall RamanSuite</b> 或 Windows 设置 › 应用 可卸载程序；你也可以选择同时删除其设置。你的项目始终保留。</p>
 </section>
 <section class="info-block">
 <h2>本网站</h2>
@@ -154,6 +159,7 @@
 <a href="../../blog/">博客</a>
 <a href="../../zh/changelog/">更新日志</a>
 <a href="../../zh/privacy/">隐私</a>
+<a href="../../zh/code-signing/">代码签名政策</a>
 <a href="../../zh/software/">更多软件</a>
 </nav>
 </div>

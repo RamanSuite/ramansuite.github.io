@@ -40,7 +40,7 @@ HTML_LANG = {"hi": "hi", "zh": "zh-Hans", "ja": "ja", "de": "de", "fr": "fr", "e
 # the pages that are translated (paths of the built English files)
 SCOPE = ["index.html", "features/index.html", "tutorials/index.html", "examples/index.html", "help/index.html",
          "download/index.html", "changelog/index.html", "citation/index.html", "about/index.html",
-         "contact/index.html", "privacy/index.html", "software/index.html", "404.html"]
+         "contact/index.html", "privacy/index.html", "code-signing/index.html", "software/index.html", "404.html"]
 FEATURE_SLUGS = ["spectral-processing", "peak-fitting", "guided-optimisation", "background-modelling",
                  "snapshots-comparison", "peak-tracking", "phonon-physics", "figures", "reporting"]
 SCOPE += [f"features/{s}/index.html" for s in FEATURE_SLUGS]
