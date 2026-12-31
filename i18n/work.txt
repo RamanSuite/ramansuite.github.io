@@ -42,6 +42,7 @@ c9154ebb	LaTeX report
 52c514d4	⟦1⟧Download 0.1.0
 ef0f523b	Get started ⟦1⟧
 4f59fbd4	Windows, macOS and Linux · MATLAB add-on · free and open source, MIT License
+5a31ca00	⟦1⟧Get it from Microsoft Store
 a1b03fbc	RamanSuite · Figures
 3ecc0f27	RamanSuite · Data
 bf901607	RamanSuite · Fit

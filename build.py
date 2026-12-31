@@ -87,7 +87,7 @@ ORG_GH = "https://github.com/RamanSuite"       # the GitHub button: the organiza
 DISCUSS = "https://github.com/orgs/RamanSuite/discussions"
 # The program's page in the Microsoft Store ({{store}}), once it is published there. While
 # it is empty, everything a page puts between <!--store--> and <!--/store--> is left out.
-STORE = ""
+STORE = "https://apps.microsoft.com/detail/9NM5ZC88095C"
 LAYOUT = (SITE / "partials" / "layout.html").read_text(encoding="utf-8")
 PRODUCTS = json.loads((SITE / "products.json").read_text(encoding="utf-8"))
 

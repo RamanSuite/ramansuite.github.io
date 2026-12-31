@@ -285,6 +285,8 @@ html:not(.js) .chips { display: none; }
 .hero .desc { color: var(--muted); font-size: 17.5px; max-width: 560px; }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 26px; }
 .cta .meta { color: var(--muted); font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
+.store-line { margin: 8px 0 0; font-size: 14px; }
+.store-line a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
 .window { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-lift); overflow: hidden; }
 .window-bar { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-bottom: 1px solid var(--border);
               font-size: 13px; color: var(--muted); }
@@ -769,6 +771,8 @@ html:lang(zh-Hans) .kicker, html:lang(ja) .kicker, html:lang(hi) .kicker { lette
 }
 @media (max-width: 767px) {
   .wrap, .head-in, .foot-in { padding-left: 16px; padding-right: 16px; }
+  /* a long label (the German Store button) wraps inside the card instead of pushing past it */
+  .btn { white-space: normal; text-align: center; line-height: 1.25; max-width: 100%; }
   .cap { flex-direction: column; gap: 6px; padding: 12px 10px; }
   .cap b { font-size: 14px; }
   .head-in { gap: 4px; }
