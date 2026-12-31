@@ -39,7 +39,7 @@ f74333ef	Raman<span>Suite</span>
 6cb56e5f	Bose correction
 33731c57	Klemens fits
 c9154ebb	LaTeX report
-52c514d4	⟦1⟧Download 0.1.0
+b3ff8990	⟦1⟧Download 0.1.1
 ef0f523b	Get started ⟦1⟧
 4f59fbd4	Windows, macOS and Linux · MATLAB add-on · free and open source, MIT License
 5a31ca00	⟦1⟧Get it from Microsoft Store
@@ -87,7 +87,8 @@ bef643fa	The help that comes with the program: every stage, line shape and model
 2839b43a	Get help⟦1⟧
 cfd6067b	View changelog ⟦1⟧
 3307e152	Dec 2026
-2537faab	MATLAB add-on 0.1.0 released
+3b69269d	RamanSuite 0.1.1 released
+2d4abda6	MATLAB add-on 0.1.1 released
 739da8c1	RamanSuite 0.1.0, the first release
 aaac0ede	News and notes on the ⟦1⟧blog</a>.
 34c808d0	News
@@ -275,7 +276,7 @@ df44d738	In the project folder you chose, one sub-folder per stage, saved as you
 5206ca1c	How do I ask a question or suggest a feature?
 e2902714	In the project's ⟦1⟧GitHub Discussions</a>: Q&amp;A for questions, Ideas for features. See ⟦2⟧Contact</a>.
 faaa9e35	How should I cite RamanSuite?
-8417c1f9	Until there is a paper to cite, please cite the program itself: S. Farswan and K. Sen, <i>RamanSuite</i>, version 0.1.0, Q² Lab, Department of Physics, IIT Delhi (2026). The ⟦1⟧citation page</a> has it ready to copy, with BibTeX.
+8a9876fe	Until there is a paper to cite, please cite the program itself: S. Farswan and K. Sen, <i>RamanSuite</i>, version 0.1.1, Q² Lab, Department of Physics, IIT Delhi (2026). The ⟦1⟧citation page</a> has it ready to copy, with BibTeX.
 811744de	No question matches. Try the ⟦1⟧documentation</a>, or ⟦2⟧ask on GitHub</a>.
 c9eec51e	Search installation, file formats, fitting…
 fe11c084	Answers to common questions about RamanSuite (installing, data formats, fitting, physics, projects, citing it) and how to report a problem.
@@ -283,9 +284,9 @@ fe11c084	Answers to common questions about RamanSuite (installing, data formats,
 e621ab03	Get RamanSuite
 0388ee8f	Download and install
 1c0d0c0b	One program for Windows, macOS and Linux, with everything inside: no Python or MATLAB needed. Free and open source under the MIT License.
-440d4a5d	<b>RamanSuite 0.1.0</b> Every release, with its notes and files, is on ⟦1⟧GitHub Releases</a>; see ⟦2⟧what's new</a>. RamanSuite tells you when a newer version is out.
+b70993a0	<b>RamanSuite 0.1.1</b> Every release, with its notes and files, is on ⟦1⟧GitHub Releases</a>; see ⟦2⟧what's new</a>. RamanSuite tells you when a newer version is out.
 4f0963d0	⟦1⟧Windows <span class="badge">Recommended</span>
-cc376de1	RamanSuite-0.1.0.msi
+fef428a5	RamanSuite-0.1.1.msi
 f7479117	Windows 10 and 11, 64-bit. Installs to Program Files, with a Start menu entry.
 a7538820	⟦1⟧Download for Windows
 833500f1	Run the installer.
@@ -310,7 +311,7 @@ b7b96912	RamanSuite-R2025b.mlappinstall
 89f23f90	MATLAB add-on for RamanSuite: the R2025b file for MATLAB R2025b and later, the R2024b file for R2024b. To install it, in MATLAB choose <b>Apps › Install App</b> and pick the file.
 31f8040d	Get the MATLAB add-on ⟦1⟧
 f622e8e8	⟦1⟧Linux
-9c0e093a	ramansuite-app_0.1.0-1.ubuntu-noble_amd64.deb
+de6224c3	ramansuite-app_0.1.1-1.ubuntu-noble_amd64.deb
 a80d58ec	For Ubuntu 24.04 LTS: double-click it, or run <code class="nowrap">sudo apt install ./ramansuite-app_*.deb</code>. On another Linux, ⟦1⟧run it from the source</a>.
 73b1ee65	Download for Linux ⟦1⟧
 9ee57d5c	⟦1⟧User guide
@@ -323,8 +324,8 @@ c2407e04	Open the PDF ⟦1⟧
 9fc9fdda	Install uv, which brings Python and the libraries: <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code> then close Terminal and open it again.
 af9e401e	Make the app:
 3e1d53d9	⟦1⟧Copy the commands
-4196bf85	Open <span class="file-name">dist/RamanSuite-0.1.0.dmg</span> (in the RamanSuite-Python folder) and drag RamanSuite into Applications.
-88487236	<b>Updating:</b> when RamanSuite says a newer version is out, make it the same way; your projects and settings are kept. The ready-made ⟦1⟧RamanSuite-0.1.0.dmg</a> is on GitHub Releases.
+540d0f05	Open <span class="file-name">dist/RamanSuite-0.1.1.dmg</span> (in the RamanSuite-Python folder) and drag RamanSuite into Applications.
+f49b5a04	<b>Updating:</b> when RamanSuite says a newer version is out, make it the same way; your projects and settings are kept. The ready-made ⟦1⟧RamanSuite-0.1.1.dmg</a> is on GitHub Releases.
 cf1f6363	⟦1⟧Other Linux systems
 f0fd9ef8	The .deb is for Ubuntu 24.04 LTS. On another Linux, or if it does not start, run RamanSuite from its source: a few minutes, and nothing is installed system-wide apart from the libraries below.
 02f46ab8	Running it from the source
@@ -332,16 +333,26 @@ bc6dbccc	Install uv, which brings Python and the libraries: <code>curl -LsSf htt
 03727cc3	On Ubuntu or Debian, install git and the libraries Qt needs: <code>sudo apt install git libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libnss3 libxcomposite1 libxdamage1 libxrandr2 libxtst6</code>
 cfcdc978	Get RamanSuite and start it:
 cd42a8aa	Next time, start it with <code class="nowrap">uv run ramansuite</code> in the RamanSuite-Python folder.
-bb3d418d	Download RamanSuite 0.1.0 for Windows, macOS and Linux, with everything inside; MATLAB users can add it to MATLAB instead.
+d3088178	Download RamanSuite 0.1.1 for Windows, macOS and Linux, with everything inside; MATLAB users can add it to MATLAB instead.
 baf6abc5	What's new · RamanSuite
 e0ed9591	Project updates
 31bf871e	What's new in RamanSuite
 e30d572e	Release notes, newest first: what was added, changed and fixed. The files of every release are on GitHub Releases.
 0d4d658b	The program<span>Windows, macOS and Linux</span>
-ce236858	Version 0.1.0 · current
+4d567e3a	Version 0.1.1 · current
+80c2d2d1	RamanSuite 0.1.1
+c3937018	31 December 2026
+32e313b8	In this release
+d76460db	Stable release, recommended for everyone: install it over 0.1.0, your projects and settings are kept.
+51542528	The sidebar folds to icons: the arrow at its top, Ctrl+B, or Edit &gt; Hide or show the sidebar. The choice is remembered.
+c5cb3222	Copy, in the Parameters header, puts every parameter on the clipboard as a table to paste into a spreadsheet: term, name, value, standard error once fitted, bounds and fixed.
+aa9feadc	Clear model also clears the names given to the peaks it removes, so a new peak does not inherit one. Ctrl+Z brings them back.
+4ed1764b	Adding a peak while zoomed in keeps the zoom.
+52565677	The project outputs list scrolls sideways, so long file names are not cut off.
+07d2855a	Zoom out, on a plot's toolbar, zooms out at each press.
+36344c1f	Version 0.1.0
 d868144d	RamanSuite 0.1.0
 f3dde992	30 December 2026
-32e313b8	In this release
 2695cf44	First release: all seven stages of RamanSuite in one program.
 046ee7eb	Installers for Windows (.msi), macOS 14 and later (.dmg) and Ubuntu 24.04 LTS (.deb), and a MATLAB add-on.
 faa8a45a	Theme changes without a restart.
@@ -353,6 +364,8 @@ b36c6077	Known limitations
 45f200ff	The installers are not yet signed: Windows and macOS ask before the first start.
 db5c275a	Data the MATLAB version kept in .mat files needs MATLAB once, to export them.
 434a21b0	The MATLAB add-on<span>RamanSuite inside MATLAB</span>
+aff06ccb	MATLAB add-on 0.1.1
+e996d4d0	Fixed: in R2024b, errors from the plot toolbar ("setPosition") when a project opened or the window was resized.
 1029d499	MATLAB add-on 0.1.0
 0d316ae7	RamanSuite as a MATLAB add-on: all seven stages, from raw files to a draft paper.
 536f5686	Two installers: <code>RamanSuite-R2025b.mlappinstall</code> for R2025b and later, <code>RamanSuite-R2024b.mlappinstall</code> for R2024b.
@@ -362,6 +375,7 @@ ef75120a	Tested on MATLAB R2024b and R2025b.
 7deed4a3	The main RamanSuite program is now the Python one (⟦1⟧RamanSuite-Python</a>); this add-on is for MATLAB users.
 ff2e1b85	⟦1⟧Versions
 b2146890	The program
+89022c62	31 Dec 2026
 59c47c8d	30 Dec 2026
 2192cfec	The MATLAB add-on
 faa3f884	⟦1⟧Releases
@@ -374,7 +388,7 @@ c90412e0	RamanSuite release notes, newest first: what each version added, change
 da14bb26	Academic use
 6ab77e44	Make software-based research traceable by citing the version you used in your analysis.
 ac0d20f5	Recommended citation
-c46c0275	S. Farswan and K. Sen, <i>RamanSuite</i>, version 0.1.0, Q² Lab, Department of Physics, IIT Delhi (2026), https://github.com/RamanSuite/RamanSuite-Python.
+981a7365	S. Farswan and K. Sen, <i>RamanSuite</i>, version 0.1.1, Q² Lab, Department of Physics, IIT Delhi (2026), https://github.com/RamanSuite/RamanSuite-Python.
 42e43607	⟦1⟧Copy citation
 7b180d90	⟦1⟧Copy BibTeX
 7cb92d13	BibTeX
@@ -473,7 +487,7 @@ e322513c	It may have moved when the site was redesigned. Try one of these, or se
 66ff7108	From raw counts to corrected spectra
 f2909170	Read a whole series at once, say what each spectrum is, then correct the instrument step by step, each step a new version of the data.
 072fff87	1 Data and 2 Correct
-d0e37686	Screenshot of RamanSuite 0.1.0
+1901272b	Screenshot of RamanSuite 0.1.1
 fca77b7e	At a glance
 1c6674de	Reads
 473dc7fb	Text files of two or more columns: .txt, .csv, .dat, .asc, .prn, .tsv, .xy

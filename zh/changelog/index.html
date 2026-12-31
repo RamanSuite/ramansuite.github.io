@@ -113,40 +113,58 @@
 <div class="wrap">
 <div class="two">
 <div class="panel">
-<section class="release-group" id="program-notes"><h2 class="release-group-h">程序<span>Windows、macOS 和 Linux</span></h2><article class="release-entry" id="v0.1.0"><span class="pill">版本 0.1.0 · 当前</span><h2>RamanSuite 0.1.0</h2><p class="when">2026 年 12 月 30 日</p><h3>本版本内容</h3>
+<section class="release-group" id="program-notes"><h2 class="release-group-h">程序<span>Windows、macOS 和 Linux</span></h2><article class="release-entry" id="v0.1.1"><span class="pill">版本 0.1.1 · 当前</span><h2>RamanSuite 0.1.1</h2><p class="when">2026 年 12 月 31 日</p><h3>本版本内容</h3>
 <ul>
-<li>First release: all seven stages of RamanSuite in one program.</li>
-<li>Installers for Windows (.msi), macOS 14 and later (.dmg) and Ubuntu 24.04 LTS (.deb), and a MATLAB add-on.</li>
-<li>Theme changes without a restart.</li>
-<li>Update check, crash reports and an uninstaller that keeps your projects.</li>
-<li>Corrected marginal Fermi liquid background, <code>A tanh(hbar w / 2 kB T)</code>.</li>
-<li>New background: generalized memory function (Fermi liquid to marginal Fermi liquid).</li>
-<li>Help and user guide with new pictures; quicker install and start.</li>
+<li>稳定版，推荐所有用户使用：直接覆盖安装 0.1.0 即可，项目和设置都会保留。</li>
+<li>侧边栏可折叠为图标：点击顶部的箭头、按 Ctrl+B，或选择 Edit &gt; Hide or show the sidebar。设置会被记住。</li>
+<li>参数栏标题中的 Copy 会把所有参数以表格形式复制到剪贴板，可直接粘贴到电子表格：项、名称、数值、拟合后的标准误差、上下限以及是否固定。</li>
+<li>Clear model 也会清除被删除峰的名称，新添加的峰不会沿用旧名称。按 Ctrl+Z 可恢复。</li>
+<li>放大视图时添加峰，视图保持放大。</li>
+<li>项目输出列表可以横向滚动，长文件名不再被截断。</li>
+<li>图表工具栏中的缩小按钮每按一次就缩小一次。</li>
+</ul></article>
+<article class="release-entry" id="v0.1.0"><span class="pill">版本 0.1.0</span><h2>RamanSuite 0.1.0</h2><p class="when">2026 年 12 月 30 日</p><h3>本版本内容</h3>
+<ul>
+<li>首个版本：RamanSuite 的全部七个步骤集于一个程序。</li>
+<li>提供 Windows (.msi)、macOS 14 及更高版本 (.dmg) 和 Ubuntu 24.04 LTS (.deb) 的安装程序，以及一个 MATLAB 附加组件。</li>
+<li>更换主题无需重启。</li>
+<li>更新检查、崩溃报告，以及保留项目的卸载程序。</li>
+<li>修正的边缘费米液体背景，<code>A tanh(hbar w / 2 kB T)</code>。</li>
+<li>新背景：广义记忆函数（从费米液体到边缘费米液体）。</li>
+<li>帮助和用户指南配有新图片；安装和启动更快。</li>
 </ul>
 <h3>已知限制</h3>
 <ul>
-<li>The installers are not yet signed: Windows and macOS ask before the first start.</li>
-<li>Data the MATLAB version kept in .mat files needs MATLAB once, to export them.</li>
+<li>安装程序尚未签名：Windows 和 macOS 在首次启动前会询问。</li>
+<li>MATLAB 版本保存在 .mat 文件中的数据，需要用 MATLAB 导出一次。</li>
 </ul></article></section>
-<section class="release-group" id="matlab-notes"><h2 class="release-group-h">MATLAB 附加组件<span>在 MATLAB 中使用 RamanSuite</span></h2><article class="release-entry" id="matlab-v0.1.0"><span class="pill">版本 0.1.0 · 当前</span><h2>MATLAB 附加组件 0.1.0</h2><p class="when">2026 年 12 月 30 日</p><h3>本版本内容</h3>
+<section class="release-group" id="matlab-notes"><h2 class="release-group-h">MATLAB 附加组件<span>在 MATLAB 中使用 RamanSuite</span></h2><article class="release-entry" id="matlab-v0.1.1"><span class="pill">版本 0.1.1 · 当前</span><h2>MATLAB 附加组件 0.1.1</h2><p class="when">2026 年 12 月 31 日</p><h3>本版本内容</h3>
 <ul>
-<li>RamanSuite as a MATLAB add-on: all seven stages, from raw files to a draft paper.</li>
-<li>Two installers: <code>RamanSuite-R2025b.mlappinstall</code> for R2025b and later, <code>RamanSuite-R2024b.mlappinstall</code> for R2024b.</li>
-<li>Corrected marginal Fermi liquid background, <code>A tanh(hbar w / 2 kB T)</code>.</li>
-<li>New background: generalized memory function (Fermi liquid to marginal Fermi liquid).</li>
-<li>Help and user guide with new pictures.</li>
-<li>Help &gt; Report a problem and Check for updates use this repository; Check for updates downloads the installer for the MATLAB it runs in.</li>
+<li>稳定版，推荐所有用户使用：直接覆盖安装 0.1.0 即可，项目和设置都会保留。</li>
+<li>侧边栏可折叠为图标：点击顶部的箭头、按 Ctrl+B，或选择 Edit &gt; Hide or show the sidebar。设置会被记住。</li>
+<li>参数栏标题中的 Copy 会把所有参数以表格形式复制到剪贴板，可直接粘贴到电子表格：项、名称、数值、拟合后的标准误差、上下限以及是否固定。</li>
+<li>Clear model 也会清除被删除峰的名称，新添加的峰不会沿用旧名称。按 Ctrl+Z 可恢复。</li>
+<li>已修复：在 R2024b 中，打开项目或调整窗口大小时图表工具栏报错（"setPosition"）。</li>
+</ul></article>
+<article class="release-entry" id="matlab-v0.1.0"><span class="pill">版本 0.1.0</span><h2>MATLAB 附加组件 0.1.0</h2><p class="when">2026 年 12 月 30 日</p><h3>本版本内容</h3>
+<ul>
+<li>作为 MATLAB 附加组件的 RamanSuite：全部七个步骤，从原始文件到论文草稿。</li>
+<li>两个安装程序：<code>RamanSuite-R2025b.mlappinstall</code> 适用于 R2025b 及更高版本，<code>RamanSuite-R2024b.mlappinstall</code> 适用于 R2024b。</li>
+<li>修正的边缘费米液体背景，<code>A tanh(hbar w / 2 kB T)</code>。</li>
+<li>新背景：广义记忆函数（从费米液体到边缘费米液体）。</li>
+<li>帮助和用户指南配有新图片。</li>
+<li>Help &gt; Report a problem 和 Check for updates 使用此代码仓库；Check for updates 会下载与当前 MATLAB 对应的安装程序。</li>
 </ul>
 <h3>已知限制</h3>
 <ul>
-<li>Tested on MATLAB R2024b and R2025b.</li>
-<li>The main RamanSuite program is now the Python one (<a href="https://github.com/RamanSuite/RamanSuite-Python">RamanSuite-Python</a>); this add-on is for MATLAB users.</li>
+<li>已在 MATLAB R2024b 和 R2025b 上测试。</li>
+<li>RamanSuite 的主程序现在是 Python 版本（<a href="https://github.com/RamanSuite/RamanSuite-Python">RamanSuite-Python</a>）；此附加组件供 MATLAB 用户使用。</li>
 </ul></article></section>
 </div>
 <div class="side-stack sticky-side">
 <nav aria-label="版本" class="panel mini-card">
 <h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="26"><circle cx="14" cy="14" r="10.5"></circle><path d="M14 8v6l4.2 2.6"></path></svg>版本</h2>
-<ul class="version-list"><li class="version-group">程序</li><li><a href="#v0.1.0">0.1.0</a><span>2026 年 12 月 30 日</span></li><li class="version-group">MATLAB 附加组件</li><li><a href="#matlab-v0.1.0">0.1.0</a><span>2026 年 12 月 30 日</span></li></ul>
+<ul class="version-list"><li class="version-group">程序</li><li><a href="#v0.1.1">0.1.1</a><span>2026 年 12 月 31 日</span></li><li><a href="#v0.1.0">0.1.0</a><span>2026 年 12 月 30 日</span></li><li class="version-group">MATLAB 附加组件</li><li><a href="#matlab-v0.1.1">0.1.1</a><span>2026 年 12 月 31 日</span></li><li><a href="#matlab-v0.1.0">0.1.0</a><span>2026 年 12 月 30 日</span></li></ul>
 </nav>
 <section class="panel mini-card">
 <h2><svg aria-hidden="true" class="ic" fill="none" focusable="false" height="26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 28 28" width="26"><path d="M14 4v13.5M8.5 12 14 17.5 19.5 12M5 19.5V23h18v-3.5"></path></svg>发布版本</h2>

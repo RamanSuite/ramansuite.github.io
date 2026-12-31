@@ -1,4 +1,72 @@
 {
  "_how": "Notices for the bell at the bottom right of the home page. Add one to items, push, and it shows within minutes; no build needed. Empty items: no bell. Fields: id (any unique word; a new id brings back the red dot), date (YYYY-MM-DD), level (urgent, update or info), title, text, link (a web address or a page of this site), link_text, and optionally from and until (YYYY-MM-DD) to show it only between those dates. Title, text and link_text may also be {\"en\": \"...\", \"de\": \"...\"} for other languages. See news.example.json; open the home page with ?news=example to see it.",
- "items": []
+ "items": [
+  {
+   "id": "release-0.1.1",
+   "date": "2026-12-31",
+   "level": "update",
+   "title": {
+    "en": "RamanSuite 0.1.1: stable release with bug fixes",
+    "de": "RamanSuite 0.1.1: stabile Version mit Fehlerbehebungen",
+    "fr": "RamanSuite 0.1.1 : version stable avec corrections de bugs",
+    "es": "RamanSuite 0.1.1: versión estable con correcciones de errores",
+    "hi": "RamanSuite 0.1.1: बग सुधारों के साथ स्थिर रिलीज़",
+    "zh": "RamanSuite 0.1.1：稳定版，包含错误修复",
+    "ja": "RamanSuite 0.1.1：不具合を修正した安定版"
+   },
+   "text": {
+    "en": "Fixes and small improvements for Windows, macOS, Linux and the MATLAB add-on. Download the latest version and install it over the old one; your projects and settings are kept. The Microsoft Store copy updates in a day or two.",
+    "de": "Korrekturen und kleine Verbesserungen für Windows, macOS, Linux und das MATLAB-Add-on. Laden Sie die neueste Version herunter und installieren Sie sie über die alte; Ihre Projekte und Einstellungen bleiben erhalten. Die Version im Microsoft Store wird in ein bis zwei Tagen aktualisiert.",
+    "fr": "Corrections et petites améliorations pour Windows, macOS, Linux et le module MATLAB. Téléchargez la dernière version et installez-la par-dessus l'ancienne ; vos projets et réglages sont conservés. La version du Microsoft Store sera mise à jour d'ici un ou deux jours.",
+    "es": "Correcciones y pequeñas mejoras para Windows, macOS, Linux y el complemento de MATLAB. Descargue la última versión e instálela sobre la anterior; sus proyectos y ajustes se conservan. La versión de Microsoft Store se actualizará en uno o dos días.",
+    "hi": "Windows, macOS, Linux और MATLAB ऐड-ऑन के लिए सुधार और छोटे बदलाव। नवीनतम संस्करण डाउनलोड करें और पुराने के ऊपर इंस्टॉल करें; आपके प्रोजेक्ट और सेटिंग्स बने रहते हैं। Microsoft Store वाला संस्करण एक-दो दिन में अपडेट होगा।",
+    "zh": "针对 Windows、macOS、Linux 和 MATLAB 附加组件的修复与小改进。下载最新版本并直接覆盖安装，项目和设置都会保留。Microsoft Store 版本将在一两天内更新。",
+    "ja": "Windows、macOS、Linux、MATLAB アドオン向けの修正と小さな改善です。最新版をダウンロードして古い版の上にインストールしてください。プロジェクトと設定はそのまま残ります。Microsoft Store 版は1、2日で更新されます。"
+   },
+   "link": "download/",
+   "link_text": {
+    "en": "Download the latest version",
+    "de": "Neueste Version herunterladen",
+    "fr": "Télécharger la dernière version",
+    "es": "Descargar la última versión",
+    "hi": "नवीनतम संस्करण डाउनलोड करें",
+    "zh": "下载最新版本",
+    "ja": "最新版をダウンロード"
+   }
+  },
+  {
+   "id": "store-0.1.1",
+   "date": "2027-01-02",
+   "from": "2027-01-02",
+   "level": "info",
+   "title": {
+    "en": "RamanSuite 0.1.1 is on the Microsoft Store",
+    "de": "RamanSuite 0.1.1 ist im Microsoft Store",
+    "fr": "RamanSuite 0.1.1 est sur le Microsoft Store",
+    "es": "RamanSuite 0.1.1 ya está en Microsoft Store",
+    "hi": "RamanSuite 0.1.1 अब Microsoft Store पर है",
+    "zh": "RamanSuite 0.1.1 已上架 Microsoft Store",
+    "ja": "RamanSuite 0.1.1 が Microsoft Store で公開"
+   },
+   "text": {
+    "en": "Installed from the Store? It updates by itself, or open the Store and choose Update.",
+    "de": "Aus dem Store installiert? Die App aktualisiert sich selbst, oder öffnen Sie den Store und wählen Sie Aktualisieren.",
+    "fr": "Installé depuis le Store ? L'application se met à jour d'elle-même, ou ouvrez le Store et choisissez Mettre à jour.",
+    "es": "¿Lo instaló desde la Store? Se actualiza solo, o abra la Store y elija Actualizar.",
+    "hi": "Store से इंस्टॉल किया है? यह अपने आप अपडेट हो जाता है, या Store खोलकर Update चुनें।",
+    "zh": "从 Store 安装的？它会自动更新，也可以打开 Store 选择“更新”。",
+    "ja": "Store からインストールした場合は自動で更新されます。Store を開いて「更新」を選ぶこともできます。"
+   },
+   "link": "https://apps.microsoft.com/detail/9NM5ZC88095C",
+   "link_text": {
+    "en": "Open in Microsoft Store",
+    "de": "Im Microsoft Store öffnen",
+    "fr": "Ouvrir dans le Microsoft Store",
+    "es": "Abrir en Microsoft Store",
+    "hi": "Microsoft Store में खोलें",
+    "zh": "在 Microsoft Store 中打开",
+    "ja": "Microsoft Store で開く"
+   }
+  }
+ ]
 }
