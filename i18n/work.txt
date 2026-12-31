@@ -97,7 +97,7 @@ aaac0ede	News and notes on the ⟦1⟧blog</a>.
 3229609e	License
 6eb49155	Citation
 b37456c4	Contact
-11fd54ee	© 2026 The RamanSuite authors, Q² Lab, Department of Physics, IIT Delhi. Released under the ⟦1⟧MIT License</a>.
+9b920fcb	© 2026 Shubham Farswan and Dr. Kaushik Sen, Q² Lab, Department of Physics, IIT Delhi. Released under the ⟦1⟧MIT License</a>.
 6b21fb79	About
 0b9d2b23	Blog
 164b3d48	Changelog
