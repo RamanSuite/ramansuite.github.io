@@ -87,7 +87,7 @@ bef643fa	The help that comes with the program: every stage, line shape and model
 2839b43a	Get help⟦1⟧
 cfd6067b	View changelog ⟦1⟧
 3307e152	Dec 2026
-3b69269d	RamanSuite 0.1.1 released
+fe559918	RamanSuite 0.1.1, a stable release
 2d4abda6	MATLAB add-on 0.1.1 released
 739da8c1	RamanSuite 0.1.0, the first release
 aaac0ede	News and notes on the ⟦1⟧blog</a>.
@@ -457,7 +457,7 @@ c12b525e	<b>Help › Uninstall RamanSuite</b>, or Windows Settings › Apps, rem
 eea2d157	RamanSuite keeps your data on your computer. What the program and this website send, and when.
 f242ea6a	More software · RamanSuite
 1a190519	From the same author
-f12e6c02	Other programs by Shubham Farswan, the author of RamanSuite: for running measurements and for keeping a library of papers and books.
+4e2757db	Other programs by Shubham Farswan, the author of RamanSuite: for running measurements, for keeping a library of papers and books, and for keeping a laboratory's research data.
 0627f735	RamanSuite<span class="badge">You are here</span>
 fdc33135	A folder of Raman spectra taken through correction, fitting, peak tracking, phonon physics, figures and the report.
 b6dd49ef	Windows · macOS · Linux · Python · MATLAB add-on
@@ -469,11 +469,15 @@ fcfecabb	Temperature Controller
 3fa63dd8	Lake Shore 335, from your desktop
 b39be926	Live plots of the sample and cold head, setpoint, PID, ramp and heater control, CSV logging, and setpoint sequences that wait until the sample has really settled, with a TCP interface for measurement programs.
 96bb820c	Windows · Python
+2667072c	RDMS
+2c764c65	Research data for one laboratory
+c641a861	A self-hosted research data management system: samples, experiments, raw and processed files, notebooks and reviews in one place, with project-level access and file versions that cannot be overwritten. Runs on the lab's own server; tested, not yet production-ready.
+65d0a261	Ubuntu server · Docker · Python / Next.js
 2ed7e6b7	R-T Measurement<span class="badge">Coming soon</span>
 17663235	Resistance against temperature
 08710aed	Resistance measured point by point as the Temperature Controller steps through the temperatures, each point taken once the sample has settled.
 26d9c28d	Windows
-d5d609a6	Other programs by Shubham Farswan, the author of RamanSuite: DocBit, the Lake Shore Temperature Controller and R-T Measurement.
+b5fed8f9	Other programs by Shubham Farswan, the author of RamanSuite: DocBit, the Lake Shore Temperature Controller, RDMS and R-T Measurement.
 444ff92f	Page not found · RamanSuite
 157fc042	Error 404
 5558233e	This page is not here
