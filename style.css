@@ -703,6 +703,8 @@ a.pcard:hover { border-color: var(--accent); color: var(--text); }
 .share-item svg { flex: none; color: var(--muted); }
 .share-item:hover svg { color: var(--accent); }
 @media (max-width: 767px) { .share-dock { right: 14px; bottom: 14px; } .share-toggle { width: 46px; height: 46px; } }
+/* the open phone menu covers the page: the floating buttons step aside */
+body:has(.site-head.open) .share-dock, body:has(.site-head.open) .notice-dock { display: none; }
 
 /* ---- the language menu ---- */
 .lang { position: relative; display: flex; align-items: center; }

@@ -389,7 +389,7 @@
     toggle.setAttribute("aria-label", sw[0]); toggle.title = sw[0];
     toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-controls", "share-menu");
     var menu = doc.createElement("div"); menu.className = "share-menu"; menu.id = "share-menu"; menu.hidden = true;
-    var head = doc.createElement("p"); head.className = "share-head"; head.textContent = sw[0]; menu.appendChild(head);
+    var shareHead = doc.createElement("p"); shareHead.className = "share-head"; shareHead.textContent = sw[0]; menu.appendChild(shareHead);
     var item = function (tag, name, label, href) {
       var el = doc.createElement(tag); el.className = "share-item share-" + name;
       el.innerHTML = svg(name, 20) + "<span></span>"; el.lastChild.textContent = label;
