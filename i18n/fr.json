@@ -932,5 +932,12 @@
  "981a7365": "S. Farswan and K. Sen, <i>RamanSuite</i>, version 0.1.1, Q² Lab, Department of Physics, IIT Delhi (2026), https://github.com/RamanSuite/RamanSuite-Python.",
  "1901272b": "Capture d'écran de RamanSuite 0.1.1",
  "d76460db": "Version stable, recommandée pour tous : installez-la par-dessus la 0.1.0, vos projets et réglages sont conservés.",
- "9b920fcb": "© 2026 Shubham Farswan et Dr Kaushik Sen, Q² Lab, Department of Physics, IIT Delhi. Publié sous ⟦1⟧licence MIT</a>."
+ "9b920fcb": "© 2026 Shubham Farswan et Dr Kaushik Sen, Q² Lab, Department of Physics, IIT Delhi. Publié sous ⟦1⟧licence MIT</a>.",
+ "4e2757db": "D'autres programmes de Shubham Farswan, l'auteur de RamanSuite : pour piloter des mesures, pour tenir une bibliothèque d'articles et de livres, et pour gérer les données de recherche d'un laboratoire.",
+ "2667072c": "RDMS",
+ "2c764c65": "Les données de recherche d'un laboratoire",
+ "c641a861": "Un système de gestion des données de recherche auto-hébergé : échantillons, expériences, fichiers bruts et traités, cahiers et relectures au même endroit, avec des accès par projet et des versions de fichiers impossibles à écraser. Fonctionne sur le serveur du laboratoire ; testé, pas encore prêt pour la production.",
+ "65d0a261": "Serveur Ubuntu · Docker · Python / Next.js",
+ "b5fed8f9": "D'autres programmes de Shubham Farswan, l'auteur de RamanSuite : DocBit, le contrôleur de température Lake Shore, RDMS et la mesure R-T.",
+ "fe559918": "RamanSuite 0.1.1, une version stable"
 }
